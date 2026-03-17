@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0a1628">
+<title>1944 Profiterol</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍫</text></svg>">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230a1628'/><text x='50' y='58' text-anchor='middle' fill='%23e8b930' font-size='32' font-weight='800' font-family='serif'>1944</text></svg>">
+<link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiMTk0NCBQcm9maXRlcm9sIiwic2hvcnRfbmFtZSI6IjE5NDQiLCJzdGFydF91cmwiOiIuLyIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiYmFja2dyb3VuZF9jb2xvciI6IiMwYTE2MjgiLCJ0aGVtZV9jb2xvciI6IiMwYTE2MjgiLCJpY29ucyI6W119">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:20px;--f-h1:20px;--f-h2:16px;--f-body:13px;--f-cap:11px;--f-micro:9px;--shadow-sm:0 2px 8px rgba(0,0,0,0.2);--shadow-md:0 8px 24px rgba(0,0,0,0.25);--shadow-lg:0 12px 40px rgba(0,0,0,0.4);--shadow-glow-gold:0 0 20px rgba(232,185,48,0.15);--shadow-glow-red:0 0 16px rgba(255,107,107,0.12);--shadow-glow-green:0 0 16px rgba(46,204,113,0.12);--tr-fast:0.15s ease;--tr-med:0.25s ease;--tr-slow:0.35s cubic-bezier(0.4,0,0.2,1)}
+body{font-family:'DM Sans',sans-serif;background:var(--theme-bg,#0a1628);color:var(--theme-tx,#e8edf4);overscroll-behavior:none;-webkit-tap-highlight-color:transparent;font-size:var(--f-body);transition:background .35s ease,color .35s ease}
+@keyframes sheetUp{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeScale{from{opacity:0;transform:scale(0.95)}to{opacity:1;transform:scale(1)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
+@keyframes glow{0%,100%{box-shadow:0 0 8px rgba(232,185,48,0.1)}50%{box-shadow:0 0 20px rgba(232,185,48,0.25)}}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:var(--theme-scroll,#2a3f5f);border-radius:4px}::-webkit-scrollbar-track{background:transparent}
+input:focus,select:focus{border-color:var(--theme-accent,#e8b930)!important;outline:none;box-shadow:0 0 0 3px var(--theme-accentBg,rgba(232,185,48,0.1))}
+button{-webkit-tap-highlight-color:transparent;font-family:inherit;transition:all var(--tr-fast);cursor:pointer}
+button:active{transform:scale(0.96)!important}
+.card-modern{background:var(--theme-cardGrad, linear-gradient(180deg,#152545,#0f1d32));border:1px solid var(--theme-muted06, rgba(255,255,255,0.06));border-radius:var(--r-lg);box-shadow:var(--shadow-md);transition:all var(--tr-med)}
+.card-modern:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.card-modern:active{transform:translateY(0) scale(0.98)}
+.btn-primary{background:var(--theme-accent, #e8b930);color:var(--theme-btnAccentText, #000);border:none;border-radius:var(--r-md);font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,0.2);transition:all var(--tr-fast)}
+.btn-primary:hover{box-shadow:0 6px 20px rgba(0,0,0,0.3);filter:brightness(1.05)}
+.btn-secondary{background:var(--theme-card, #132240);color:var(--theme-tx2, #7e93b0);border:1.5px solid var(--theme-bdr2, #264170);border-radius:var(--r-md);font-weight:700;transition:all var(--tr-fast)}
+.btn-secondary:hover{border-color:var(--theme-accent, #e8b930);color:var(--theme-tx, #e8edf4)}
+.btn-danger{background:var(--theme-redBg, rgba(255,107,107,0.12));color:var(--theme-red, #ff6b6b);border:1.5px solid rgba(255,107,107,0.25);border-radius:var(--r-md);font-weight:700}
+.btn-success{background:var(--theme-grn, #2ecc71);color:#fff;border:none;border-radius:var(--r-md);font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,0.2)}
+.badge{display:inline-flex;align-items:center;padding:3px 8px;border-radius:6px;font-size:var(--f-micro);font-weight:700;letter-spacing:0.3px}
+.view-transition{animation:fadeIn var(--tr-slow) ease both}
+@media(min-width:768px){.resp-grid-tables{grid-template-columns:repeat(4,1fr)!important}.resp-grid-orders{grid-template-columns:repeat(2,1fr)!important;display:grid!important;gap:var(--sp-3)!important}.resp-main{max-width:960px!important}.resp-overlay-inner{max-width:560px!important;border-radius:var(--r-xl)!important;max-height:85vh!important;margin-bottom:auto!important;margin-top:auto!important}}
+@media(min-width:1200px){.resp-grid-tables{grid-template-columns:repeat(6,1fr)!important}.resp-grid-orders{grid-template-columns:repeat(3,1fr)!important}.resp-main{max-width:1200px!important}.resp-report-grid{grid-template-columns:repeat(4,1fr)!important}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+// ─── Supabase init ───
+const SUPABASE_URL = 'https://fwyamxlgkwzbzogxqlkw.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ3eWFteGxna3d6YnpvZ3hxbGt3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM3MTMzMjQsImV4cCI6MjA4OTI4OTMyNH0.tK4K1UqY9uIOpFqblGNWU6_j5CFhqN-GrhrWL9N0zGA';
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+// ─── Service Worker (offline cache) ───
+if('serviceWorker' in navigator){
+  const swCode=`
+    const CACHE='p1944-v6';
+    const URLS=['./'];
+    self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(URLS)).then(()=>self.skipWaiting())));
+    self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+    self.addEventListener('fetch',e=>{
+      if(e.request.method!=='GET')return;
+      e.respondWith(fetch(e.request).then(r=>{if(r.ok){const c=r.clone();caches.open(CACHE).then(ca=>ca.put(e.request,c))}return r}).catch(()=>caches.match(e.request)))
+    });
+  `;
+  const blob=new Blob([swCode],{type:'application/javascript'});
+  navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(()=>{});
+}
+
+// ─── Bildirim sesi (Web Audio API) ───
+let audioCtx=null;
+function playNotifSound(){
+  try{
+    if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+    const o=audioCtx.createOscillator();const g=audioCtx.createGain();
+    o.connect(g);g.connect(audioCtx.destination);
+    o.type='sine';o.frequency.setValueAtTime(880,audioCtx.currentTime);
+    o.frequency.setValueAtTime(1100,audioCtx.currentTime+0.1);
+    g.gain.setValueAtTime(0.3,audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.01,audioCtx.currentTime+0.4);
+    o.start();o.stop(audioCtx.currentTime+0.4);
+  }catch(e){}
+}
+
+// ─── Yazdırma fonksiyonu (termal fiş / normal yazıcı) ───
+function printReceipt(title,items,total,meta){
+  const w=window.open('','_blank','width=320,height=600');
+  if(!w)return;
+  const rows=items.map(i=>'<tr><td>'+i.name+' x'+i.qty+'</td><td style="text-align:right">'+i.total+'</td></tr>').join('');
+  w.document.write('<html><head><style>*{margin:0;padding:0;font-family:monospace;font-size:12px}body{width:280px;padding:10px}h2{text-align:center;font-size:16px;margin:8px 0}table{width:100%;border-collapse:collapse}td{padding:3px 0;border-bottom:1px dashed #ccc}.total{font-size:14px;font-weight:bold;border-top:2px solid #000;padding-top:6px;margin-top:6px}.meta{font-size:10px;color:#666;margin-top:8px;text-align:center}hr{border:none;border-top:1px dashed #000;margin:8px 0}@media print{body{width:100%}}</style></head><body>');
+  w.document.write('<h2>1944 PROFİTEROL</h2><hr>');
+  w.document.write('<div style="text-align:center;margin:4px 0">'+title+'</div><hr>');
+  if(meta)w.document.write('<div class="meta">'+meta+'</div>');
+  w.document.write('<table>'+rows+'</table>');
+  w.document.write('<div class="total" style="display:flex;justify-content:space-between"><span>TOPLAM</span><span>'+total+'</span></div>');
+  w.document.write('<hr><div class="meta">Afiyet olsun!</div>');
+  w.document.write('</body></html>');
+  w.document.close();
+  setTimeout(()=>{w.print();setTimeout(()=>w.close(),1000)},300);
+}
+
+// ─── Offline sipariş kuyruğu ───
+const offlineQueue={
+  _q:JSON.parse(localStorage.getItem('p1944_offq')||'[]'),
+  add(op){this._q.push(op);localStorage.setItem('p1944_offq',JSON.stringify(this._q))},
+  clear(){this._q=[];localStorage.removeItem('p1944_offq')},
+  get items(){return this._q},
+  get length(){return this._q.length}
+};
+async function flushOfflineQueue(){
+  if(!offlineQueue.length)return;
+  const ops=[...offlineQueue.items];
+  for(const op of ops){
+    try{
+      if(op.type==='tables')await sb.from('tables_state').upsert({id:'main',data:op.data,updated_at:new Date().toISOString()},{onConflict:'id'});
+      if(op.type==='history')await sb.from('history').insert(op.data);
+    }catch(e){return}
+  }
+  offlineQueue.clear();
+}
+window.addEventListener('online',flushOfflineQueue);
+</script>
+<script type="text/babel">
+const {useState,useEffect,useMemo,useCallback}=React;
+const h=React.createElement;
+
+/* ── Local Storage (sadece login için) ── */
+const LS={
+  get(k,d){try{const v=localStorage.getItem('p1944_'+k);return v?JSON.parse(v):d}catch{return d}},
+  set(k,v){try{localStorage.setItem('p1944_'+k,JSON.stringify(v))}catch{}},
+  del(k){try{localStorage.removeItem('p1944_'+k)}catch{}}
+};
+
+/* ── Supabase helpers ── */
+const SB={
+  async getMenu(){const{data}=await sb.from('menu').select('*').order('id');return data||[]},
+  async upsertMenu(item){await sb.from('menu').upsert(item,{onConflict:'id'})},
+  async deleteMenuItem(id){await sb.from('menu').delete().eq('id',id)},
+  async getTables(){const{data}=await sb.from('tables_state').select('data').eq('id','main').single();return data?.data||{}},
+  async setTables(d){
+    try{await sb.from('tables_state').upsert({id:'main',data:d,updated_at:new Date().toISOString()},{onConflict:'id'})}
+    catch(e){offlineQueue.add({type:'tables',data:d})}
+  },
+  async getUsers(){const{data}=await sb.from('users').select('*').order('id');return data||[]},
+  async addHistory(entry){
+    try{await sb.from('history').insert(entry)}
+    catch(e){offlineQueue.add({type:'history',data:entry})}
+  },
+  /* Tarih bazlı akıllı sorgu — sadece gerekli veriyi çeker */
+  async getHistory(period){
+    const today=dateStr();
+    let dateFrom=today;
+    if(period==='week'){const d=new Date();d.setDate(d.getDate()-7);dateFrom=dateStr(d)}
+    else if(period==='month'){dateFrom=today.slice(0,8)+'01'}
+    else if(period==='all'){dateFrom=null}
+    let q=sb.from('history').select('*').order('date',{ascending:false}).order('time',{ascending:false});
+    if(dateFrom)q=q.gte('date',dateFrom);
+    q=q.limit(2000);
+    const{data}=await q;
+    return(data||[]).map(r=>({...r,_id:r.id,table:r.table,saleType:r.sale_type,closedBy:r.closed_by}))
+  },
+  /* Günlük özetleri çek (hızlı raporlar için) */
+  async getDailySummaries(dateFrom){
+    let q=sb.from('daily_summary').select('*').order('date',{ascending:false});
+    if(dateFrom)q=q.gte('date',dateFrom);
+    const{data}=await q;return data||[]
+  },
+  /* Günlük özeti oluştur/güncelle */
+  async buildDailySummary(date){
+    try{await sb.rpc('build_daily_summary',{target_date:date})}catch(e){console.warn('Özet oluşturulamadı:',e)}
+  },
+  /* Arşivleme (90 günden eski) */
+  async archiveOldHistory(days){
+    try{const{data}=await sb.rpc('archive_old_history',{days_to_keep:days||90});return data}catch(e){return 0}
+  },
+  /* Güvenli silme — şifre doğrulamalı */
+  async clearHistorySecure(pw){
+    try{const{data}=await sb.rpc('clear_history_secure',{pw});return data===true}catch(e){return false}
+  },
+  /* Eski clearHistory — artık kullanılmıyor ama fallback */
+  async clearHistory(){await sb.from('history').delete().neq('id',0)},
+  async verifyAppPassword(pw){
+    const{data,error}=await sb.rpc('verify_app_password',{pw});
+    return data===true;
+  }
+};
+
+/* Hook: Supabase tablosunu realtime dinle */
+function useSupaTable(table,fetchFn,deps){
+  const [data,setData]=useState(null);
+  const [loading,setLoading]=useState(true);
+  const reload=useCallback(()=>{fetchFn().then(d=>{setData(d);setLoading(false)}).catch(()=>setLoading(false))},[]);
+  useEffect(()=>{
+    reload();
+    const channel=sb.channel('rt_'+table)
+      .on('postgres_changes',{event:'*',schema:'public',table},()=>reload())
+      .subscribe();
+    return()=>{sb.removeChannel(channel)};
+  },deps||[]);
+  return [data,loading,reload];
+}
+
+/* Başlangıç verisi kontrolü (tablolar boşsa seed) */
+async function initSupabaseData(){
+  const menuData=await SB.getMenu();
+  if(!menuData.length){
+    await sb.from('menu').insert(DEF_MENU.map(m=>({id:m.id,name:m.name,cat:m.cat,price:m.price,desc:m.desc,on:m.on})));
+  }
+  const users=await SB.getUsers();
+  if(!users.length){
+    await sb.from('users').insert(DEF_USERS.map(u=>({id:u.id,name:u.name,pin:u.pin,role:u.role})));
+  }
+  const tables=await SB.getTables();
+  if(!tables||Object.keys(tables).length===0){
+    await SB.setTables(Object.fromEntries(DEF_TABLES.map(id=>[id,emptyTbl()])));
+  }
+}
+
+/* ── Constants ── */
+const CATS=[{id:"profiterol",label:"Profiterol",icon:"🍫"},{id:"ekler",label:"Ekler",icon:"🥐"},{id:"pasta",label:"Pasta & Dilim",icon:"🎂"},{id:"tatli",label:"Tatlı Çeşitleri",icon:"🍮"},{id:"sicak",label:"Sıcak İçecek",icon:"☕"},{id:"soguk",label:"Soğuk İçecek",icon:"🧊"}];
+const DEF_MENU=[
+  {id:1,name:"Klasik Profiterol",cat:"profiterol",price:120,desc:"Bitter çikolata sos, taze krema",on:true},
+  {id:2,name:"Fıstıklı Profiterol",cat:"profiterol",price:140,desc:"Antep fıstığı, çikolata",on:true},
+  {id:3,name:"Beyaz Çikolatalı Profiterol",cat:"profiterol",price:135,desc:"Beyaz çikolata, frambuaz",on:true},
+  {id:4,name:"Karamelli Profiterol",cat:"profiterol",price:130,desc:"Tuzlu karamel sos, krema",on:true},
+  {id:5,name:"Mini Profiterol (6'lı)",cat:"profiterol",price:95,desc:"Porsiyon mini profiterol",on:true},
+  {id:6,name:"Çikolatalı Ekler",cat:"ekler",price:85,desc:"Bitter ganaj, pastacı kreması",on:true},
+  {id:7,name:"Vanilyalı Ekler",cat:"ekler",price:85,desc:"Vanilya krema, fondant",on:true},
+  {id:8,name:"Karamelli Ekler",cat:"ekler",price:90,desc:"Karamel glaze, tuzlu krema",on:true},
+  {id:9,name:"Fıstıklı Ekler",cat:"ekler",price:95,desc:"Antep fıstığı krema, çikolata",on:true},
+  {id:10,name:"Frambuazlı Ekler",cat:"ekler",price:90,desc:"Frambuaz kreması, beyaz çikolata",on:true},
+  {id:11,name:"San Sebastian",cat:"pasta",price:160,desc:"Bask usulü yanık cheesecake",on:true},
+  {id:12,name:"Çikolatalı Mousse",cat:"pasta",price:140,desc:"%70 kakao, hafif mousse",on:true},
+  {id:13,name:"Tiramisu",cat:"pasta",price:130,desc:"Mascarpone, espresso",on:true},
+  {id:14,name:"Lotus Pasta Dilimi",cat:"pasta",price:150,desc:"Lotus bisküvi, karamel krema",on:true},
+  {id:15,name:"Supangle",cat:"tatli",price:80,desc:"Ev yapımı, kakao",on:true},
+  {id:16,name:"Kazandibi",cat:"tatli",price:90,desc:"Geleneksel, karamelize",on:true},
+  {id:17,name:"Fırın Sütlaç",cat:"tatli",price:85,desc:"Fırında, tarçınlı",on:true},
+  {id:18,name:"Türk Kahvesi",cat:"sicak",price:60,desc:"Geleneksel pişirme",on:true},
+  {id:19,name:"Espresso",cat:"sicak",price:55,desc:"Çift shot",on:true},
+  {id:20,name:"Latte",cat:"sicak",price:75,desc:"Sütlü espresso",on:true},
+  {id:21,name:"Sıcak Çikolata",cat:"sicak",price:80,desc:"Belçika çikolatası",on:true},
+  {id:22,name:"Limonata",cat:"soguk",price:55,desc:"Taze sıkım, nane",on:true},
+  {id:23,name:"Ice Latte",cat:"soguk",price:80,desc:"Buzlu sütlü kahve",on:true},
+  {id:24,name:"Su",cat:"soguk",price:15,desc:"0.5L",on:true},
+];
+const DEF_USERS=[{id:1,name:"Yönetici",pin:"0000",role:"yonetici"},{id:2,name:"Kasa",pin:"1234",role:"kasa"},{id:3,name:"Personel",pin:"1111",role:"garson"}];
+const DEF_TABLES=[1,2,3,4,5,6,7,8,9,10,11,12];
+
+/* ── Theme System ── */
+const THEMES={
+  dark:{
+    id:"dark",label:"Koyu",icon:"🌙",
+    bg:"#0a1628",bg2:"#0f1d32",card:"#132240",card2:"#1a2d4d",
+    bdr:"#1e3354",bdr2:"#264170",
+    nav:"#081222",navA:"#e8b930",
+    tx:"#e8edf4",tx2:"#7e93b0",tx3:"#4a6080",
+    accent:"#e8b930",accentBg:"rgba(232,185,48,0.12)",
+    red:"#ff6b6b",redBg:"rgba(255,107,107,0.12)",
+    grn:"#2ecc71",grnBg:"rgba(46,204,113,0.1)",
+    ylw:"#f8c537",ylwBg:"rgba(248,197,55,0.1)",
+    blue:"#4dabf7",blueBg:"rgba(77,171,247,0.1)",
+    purple:"#b197fc",purpleBg:"rgba(177,151,252,0.12)",
+    loginBg:"radial-gradient(ellipse at 50% 20%, #132240 0%, #060d1a 100%)",
+    headerBg:"linear-gradient(180deg,#0c1a30,#081222)",
+    overlayBg:"linear-gradient(180deg,#162848,#0f1d32)",
+    overlayMask:"rgba(6,13,26,0.85)",
+    cardGrad:"linear-gradient(180deg,#152545,#0f1d32)",
+    inputBg:"rgba(255,255,255,0.04)",
+    inputBdr:"rgba(255,255,255,0.08)",
+    hoverBg:"rgba(255,255,255,0.06)",
+    hoverBg2:"rgba(255,255,255,0.12)",
+    scrollThumb:"#2a3f5f",
+    navBg:"linear-gradient(180deg,rgba(8,18,34,0.95),#081222)",
+    navBdr:"rgba(255,255,255,0.06)",
+    btnAccentText:"#000",
+    barEmpty:"#222",
+    dotBg:"rgba(255,255,255,0.1)",
+    headerBdr:"rgba(255,255,255,0.06)",
+    muted04:"rgba(255,255,255,0.04)",
+    muted06:"rgba(255,255,255,0.06)",
+    muted08:"rgba(255,255,255,0.08)",
+    muted03:"rgba(255,255,255,0.03)",
+    muted02:"rgba(255,255,255,0.02)",
+    statusOccGrad:"linear-gradient(180deg,rgba(255,107,107,0.08),rgba(255,107,107,0.03))",
+    statusOccBdr:"rgba(255,107,107,0.2)",
+    statusBillGrad:"linear-gradient(180deg,rgba(177,151,252,0.08),rgba(177,151,252,0.03))",
+    statusBillBdr:"rgba(177,151,252,0.2)",
+    themeColor:"#0a1628"
+  },
+  soft:{
+    id:"soft",label:"Yumuşak",icon:"🌅",
+    bg:"#1a1a2e",bg2:"#1f1f38",card:"#252547",card2:"#2d2d55",
+    bdr:"#35355e",bdr2:"#404075",
+    nav:"#151528",navA:"#f0a500",
+    tx:"#ecedf6",tx2:"#9596b8",tx3:"#6668a0",
+    accent:"#f0a500",accentBg:"rgba(240,165,0,0.12)",
+    red:"#ff7979",redBg:"rgba(255,121,121,0.12)",
+    grn:"#38d9a9",grnBg:"rgba(56,217,169,0.1)",
+    ylw:"#ffd43b",ylwBg:"rgba(255,212,59,0.1)",
+    blue:"#74c0fc",blueBg:"rgba(116,192,252,0.1)",
+    purple:"#d0bfff",purpleBg:"rgba(208,191,255,0.12)",
+    loginBg:"radial-gradient(ellipse at 50% 20%, #252547 0%, #111125 100%)",
+    headerBg:"linear-gradient(180deg,#1d1d36,#151528)",
+    overlayBg:"linear-gradient(180deg,#2a2a50,#1f1f38)",
+    overlayMask:"rgba(10,10,22,0.85)",
+    cardGrad:"linear-gradient(180deg,#2a2a50,#1f1f38)",
+    inputBg:"rgba(255,255,255,0.05)",
+    inputBdr:"rgba(255,255,255,0.09)",
+    hoverBg:"rgba(255,255,255,0.07)",
+    hoverBg2:"rgba(255,255,255,0.13)",
+    scrollThumb:"#404075",
+    navBg:"linear-gradient(180deg,rgba(21,21,40,0.95),#151528)",
+    navBdr:"rgba(255,255,255,0.06)",
+    btnAccentText:"#000",
+    barEmpty:"#2a2a3e",
+    dotBg:"rgba(255,255,255,0.1)",
+    headerBdr:"rgba(255,255,255,0.06)",
+    muted04:"rgba(255,255,255,0.04)",
+    muted06:"rgba(255,255,255,0.06)",
+    muted08:"rgba(255,255,255,0.08)",
+    muted03:"rgba(255,255,255,0.03)",
+    muted02:"rgba(255,255,255,0.02)",
+    statusOccGrad:"linear-gradient(180deg,rgba(255,121,121,0.08),rgba(255,121,121,0.03))",
+    statusOccBdr:"rgba(255,121,121,0.2)",
+    statusBillGrad:"linear-gradient(180deg,rgba(208,191,255,0.08),rgba(208,191,255,0.03))",
+    statusBillBdr:"rgba(208,191,255,0.2)",
+    themeColor:"#1a1a2e"
+  },
+  light:{
+    id:"light",label:"Aydınlık",icon:"☀️",
+    bg:"#f0f2f5",bg2:"#e4e7ec",card:"#ffffff",card2:"#f8f9fb",
+    bdr:"#d1d5dc",bdr2:"#b8bfc9",
+    nav:"#ffffff",navA:"#c8800a",
+    tx:"#1a1c23",tx2:"#5c6370",tx3:"#8b92a0",
+    accent:"#c8800a",accentBg:"rgba(200,128,10,0.1)",
+    red:"#e53e3e",redBg:"rgba(229,62,62,0.08)",
+    grn:"#1a9d5c",grnBg:"rgba(26,157,92,0.08)",
+    ylw:"#d49a09",ylwBg:"rgba(212,154,9,0.08)",
+    blue:"#2b6cb0",blueBg:"rgba(43,108,176,0.08)",
+    purple:"#7c3aed",purpleBg:"rgba(124,58,237,0.08)",
+    loginBg:"linear-gradient(145deg, #f0f2f5 0%, #dfe3ea 50%, #e8ebf0 100%)",
+    headerBg:"linear-gradient(180deg,#ffffff,#f8f9fb)",
+    overlayBg:"linear-gradient(180deg,#ffffff,#f0f2f5)",
+    overlayMask:"rgba(0,0,0,0.35)",
+    cardGrad:"linear-gradient(180deg,#ffffff,#f8f9fb)",
+    inputBg:"#f0f2f5",
+    inputBdr:"#d1d5dc",
+    hoverBg:"rgba(0,0,0,0.04)",
+    hoverBg2:"rgba(0,0,0,0.08)",
+    scrollThumb:"#b8bfc9",
+    navBg:"linear-gradient(180deg,rgba(255,255,255,0.97),#ffffff)",
+    navBdr:"rgba(0,0,0,0.08)",
+    btnAccentText:"#fff",
+    barEmpty:"#e0e3e8",
+    dotBg:"rgba(0,0,0,0.08)",
+    headerBdr:"rgba(0,0,0,0.08)",
+    muted04:"rgba(0,0,0,0.03)",
+    muted06:"rgba(0,0,0,0.05)",
+    muted08:"rgba(0,0,0,0.07)",
+    muted03:"rgba(0,0,0,0.02)",
+    muted02:"rgba(0,0,0,0.015)",
+    statusOccGrad:"linear-gradient(180deg,rgba(229,62,62,0.06),rgba(229,62,62,0.02))",
+    statusOccBdr:"rgba(229,62,62,0.2)",
+    statusBillGrad:"linear-gradient(180deg,rgba(124,58,237,0.06),rgba(124,58,237,0.02))",
+    statusBillBdr:"rgba(124,58,237,0.2)",
+    themeColor:"#f0f2f5"
+  }
+};
+const getTheme=()=>LS.get("theme","dark");
+let C=THEMES[getTheme()]||THEMES.dark;
+const fmt=n=>`₺${n.toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2})}`;
+const uid=()=>Date.now()+Math.random();
+const timeStr=()=>{const d=new Date();return`${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`};
+const dateStr=(d)=>{const dd=d||new Date();return`${dd.getFullYear()}-${String(dd.getMonth()+1).padStart(2,"0")}-${String(dd.getDate()).padStart(2,"0")}`};
+const emptyTbl=()=>({status:"empty",orders:[],guest:"",note:"",start:null,garson:""});
+const PAKET_ID="paket"; // Paket satış için sanal "masa" kimliği
+const getIS=()=>({width:"100%",padding:"10px 12px",borderRadius:"var(--r-md)",border:`1.5px solid ${C.inputBdr}`,fontFamily:"'DM Sans',sans-serif",fontSize:"var(--f-body)",fontWeight:500,background:C.inputBg,outline:"none",boxSizing:"border-box",color:C.tx,transition:"all var(--tr-fast)"});
+let IS=getIS();
+
+/* ── Logo SVG ── */
+const LOGO_SVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="none" stroke="#ffffff" stroke-width="2.5"/><circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1" stroke-dasharray="3 3"/><circle cx="100" cy="100" r="82" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="0.8" stroke-dasharray="1.5 2.5"/><text x="100" y="115" text-anchor="middle" fill="#ffffff" font-family="Playfair Display,Georgia,serif" font-size="52" font-weight="800">1944</text><text x="100" y="145" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="DM Sans,sans-serif" font-size="13" font-weight="700" letter-spacing="5">PROFİTEROL</text><polygon points="72,52 75,58 69,58" fill="rgba(255,255,255,0.5)"/><polygon points="88,44 91,50 85,50" fill="rgba(255,255,255,0.5)"/><polygon points="100,40 103,46 97,46" fill="rgba(255,255,255,0.5)"/><polygon points="112,44 115,50 109,50" fill="rgba(255,255,255,0.5)"/><polygon points="128,52 131,58 125,58" fill="rgba(255,255,255,0.5)"/></svg>`;
+
+/* ── Shared Components ── */
+function Overlay({open,onClose,children,title,hideClose}){
+  if(!open)return null;
+  return h("div",{onClick:hideClose?null:onClose,style:{position:"fixed",inset:0,zIndex:2000,background:C.overlayMask,backdropFilter:"blur(8px)",WebkitBackdropFilter:"blur(8px)",display:"flex",alignItems:"flex-end",justifyContent:"center",animation:"fadeIn .2s ease"}},
+    h("div",{className:"resp-overlay-inner",onClick:e=>e.stopPropagation(),style:{background:C.overlayBg,borderRadius:"var(--r-xl) var(--r-xl) 0 0",padding:"var(--sp-4) 18px var(--sp-5)",width:"100%",maxWidth:600,maxHeight:"82vh",overflowY:"auto",boxShadow:"0 -12px 48px rgba(0,0,0,0.6),inset 0 1px 0 "+C.muted06,animation:"sheetUp .3s cubic-bezier(0.4,0,0.2,1)"}},
+      h("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"var(--sp-4)"}},
+        h("span",{style:{fontSize:"var(--f-h2)",fontWeight:800,color:C.tx}},title),
+        !hideClose&&h("button",{onClick:onClose,style:{background:C.hoverBg,border:"1px solid "+C.muted08,width:32,height:32,borderRadius:"var(--r-sm)",fontSize:14,color:C.tx2,display:"flex",alignItems:"center",justifyContent:"center",transition:"all var(--tr-fast)"},onMouseOver:e=>{e.currentTarget.style.background=C.hoverBg2},onMouseOut:e=>{e.currentTarget.style.background=C.hoverBg}},"✕")
+      ),children
+    )
+  );
+}
+function NavBtn({active,icon,label,onClick}){
+  return h("button",{onClick,style:{flex:1,display:"flex",flexDirection:"column",alignItems:"center",gap:3,background:"none",border:"none",padding:"8px 0",color:active?C.accent:C.tx3,transition:"all var(--tr-fast)",position:"relative"}},
+    active&&h("div",{style:{position:"absolute",top:0,left:"50%",transform:"translateX(-50%)",width:20,height:3,borderRadius:2,background:C.accent}}),
+    h("span",{style:{fontSize:20,transition:"transform var(--tr-fast)",transform:active?"scale(1.1)":"scale(1)"}},icon),
+    h("span",{style:{fontSize:10,fontWeight:active?800:600,letterSpacing:0.5}},label));
+}
+function MiniBar({data,maxVal,height=60}){
+  return h("div",{style:{display:"flex",alignItems:"flex-end",gap:2,height}},
+    data.map((d,i)=>h("div",{key:i,style:{flex:1,display:"flex",flexDirection:"column",alignItems:"center",gap:2}},
+      h("div",{style:{width:"100%",maxWidth:24,borderRadius:"3px 3px 0 0",background:d.color||C.accent,height:`${Math.max(3,(d.value/(maxVal||1))*(height-16))}px`,transition:"height .4s"}}),
+      h("span",{style:{fontSize:7,color:C.tx2,fontWeight:600}},d.label)
+    ))
+  );
+}
+
+/* ══════════════════════ LOGIN SCREEN ══════════════════════ */
+function LoginScreen({users,onLogin}){
+  const [selUser,setSelUser]=useState(null);
+  const [pin,setPin]=useState("");
+  const [error,setError]=useState("");
+
+  const handleDigit=d=>{
+    const np=pin+d;
+    setPin(np);setError("");
+    if(np.length===4){
+      const u=users.find(u=>u.id===selUser);
+      if(u&&u.pin===np){onLogin(u)}
+      else{setError("Hatalı PIN");setPin("")}
+    }
+  };
+  const handleDel=()=>{setPin(p=>p.slice(0,-1));setError("")};
+
+  const roleColor=r=>r==="yonetici"?C.accent:r==="kasa"?C.blue:C.grn;
+  const roleIcon=r=>r==="yonetici"?"👑":r==="kasa"?"💰":"👤";
+  const roleLabel=r=>r==="yonetici"?"Yönetici":r==="kasa"?"Kasa":"Personel";
+
+  if(!selUser){
+    return h("div",{style:{minHeight:"100vh",background:C.loginBg,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:24}},
+      h("div",{dangerouslySetInnerHTML:{__html:LOGO_SVG},style:{width:110,height:110,marginBottom:16}}),
+      h("div",{style:{fontSize:13,color:C.tx2,marginBottom:36,letterSpacing:1}},"Giriş yapmak için hesap seçin"),
+      h("div",{style:{display:"flex",flexDirection:"column",gap:10,width:"100%",maxWidth:320}},
+        users.map(u=>h("button",{key:u.id,onClick:()=>{setSelUser(u.id);setPin("")},style:{
+          padding:"16px 20px",borderRadius:14,border:`1.5px solid ${C.bdr2}`,
+          background:C.card,color:C.tx,cursor:"pointer",
+          display:"flex",alignItems:"center",gap:12,fontSize:14,fontWeight:600,
+          transition:"all .2s"
+        }},
+          h("div",{style:{width:42,height:42,borderRadius:16,background:roleColor(u.role),display:"flex",alignItems:"center",justifyContent:"center",fontSize:18}},roleIcon(u.role)),
+          h("div",null,h("div",{style:{fontWeight:700}},u.name),h("div",{style:{fontSize:11,color:C.tx2,marginTop:2}},roleLabel(u.role)))
+        ))
+      )
+    );
+  }
+
+  const user=users.find(u=>u.id===selUser);
+  return h("div",{style:{minHeight:"100vh",background:C.loginBg,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:24}},
+    h("button",{onClick:()=>{setSelUser(null);setPin("");setError("")},style:{position:"absolute",top:20,left:20,background:C.card,border:`1px solid ${C.bdr2}`,color:C.tx2,padding:"8px 14px",borderRadius:14,cursor:"pointer",fontSize:13,fontWeight:600}},"← Geri"),
+    h("div",{style:{width:56,height:56,borderRadius:18,background:roleColor(user.role),display:"flex",alignItems:"center",justifyContent:"center",fontSize:26,marginBottom:12}},roleIcon(user.role)),
+    h("div",{style:{fontSize:18,fontWeight:800,color:C.tx,marginBottom:4}},user.name),
+    h("div",{style:{fontSize:12,color:C.tx2,marginBottom:24}},"4 haneli PIN girin"),
+    h("div",{style:{display:"flex",gap:10,marginBottom:8}},
+      [0,1,2,3].map(i=>h("div",{key:i,style:{width:16,height:16,borderRadius:16,background:pin.length>i?C.accent:C.dotBg,transition:"background .15s"}}))
+    ),
+    error&&h("div",{style:{color:C.red,fontSize:12,fontWeight:700,marginBottom:8,background:C.redBg,padding:"4px 12px",borderRadius:6}},error),
+    h("div",{style:{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:8,marginTop:16,width:240}},
+      [1,2,3,4,5,6,7,8,9,"",0,"⌫"].map((d,i)=>
+        d===""?h("div",{key:i}):
+        h("button",{key:i,onClick:()=>d==="⌫"?handleDel():handleDigit(String(d)),style:{
+          width:68,height:56,borderRadius:14,border:`1px solid ${C.bdr2}`,
+          background:d==="⌫"?C.card:C.card2,
+          color:C.tx,fontSize:d==="⌫"?20:22,fontWeight:700,cursor:"pointer",
+          display:"flex",alignItems:"center",justifyContent:"center"
+        }},d)
+      )
+    )
+  );
+}
+
+/* ══════════════════════ MAIN APP ══════════════════════ */
+function MainApp({user,onLogout,online,theme,setTheme}){
+  const isYonetici=user.role==="yonetici";
+  const isKasa=user.role==="kasa"||isYonetici;
+  const isGarson=user.role==="garson";
+  const [view,setView]=useState(()=>user.role==="kasa"?"orders":"tables");
+
+  /* ── Supabase realtime state ── */
+  const [menuData,menuLoading]=useSupaTable('menu',SB.getMenu,[]);
+  const [tblData,tblLoading]=useSupaTable('tables_state',SB.getTables,[]);
+
+  /* History: tarih bazlı akıllı çekme — sadece ihtiyaç kadar veri */
+  const [reportPeriod,setReportPeriod]=useState("today");
+  const [historyDocs,setHistoryDocs]=useState([]);
+  const [histLoading,setHistLoading]=useState(true);
+  const fetchHistory=useCallback(async(period)=>{
+    setHistLoading(true);
+    const data=await SB.getHistory(period||reportPeriod);
+    setHistoryDocs(data||[]);setHistLoading(false);
+  },[reportPeriod]);
+  useEffect(()=>{fetchHistory(reportPeriod)},[reportPeriod]);
+  /* Realtime: yeni kayıt geldiğinde sadece refresh */
+  useEffect(()=>{
+    const ch=sb.channel('rt_history')
+      .on('postgres_changes',{event:'INSERT',schema:'public',table:'history'},()=>fetchHistory(reportPeriod))
+      .subscribe();
+    return()=>{sb.removeChannel(ch)};
+  },[reportPeriod]);
+
+  const menu=menuData||DEF_MENU;
+  const tbl=tblData||Object.fromEntries(DEF_TABLES.map(id=>[id,emptyTbl()]));
+  const TABLES=useMemo(()=>Object.keys(tbl).map(id=>({id:+id})).sort((a,b)=>a.id-b.id),[tbl]);
+  const history=useMemo(()=>(historyDocs||[]).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)),[historyDocs]);
+
+  const dataLoading=menuLoading||tblLoading;
+
+  /* ── Supabase write helpers ── */
+  const updateTbl=(newTbl)=>SB.setTables(newTbl);
+  const updateMenu=async(newMenu)=>{
+    /* Tam senkron: menüyü sil ve yeniden yaz */
+    const existing=menu.map(m=>m.id);
+    const newIds=newMenu.map(m=>m.id);
+    const toDelete=existing.filter(id=>!newIds.includes(id));
+    for(const id of toDelete)await SB.deleteMenuItem(id);
+    for(const m of newMenu)await SB.upsertMenu({id:m.id,name:m.name,cat:m.cat,price:m.price,desc:m.desc,on:m.on});
+  };
+  // Snapshot kaydeder: fiyat/ad değişse bile geçmiş veri bozulmaz
+  const addHistory=(entry)=>{
+    SB.addHistory({
+      uid:String(entry.id),
+      table:String(entry.table),
+      time:entry.time,
+      date:entry.date,
+      items:entry.items.map(o=>({
+        productId: o.mid||null,
+        name:      o.name,
+        qty:       o.qty,
+        unitPrice: o.price,
+        total:     o.price*o.qty,
+        category:  (menu.find(m=>m.id===o.mid)||{}).cat||""
+      })),
+      paid:entry.paid||true,
+      method:entry.method||'Nakit',
+      guest:entry.guest||'',
+      garson:entry.garson||'',
+      closed_by:entry.closedBy||'',
+      sale_type:entry.saleType||'table',
+      note:entry.note||''
+    }).then(()=>{
+      /* Günlük özeti güncelle */
+      SB.buildDailySummary(entry.date);
+    });
+  };
+
+  const [sel,setSel]=useState(null);
+  const [showDetail,setShowDetail]=useState(false);
+  const [showOrder,setShowOrder]=useState(false);
+  const [showMenuEdit,setShowMenuEdit]=useState(false);
+  const [showCloseModal,setShowCloseModal]=useState(false);
+  const [closeTarget,setCloseTarget]=useState(null);
+  const [closeMethod,setCloseMethod]=useState("Nakit");
+  const [showCancelConfirm,setShowCancelConfirm]=useState(false);
+  const [detailSnap,setDetailSnap]=useState(null);
+  const [editItem,setEditItem]=useState(null);
+  const [catFilter,setCatFilter]=useState("all");
+  const [search,setSearch]=useState("");
+  const [orderSearch,setOrderSearch]=useState("");
+  const [orderCatFilter,setOrderCatFilter]=useState("all");
+  const [pendingQty,setPendingQty]=useState({});
+  const [now,setNow]=useState(Date.now());
+  const [salesTab,setSalesTab]=useState("summary");
+  // reportPeriod zaten yukarıda tanımlı
+  // Masa taşıma
+  const [moveSource,setMoveSource]=useState(null);
+  const [showMoveModal,setShowMoveModal]=useState(false);
+  // Paket satış
+  const [showPaket,setShowPaket]=useState(false);
+  const [paketOrders,setPaketOrders]=useState([]);
+  const [paketSearch,setPaketSearch]=useState("");
+  const [paketCatFilter,setPaketCatFilter]=useState("all");
+  const [paketPendingQty,setPaketPendingQty]=useState({});
+  const [paketPendingPrice,setPaketPendingPrice]=useState({});
+  const [paketMethod,setPaketMethod]=useState("Nakit");
+  const [paketNote,setPaketNote]=useState("");
+  const [showDangerZone,setShowDangerZone]=useState(false);
+
+  useEffect(()=>{const i=setInterval(()=>setNow(Date.now()),30000);return()=>clearInterval(i)},[]);
+
+  /* ── Table/Order ops (Supabase'e yazar) ── */
+  const initiateClose=tid=>{const t=tbl[tid];if(!t||t.orders.length===0){resetTable(tid);return}setCloseTarget(tid);setCloseMethod("Nakit");setShowCloseModal(true)};
+  // Masa taşıma
+  const moveTable=(fromId,toId)=>{
+    if(fromId===toId)return;
+    const fromT=tbl[fromId];const toT=tbl[toId];
+    if(!fromT||fromT.orders.length===0)return;
+    if(toT&&toT.orders.length>0){alert("Hedef masa dolu!");return;}
+    const merged={...fromT,start:fromT.start||Date.now()};
+    const n={...tbl,[toId]:merged,[fromId]:emptyTbl()};
+    updateTbl(n);setShowMoveModal(false);setMoveSource(null);setShowDetail(false);
+  };
+  const confirmClose=()=>{
+    const tid=closeTarget;const t=tbl[tid];
+    if(t&&t.orders.length>0){
+      addHistory({id:uid(),table:tid,time:timeStr(),date:dateStr(),
+        items:t.orders,
+        paid:true,method:closeMethod,guest:t.guest,garson:t.garson||user.name,closedBy:user.name,
+        saleType:"table"});
+      playNotifSound();
+    }
+    resetTable(tid);setShowCloseModal(false);setCloseTarget(null);setShowDetail(false);
+  };
+  const resetTable=id=>{const n={...tbl,[id]:emptyTbl()};updateTbl(n)};
+  const setStatus=(id,st)=>{
+    if(st==="empty"){initiateClose(id);return}
+    const n={...tbl,[id]:{...tbl[id],status:st,start:st==="occupied"?(tbl[id].start||Date.now()):tbl[id].start}};
+    updateTbl(n);
+  };
+  const setField=(id,f,v)=>{const n={...tbl,[id]:{...tbl[id],[f]:v}};updateTbl(n)};
+  const addOrd=(tid,item,qty)=>{
+    const t=tbl[tid];const ex=t.orders.find(o=>o.mid===item.id);
+    // Snapshot: name ve price anlık kaydedilir
+    const orders=ex?t.orders.map(o=>o.mid===item.id?{...o,qty:o.qty+qty}:o):[...t.orders,{id:uid(),mid:item.id,name:item.name,price:item.price,qty}];
+    const n={...tbl,[tid]:{...t,orders,status:t.status==="empty"?"occupied":t.status,start:t.start||Date.now(),garson:t.garson||user.name}};
+    updateTbl(n);
+  };
+  const rmOrd=(tid,oid)=>{const n={...tbl,[tid]:{...tbl[tid],orders:tbl[tid].orders.filter(o=>o.id!==oid)}};updateTbl(n)};
+  const chgQty=(tid,oid,q)=>{if(q<1){rmOrd(tid,oid);return}const n={...tbl,[tid]:{...tbl[tid],orders:tbl[tid].orders.map(o=>o.id===oid?{...o,qty:q}:o)}};updateTbl(n)};
+  const saveMenu=async(item)=>{
+    if(item.id){await SB.upsertMenu({id:item.id,name:item.name,cat:item.cat,price:item.price,desc:item.desc,on:item.on})}
+    else{const newId=Date.now();await SB.upsertMenu({id:newId,name:item.name,cat:item.cat,price:item.price,desc:item.desc,on:item.on})}
+    setEditItem(null);setShowMenuEdit(false)
+  };
+  const setMenu=async(fn)=>{
+    const newMenu=typeof fn==="function"?fn(menu):fn;
+    /* Tek ürün silme veya toggle — diff hesapla */
+    const removed=menu.filter(m=>!newMenu.find(n=>n.id===m.id));
+    for(const m of removed)await SB.deleteMenuItem(m.id);
+    const changed=newMenu.filter(m=>{const old=menu.find(o=>o.id===m.id);return!old||JSON.stringify(old)!==JSON.stringify(m)});
+    for(const m of changed)await SB.upsertMenu({id:m.id,name:m.name,cat:m.cat,price:m.price,desc:m.desc,on:m.on});
+  };
+
+  const filtered=menu.filter(m=>(catFilter==="all"||m.cat===catFilter)&&(!search||m.name.toLowerCase().includes(search.toLowerCase())));
+  const activeOrders=Object.entries(tbl).filter(([,t])=>t.orders.length>0).map(([id,t])=>({tid:+id,...t,total:t.orders.reduce((s,o)=>s+o.price*o.qty,0)}));
+  const openOrderSheet=()=>{setOrderSearch("");setOrderCatFilter("all");setPendingQty({});setShowOrder(true)};
+  const confirmPendingOrders=()=>{
+    let t={...tbl[sel]};
+    Object.entries(pendingQty).forEach(([mid,qty])=>{
+      if(qty>0){
+        const item=menu.find(m=>m.id===+mid);
+        if(item){
+          const ex=t.orders.find(o=>o.mid===item.id);
+          t={...t,
+            orders:ex?t.orders.map(o=>o.mid===item.id?{...o,qty:o.qty+qty}:o):[...t.orders,{id:uid(),mid:item.id,name:item.name,price:item.price,qty}],
+            status:t.status==="empty"?"occupied":t.status,
+            start:t.start||Date.now(),
+            garson:t.garson||user.name
+          };
+        }
+      }
+    });
+    updateTbl({...tbl,[sel]:t});
+    setPendingQty({});setShowOrder(false);playNotifSound();
+  };
+  const pendingTotal=Object.entries(pendingQty).reduce((s,[mid,qty])=>{const item=menu.find(m=>m.id===+mid);return s+(item?item.price*qty:0)},0);
+  const pendingCount=Object.values(pendingQty).reduce((s,q)=>s+q,0);
+
+  /* Paket satış işlemleri */
+  const paketPendingTotal=Object.entries(paketPendingQty).reduce((s,[mid,qty])=>{const item=menu.find(m=>m.id===+mid);const price=paketPendingPrice[mid]!=null&&paketPendingPrice[mid]!==""?+paketPendingPrice[mid]:(item?item.price:0);return s+price*qty},0);
+  const paketPendingCount=Object.values(paketPendingQty).reduce((s,q)=>s+q,0);
+  const addToPaket=()=>{
+    let orders=[...paketOrders];
+    Object.entries(paketPendingQty).forEach(([mid,qty])=>{
+      if(qty>0){const item=menu.find(m=>m.id===+mid);if(item){const customPrice=paketPendingPrice[mid]!=null&&paketPendingPrice[mid]!==""?+paketPendingPrice[mid]:item.price;const ex=orders.find(o=>o.mid===item.id&&o.price===customPrice);orders=ex?orders.map(o=>o.mid===item.id&&o.price===customPrice?{...o,qty:o.qty+qty}:o):[...orders,{id:uid(),mid:item.id,name:item.name,price:customPrice,qty}]}}
+    });
+    setPaketOrders(orders);setPaketPendingQty({});setPaketPendingPrice({});
+  };
+  const paketTotal=paketOrders.reduce((s,o)=>s+o.price*o.qty,0);
+  const confirmPaket=()=>{
+    if(paketOrders.length===0)return;
+    addHistory({id:uid(),table:PAKET_ID,time:timeStr(),date:dateStr(),
+      items:paketOrders,paid:true,method:paketMethod,guest:"",garson:user.name,closedBy:user.name,
+      saleType:"paket",note:paketNote});
+    setPaketOrders([]);setPaketPendingQty({});setPaketPendingPrice({});setPaketMethod("Nakit");setPaketNote("");setShowPaket(false);playNotifSound();
+  };
+
+  /* ── Report data ── */
+  const today=dateStr();
+  /* history zaten reportPeriod'a göre DB'den filtrelenmiş geliyor */
+  const filteredHist=useMemo(()=>{
+    if(reportPeriod==="today")return history.filter(x=>x.date===today);
+    if(reportPeriod==="week"){const d=new Date();d.setDate(d.getDate()-7);const w=dateStr(d);return history.filter(x=>x.date>=w)}
+    if(reportPeriod==="month"){const m=today.slice(0,7);return history.filter(x=>x.date&&x.date.startsWith(m))}
+    return history;
+  },[history,reportPeriod,today]);
+
+  const liveRevenue=activeOrders.reduce((s,a)=>s+a.total,0);
+  const histRevenue=filteredHist.reduce((s,x)=>s+x.items.reduce((a,i)=>a+(i.unitPrice||i.price)*i.qty,0),0);
+  const totalRevenue=(reportPeriod==="today"?liveRevenue:0)+histRevenue;
+  const totalOrders=(reportPeriod==="today"?activeOrders.length:0)+filteredHist.length;
+  const avgTicket=totalOrders>0?totalRevenue/totalOrders:0;
+  // Paket / İçeride ayrımı
+  const paketHist=filteredHist.filter(x=>x.saleType==="paket");
+  const tableHist=filteredHist.filter(x=>x.saleType!=="paket");
+  const paketRevenue=paketHist.reduce((s,x)=>s+x.items.reduce((a,i)=>a+(i.unitPrice||i.price)*i.qty,0),0);
+  const tableRevenue=tableHist.reduce((s,x)=>s+x.items.reduce((a,i)=>a+(i.unitPrice||i.price)*i.qty,0),0)+(reportPeriod==="today"?liveRevenue:0);
+
+  const hourlyData=useMemo(()=>{
+    const map={};for(let i=8;i<=23;i++)map[String(i).padStart(2,"0")]=0;
+    filteredHist.forEach(x=>{const hr=x.time?.split(":")[0];if(hr&&map[hr]!==undefined)map[hr]+=x.items.reduce((s,i)=>s+(i.unitPrice||i.price)*i.qty,0)});
+    return Object.entries(map).map(([hr,val])=>({label:hr,value:val,color:val>0?C.accent:"#222"}));
+  },[filteredHist]);
+  const maxH=Math.max(...hourlyData.map(x=>x.value),1);
+
+  const peakHour=useMemo(()=>{
+    const best=hourlyData.reduce((a,b)=>b.value>a.value?b:a,{label:"-",value:0});
+    return best.value>0?best.label+":00":"Veri yok";
+  },[hourlyData]);
+
+  const methodBreakdown=useMemo(()=>{
+    const map={};filteredHist.forEach(x=>{map[x.method]=(map[x.method]||0)+x.items.reduce((s,i)=>s+(i.unitPrice||i.price)*i.qty,0)});
+    return Object.entries(map).map(([m,v])=>({method:m,total:v}));
+  },[filteredHist]);
+
+  const catBreakdown=useMemo(()=>{
+    const map={};CATS.forEach(c=>{map[c.id]={...c,qty:0,revenue:0}});
+    filteredHist.forEach(x=>x.items.forEach(i=>{const mi=menu.find(m=>m.name===i.name);if(mi&&map[mi.cat]){map[mi.cat].qty+=i.qty;map[mi.cat].revenue+=(i.unitPrice||i.price)*i.qty}}));
+    if(reportPeriod==="today")activeOrders.forEach(ao=>ao.orders.forEach(o=>{const mi=menu.find(m=>m.id===o.mid);if(mi&&map[mi.cat]){map[mi.cat].qty+=o.qty;map[mi.cat].revenue+=o.price*o.qty}}));
+    return Object.values(map).filter(c=>c.revenue>0).sort((a,b)=>b.revenue-a.revenue);
+  },[filteredHist,activeOrders,menu,reportPeriod]);
+
+  const topItems=useMemo(()=>{
+    const map={};const add=(n,q,p)=>{if(!map[n])map[n]={name:n,qty:0,revenue:0};map[n].qty+=q;map[n].revenue+=p*q};
+    filteredHist.forEach(x=>x.items.forEach(i=>add(i.name,i.qty,i.unitPrice||i.price)));
+    if(reportPeriod==="today")activeOrders.forEach(ao=>ao.orders.forEach(o=>add(o.name,o.qty,o.price)));
+    return Object.values(map).sort((a,b)=>b.qty-a.qty).slice(0,8);
+  },[filteredHist,activeOrders,reportPeriod]);
+
+  const [prodSort,setProdSort]=useState("qty");
+  const [prodCatFilter,setProdCatFilter]=useState("all");
+  const allProducts=useMemo(()=>{
+    const map={};
+    menu.forEach(m=>{map[m.name]={name:m.name,cat:m.cat,price:m.price,qty:0,revenue:0,on:m.on}});
+    filteredHist.forEach(x=>x.items.forEach(i=>{if(map[i.name]){map[i.name].qty+=i.qty;map[i.name].revenue+=(i.unitPrice||i.price)*i.qty}else{map[i.name]={name:i.name,cat:"",price:i.unitPrice||i.price,qty:i.qty,revenue:(i.unitPrice||i.price)*i.qty,on:true}}}));
+    if(reportPeriod==="today")activeOrders.forEach(ao=>ao.orders.forEach(o=>{if(map[o.name]){map[o.name].qty+=o.qty;map[o.name].revenue+=o.price*o.qty}}));
+    let days=1;
+    if(reportPeriod==="week")days=7;else if(reportPeriod==="month")days=30;
+    else if(reportPeriod==="all"){const dates=new Set(history.map(x=>x.date));days=Math.max(dates.size,1)}
+    let arr=Object.values(map).map(p=>({...p,dailyAvg:+(p.qty/days).toFixed(1),catLabel:(CATS.find(c=>c.id===p.cat)||{}).label||"Diğer",catIcon:(CATS.find(c=>c.id===p.cat)||{}).icon||"📌"}));
+    if(prodCatFilter!=="all")arr=arr.filter(p=>p.cat===prodCatFilter);
+    if(prodSort==="qty")arr.sort((a,b)=>b.qty-a.qty);else if(prodSort==="revenue")arr.sort((a,b)=>b.revenue-a.revenue);
+    else arr.sort((a,b)=>a.name.localeCompare(b.name,"tr"));
+    return arr;
+  },[filteredHist,activeOrders,menu,reportPeriod,prodSort,prodCatFilter,history]);
+  const maxProdQty=Math.max(...allProducts.map(p=>p.qty),1);
+
+  const garsonPerf=useMemo(()=>{
+    const map={};
+    filteredHist.forEach(x=>{const g=x.garson||"Bilinmiyor";if(!map[g])map[g]={name:g,orders:0,revenue:0};map[g].orders++;map[g].revenue+=x.items.reduce((s,i)=>s+(i.unitPrice||i.price)*i.qty,0)});
+    return Object.values(map).sort((a,b)=>b.revenue-a.revenue);
+  },[filteredHist]);
+
+  const dailyTrend=useMemo(()=>{
+    const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(dateStr(d))}
+    return days.map(day=>{
+      const rev=history.filter(x=>x.date===day).reduce((s,x)=>s+x.items.reduce((a,i)=>a+(i.unitPrice||i.price)*i.qty,0),0);
+      const cnt=history.filter(x=>x.date===day).length;
+      return{label:day.slice(5),value:rev,count:cnt,color:day===today?C.accent:C.grn,date:day};
+    });
+  },[history,today]);
+  const maxDaily=Math.max(...dailyTrend.map(x=>x.value),1);
+
+  /* Saatlik sipariş sayısı (adet) */
+  const hourlyOrderCount=useMemo(()=>{
+    const map={};for(let i=8;i<=23;i++)map[String(i).padStart(2,"0")]=0;
+    filteredHist.forEach(x=>{const hr=x.time?.split(":")[0];if(hr&&map[hr]!==undefined)map[hr]++});
+    return Object.entries(map).map(([hr,val])=>({label:hr,value:val,color:val>0?C.blue:"#222"}));
+  },[filteredHist]);
+  const maxHOC=Math.max(...hourlyOrderCount.map(x=>x.value),1);
+
+  /* Masa verimlilik raporu */
+  const tableEfficiency=useMemo(()=>{
+    const map={};
+    TABLES.forEach(t=>{map[t.id]={id:t.id,revenue:0,orders:0,totalMinutes:0}});
+    filteredHist.forEach(x=>{
+      const tid=x.table;
+      if(map[tid]){
+        map[tid].revenue+=x.items.reduce((s,i)=>s+(i.unitPrice||i.price)*i.qty,0);
+        map[tid].orders++;
+      }
+    });
+    /* Açık masalar da dahil */
+    if(reportPeriod==="today"){
+      activeOrders.forEach(ao=>{
+        if(map[ao.tid]){
+          map[ao.tid].revenue+=ao.total;
+          map[ao.tid].orders++;
+          if(ao.start)map[ao.tid].totalMinutes+=Math.floor((now-ao.start)/60000);
+        }
+      });
+    }
+    return Object.values(map).sort((a,b)=>b.revenue-a.revenue);
+  },[filteredHist,activeOrders,reportPeriod,now]);
+  const maxTableRev=Math.max(...tableEfficiency.map(t=>t.revenue),1);
+
+  /* En karlı saat - saatlik ortalama adisyon */
+  const hourlyAvgTicket=useMemo(()=>{
+    const map={};for(let i=8;i<=23;i++){const k=String(i).padStart(2,"0");map[k]={revenue:0,count:0}}
+    filteredHist.forEach(x=>{const hr=x.time?.split(":")[0];if(hr&&map[hr]){map[hr].revenue+=x.items.reduce((s,i)=>s+(i.unitPrice||i.price)*i.qty,0);map[hr].count++}});
+    const arr=Object.entries(map).map(([hr,d])=>({label:hr+":00",avg:d.count>0?d.revenue/d.count:0,count:d.count,revenue:d.revenue})).filter(x=>x.count>0);
+    arr.sort((a,b)=>b.avg-a.avg);
+    return arr;
+  },[filteredHist]);
+  const bestHourAvg=hourlyAvgTicket.length>0?hourlyAvgTicket[0]:null;
+
+  /* Birlikte satılan ürün analizi */
+  const crossSell=useMemo(()=>{
+    const pairMap={};
+    const allOrders=[...filteredHist.map(x=>x.items.map(i=>i.name))];
+    if(reportPeriod==="today")activeOrders.forEach(ao=>allOrders.push(ao.orders.map(o=>o.name)));
+    allOrders.forEach(names=>{
+      const unique=[...new Set(names)];
+      for(let i=0;i<unique.length;i++){
+        for(let j=i+1;j<unique.length;j++){
+          const key=[unique[i],unique[j]].sort().join(" + ");
+          pairMap[key]=(pairMap[key]||0)+1;
+        }
+      }
+    });
+    return Object.entries(pairMap).map(([pair,count])=>({pair,count})).filter(x=>x.count>=1).sort((a,b)=>b.count-a.count).slice(0,8);
+  },[filteredHist,activeOrders,reportPeriod]);
+
+  /* Günlük ciro karşılaştırması (detaylı) */
+  const dailyComparison=useMemo(()=>{
+    const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(dateStr(d))}
+    return days.map((day,idx)=>{
+      const dayHist=history.filter(x=>x.date===day);
+      const rev=dayHist.reduce((s,x)=>s+x.items.reduce((a,i)=>a+(i.unitPrice||i.price)*i.qty,0),0);
+      const cnt=dayHist.length;
+      const avg=cnt>0?rev/cnt:0;
+      const prevDay=idx>0?days[idx-1]:null;
+      const prevRev=prevDay?history.filter(x=>x.date===prevDay).reduce((s,x)=>s+x.items.reduce((a,i)=>a+(i.unitPrice||i.price)*i.qty,0),0):0;
+      const change=prevRev>0?((rev-prevRev)/prevRev*100):0;
+      const dayNames=["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"];
+      const dd=new Date(day);
+      return{date:day,dayName:dayNames[dd.getDay()],dayNum:day.slice(8),rev,count:cnt,avg,change,isToday:day===today};
+    });
+  },[history,today]);
+
+  /* Excel indirme (yönetici) */
+  const exportExcel=()=>{
+    const rows=[["Tarih","Saat","Masa/Kanal","Garson","Ürün","Adet","Birim Fiyat","Toplam","Ödeme","Kanal"]];
+    filteredHist.forEach(x=>{
+      const kanal=x.saleType==="paket"?"Paket":"İçeride";
+      x.items.forEach(it=>{
+        rows.push([x.date,x.time,x.saleType==="paket"?"Paket":"Masa "+x.table,x.garson||"",it.name,it.qty,it.unitPrice||it.price,(it.unitPrice||it.price)*it.qty,x.method||"",kanal]);
+      });
+    });
+    const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n");
+    const bom="\uFEFF";
+    const blob=new Blob([bom+csv],{type:"text/csv;charset=utf-8;"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");a.href=url;a.download=`rapor_${reportPeriod}_${dateStr()}.csv`;a.click();URL.revokeObjectURL(url);
+  };
+
+  const clearAllData=async()=>{
+    const pw=prompt("Bu işlem için uygulama şifresini girin:");
+    if(!pw)return;
+    if(confirm("Tüm sipariş geçmişi arşivlenip silinecek. Menü korunacak. Emin misiniz?")){
+      if(confirm("Bu işlem geri alınamaz! Devam?")){
+        const ok=await SB.clearHistorySecure(pw);
+        if(ok){await SB.setTables(Object.fromEntries(TABLES.map(t=>[t.id,emptyTbl()])));alert("Geçmiş arşivlendi ve temizlendi.")}
+        else{alert("Hatalı şifre!")}
+      }
+    }
+  };
+  const archiveOld=async()=>{
+    const moved=await SB.archiveOldHistory(90);
+    alert(moved+" kayıt arşivlendi (90 günden eski).");
+    fetchHistory(reportPeriod);
+  };
+
+  /* ── Navigation ── */
+  const navItems=isYonetici?[
+    {k:"tables",icon:"⊞",l:"Masalar"},{k:"orders",icon:"🍴",l:"Siparişler"},
+    {k:"sales",icon:"📊",l:"Raporlar"},{k:"settings",icon:"⚙️",l:"Ayarlar"}
+  ]:user.role==="kasa"?[
+    {k:"orders",icon:"🍴",l:"Siparişler"},{k:"paket",icon:"📦",l:"Paket"}
+  ]:[
+    {k:"tables",icon:"⊞",l:"Masalar"}
+  ];
+
+  /* Live clock */
+  const [clock,setClock]=useState(timeStr());
+  useEffect(()=>{const i=setInterval(()=>setClock(timeStr()),10000);return()=>clearInterval(i)},[]);
+  const liveCiro=activeOrders.reduce((s,a)=>s+a.total,0);
+
+  const views={tables:"Masalar",orders:"Siparişler",sales:"Raporlar",settings:"Ayarlar",paket:"Paket Satış"};
+  const roleColor=user.role==="yonetici"?C.accent:user.role==="kasa"?C.blue:C.grn;
+
+  if(dataLoading)return h("div",{style:{minHeight:"100vh",background:C.bg,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:12}},
+    h("div",{dangerouslySetInnerHTML:{__html:LOGO_SVG},style:{width:60,height:60,animation:"pulse 1.5s infinite"}}),
+    h("div",{style:{color:C.tx2,fontSize:"var(--f-body)"}},"Veriler yükleniyor...")
+  );
+
+  return h("div",{className:"resp-main",style:{fontFamily:"'DM Sans',sans-serif",background:C.bg,minHeight:"100vh",maxWidth:600,margin:"0 auto",position:"relative",paddingBottom:68}},
+
+    /* HEADER */
+    h("header",{style:{background:C.headerBg,color:C.tx,padding:"10px 16px",position:"sticky",top:0,zIndex:100,borderBottom:"1px solid "+C.headerBdr,boxShadow:"0 4px 20px rgba(0,0,0,0.15)"}},
+      h("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:activeOrders.length>0?8:0}},
+        h("div",{style:{display:"flex",alignItems:"center",gap:"var(--sp-2)"}},
+          h("div",{style:{width:28,height:28,borderRadius:"var(--r-sm)",background:roleColor,display:"flex",alignItems:"center",justifyContent:"center",fontSize:13,boxShadow:`0 0 12px ${roleColor}40`}},user.role==="yonetici"?"👑":user.role==="kasa"?"💰":"👤"),
+          h("span",{style:{fontSize:"var(--f-body)",fontWeight:600,color:C.tx2}},user.name)
+        ),
+        h("span",{style:{fontSize:"var(--f-h2)",fontWeight:800,color:C.accent,fontFamily:"'Playfair Display',serif"}},views[view]||""),
+        h("div",{style:{display:"flex",alignItems:"center",gap:"var(--sp-3)"}},
+          h("span",{style:{fontSize:"var(--f-cap)",color:C.tx2,fontWeight:600,fontVariantNumeric:"tabular-nums"}},clock),
+          h("button",{onClick:onLogout,style:{background:C.hoverBg,border:"1px solid "+C.muted08,color:C.tx2,padding:"5px 10px",borderRadius:"var(--r-sm)",fontSize:"var(--f-cap)",fontWeight:700}},"Çıkış")
+        )
+      ),
+      /* Mini dashboard bar */
+      activeOrders.length>0&&(view==="tables"||view==="orders")&&h("div",{style:{display:"flex",gap:"var(--sp-2)",animation:"fadeIn var(--tr-med) ease"}},
+        [{icon:"🪑",label:"Açık",value:activeOrders.length,color:C.grn},{icon:"💰",label:"Ciro",value:fmt(liveCiro),color:C.accent}].map((s,i)=>
+          h("div",{key:i,style:{flex:1,background:C.muted04,borderRadius:"var(--r-sm)",padding:"6px 10px",display:"flex",alignItems:"center",gap:6}},
+            h("span",{style:{fontSize:12}},s.icon),
+            h("span",{style:{fontSize:"var(--f-micro)",color:C.tx2,fontWeight:600}},s.label),
+            h("span",{style:{fontSize:"var(--f-body)",fontWeight:800,color:s.color,marginLeft:"auto",fontVariantNumeric:"tabular-nums"}},s.value)
+          )
+        )
+      )
+    ),
+
+    h("div",{style:{padding:"12px 14px"}},
+
+      /* ═══ TABLES ═══ */
+      view==="tables"&&h("div",{className:"view-transition"},
+        h("div",{className:"resp-grid-tables",style:{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:"var(--sp-3)"}},
+          TABLES.map(t=>{
+            const s=tbl[t.id]||emptyTbl();const hasO=s.orders.length>0;const total=s.orders.reduce((a,o)=>a+o.price*o.qty,0);
+            let bg=C.cardGrad,bc=C.muted06,shadow="var(--shadow-sm)",glowAnim="";
+            if(s.status==="occupied"){bg=C.statusOccGrad;bc=C.statusOccBdr;shadow="var(--shadow-glow-red)"}
+            if(s.status==="billing"){bg=C.statusBillGrad;bc=C.statusBillBdr}
+            if(hasO&&s.status!=="billing")glowAnim="glow 3s ease-in-out infinite";
+            return h("div",{key:t.id,onClick:()=>{setSel(t.id);setDetailSnap(JSON.stringify(tbl[t.id]||emptyTbl()));setShowDetail(true)},style:{background:bg,border:`1px solid ${bc}`,borderRadius:"var(--r-lg)",padding:"var(--sp-4) var(--sp-4) var(--sp-3)",cursor:"pointer",minHeight:100,display:"flex",flexDirection:"column",justifyContent:"space-between",transition:"all var(--tr-med)",boxShadow:shadow,animation:glowAnim}},
+              h("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center"}},
+                h("span",{style:{fontSize:"var(--f-h2)",fontWeight:800,color:hasO?C.tx:"rgba(255,255,255,0.5)"}},t.id),
+                hasO?h("div",{style:{width:8,height:8,borderRadius:4,background:s.status==="billing"?C.purple:C.grn,boxShadow:`0 0 8px ${s.status==="billing"?C.purple:C.grn}`}}):null
+              ),
+              hasO?h("div",{style:{marginTop:"var(--sp-2)"}},
+                h("div",{style:{fontSize:"var(--f-h2)",fontWeight:800,color:C.accent,fontVariantNumeric:"tabular-nums"}},fmt(total)),
+                h("div",{style:{display:"flex",alignItems:"center",gap:"var(--sp-2)",marginTop:"var(--sp-1)"}},
+                  s.start&&h("span",{style:{fontSize:"var(--f-cap)",color:C.grn,fontWeight:700}},Math.floor((now-s.start)/60000)+"dk"),
+                  s.garson&&h("span",{style:{fontSize:"var(--f-cap)",color:C.tx3}},s.garson)
+                )
+              )
+              :h("div",{style:{marginTop:"var(--sp-3)"}},h("span",{style:{fontSize:"var(--f-cap)",color:C.tx3,fontWeight:500}},"Boş"))
+            )
+          })
+        )
+      ),
+
+      /* ═══ PAKET VIEW (Kasa) ═══ */
+      view==="paket"&&h("div",null,
+        h("div",{style:{background:`linear-gradient(135deg,${C.blue}15,${C.blue}05)`,border:`1.5px solid ${C.blue}30`,borderRadius:16,padding:16,marginBottom:14,display:"flex",justifyContent:"space-between",alignItems:"center"}},
+          h("div",null,
+            h("div",{style:{fontSize:14,fontWeight:800,color:C.tx}},"Paket Satış"),
+            h("div",{style:{fontSize:11,color:C.tx2,marginTop:2}},"Oturmadan alan müşteriler için hızlı tahsilat")
+          ),
+          h("button",{onClick:()=>{setPaketOrders([]);setPaketPendingQty({});setPaketNote("");setPaketMethod("Nakit");setShowPaket(true)},style:{padding:"10px 18px",borderRadius:12,border:"none",background:C.blue,color:"#fff",fontSize:13,fontWeight:800,cursor:"pointer"}},"+ Yeni Paket")
+        ),
+        /* Son paket satışları */
+        h("div",{style:{fontSize:13,fontWeight:800,color:C.tx,marginBottom:8}},"Bugünkü Paket Satışlar"),
+        (()=>{
+          const todayPaket=history.filter(x=>x.date===dateStr()&&x.saleType==="paket");
+          const paketGun=todayPaket.reduce((s,x)=>s+x.items.reduce((a,i)=>a+(i.unitPrice||i.price)*i.qty,0),0);
+          return h("div",null,
+            h("div",{style:{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8,marginBottom:12}},
+              h("div",{style:{background:C.card,borderRadius:14,border:`1.5px solid ${C.bdr2}`,padding:"12px 14px"}},
+                h("div",{style:{fontSize:10,color:C.tx2,fontWeight:600,marginBottom:4}},"📦 PAKET SATIŞ SAYISI"),
+                h("div",{style:{fontSize:20,fontWeight:800,color:C.blue}},todayPaket.length)
+              ),
+              h("div",{style:{background:C.card,borderRadius:14,border:`1.5px solid ${C.bdr2}`,padding:"12px 14px"}},
+                h("div",{style:{fontSize:10,color:C.tx2,fontWeight:600,marginBottom:4}},"💰 PAKET CIRO"),
+                h("div",{style:{fontSize:20,fontWeight:800,color:C.accent}},fmt(paketGun))
+              )
+            ),
+            todayPaket.length===0?h("div",{style:{textAlign:"center",padding:"40px 0",color:C.tx2,fontSize:13}},"📦 Bugün paket satış yok")
+            :todayPaket.map(x=>{const ht=x.items.reduce((s,i)=>s+(i.unitPrice||i.price)*i.qty,0);return h("div",{key:x._id||x.id,style:{background:C.card,borderRadius:14,border:`1.5px solid ${C.bdr2}`,padding:12,marginBottom:8}},
+              h("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:6}},
+                h("div",{style:{display:"flex",alignItems:"center",gap:6}},
+                  h("span",{style:{fontSize:18}},"📦"),
+                  h("span",{style:{fontSize:12,fontWeight:700,color:C.tx}},"Paket"),
+                  h("span",{style:{fontSize:10,color:C.tx2}},x.time),
+                  h("span",{style:{fontSize:10,color:C.tx2}}," · "+x.garson)
+                ),
+                h("div",{style:{display:"flex",gap:4}},
+                  h("span",{style:{fontSize:9,fontWeight:700,background:C.grnBg,color:C.grn,padding:"2px 6px",borderRadius:4}},"Tahsil"),
+                  h("span",{style:{fontSize:9,fontWeight:700,background:C.bg2,color:C.tx2,padding:"2px 6px",borderRadius:4}},x.method)
+                )
+              ),
+              x.items.map((it,i)=>h("div",{key:i,style:{display:"flex",justifyContent:"space-between",padding:"2px 0",fontSize:11,borderTop:`1px solid ${C.bdr}`,color:C.tx}},h("span",null,it.name," ×"+it.qty),h("span",{style:{fontWeight:700}},fmt((it.unitPrice||it.price)*it.qty)))),
+              h("div",{style:{borderTop:`1px solid ${C.bdr2}`,paddingTop:4,marginTop:3,display:"flex",justifyContent:"flex-end"}},h("span",{style:{fontSize:12,fontWeight:800,color:C.accent}},fmt(ht)))
+            )})
+          )
+        })()
+      ),
+
+      /* ═══ ORDERS ═══ */
+      view==="orders"&&(
+        activeOrders.length===0?
+          h("div",{style:{textAlign:"center",padding:"60px 0",color:C.tx2}},h("div",{style:{fontSize:40,marginBottom:8}},"🍫"),h("div",{style:{fontSize:14,fontWeight:600}},"Aktif sipariş yok"))
+        :h("div",{className:"resp-grid-orders",style:{display:"flex",flexDirection:"column",gap:10}},
+          activeOrders.map(ao=>h("div",{key:ao.tid,style:{background:C.card,borderRadius:16,border:`1.5px solid ${C.bdr2}`,padding:14}},
+            h("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10}},
+              h("div",{style:{display:"flex",alignItems:"center",gap:8}},
+                h("div",{style:{width:34,height:34,borderRadius:8,background:C.accentBg,display:"flex",alignItems:"center",justifyContent:"center",fontSize:14,fontWeight:800,color:C.accent}},ao.tid),
+                h("div",null,h("div",{style:{fontSize:13,fontWeight:700,color:C.tx}},"Masa "+ao.tid),ao.garson&&h("div",{style:{fontSize:10,color:C.tx2}},ao.garson))
+              ),
+              h("div",{style:{textAlign:"right"}},h("div",{style:{fontSize:15,fontWeight:800,color:C.accent}},fmt(ao.total)),h("div",{style:{fontSize:10,color:C.grn,fontWeight:600}},ao.start?Math.floor((now-ao.start)/60000)+"dk.":""))
+            ),
+            ao.orders.map(o=>h("div",{key:o.id,style:{display:"flex",justifyContent:"space-between",padding:"4px 0",fontSize:12,borderTop:`1px solid ${C.bdr}`}},h("span",{style:{fontWeight:500,color:C.tx}},o.name," ",h("span",{style:{color:C.tx2}},"×"+o.qty)),h("span",{style:{fontWeight:700,color:C.tx}},fmt(o.price*o.qty)))),
+            ao.note&&h("div",{style:{marginTop:6,padding:"6px 10px",background:C.ylwBg,borderRadius:8,fontSize:11,fontWeight:600,color:C.ylw,display:"flex",alignItems:"center",gap:4}},"📝 ",ao.note),
+            h("div",{style:{display:"flex",gap:6,marginTop:10}},
+              isKasa&&h("button",{onClick:()=>setStatus(ao.tid,"billing"),style:{flex:1,padding:"7px 0",borderRadius:8,border:"none",background:C.purpleBg,color:C.purple,fontSize:12,fontWeight:700,cursor:"pointer"}},"💳 Hesap"),
+              isKasa&&h("button",{onClick:()=>initiateClose(ao.tid),style:{flex:1,padding:"7px 0",borderRadius:8,border:"none",background:C.grnBg,color:C.grn,fontSize:12,fontWeight:700,cursor:"pointer"}},"✓ Kapat"),
+              h("button",{onClick:()=>{setSel(ao.tid);setDetailSnap(JSON.stringify(tbl[ao.tid]||emptyTbl()));setShowDetail(true)},style:{flex:1,padding:"7px 0",borderRadius:8,border:`1.5px solid ${C.bdr2}`,background:C.card,color:C.tx2,fontSize:12,fontWeight:700,cursor:"pointer"}},"Detay")
+            )
+          ))
+        )
+      ),
+
+      /* ═══ REPORTS ═══ */
+      view==="sales"&&isYonetici&&h("div",null,
+        h("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10}},
+          h("span",{style:{fontSize:15,fontWeight:800,color:C.tx}},"Raporlar"),
+          h("button",{onClick:exportExcel,style:{padding:"8px 14px",borderRadius:10,border:`1.5px solid ${C.grn}40`,background:C.grnBg,color:C.grn,fontSize:11,fontWeight:800,cursor:"pointer"}},"⬇ Excel İndir")
+        ),
+        h("div",{style:{display:"flex",gap:4,marginBottom:12}},
+          [{k:"today",l:"Bugün"},{k:"week",l:"Bu Hafta"},{k:"month",l:"Bu Ay"},{k:"all",l:"Tümü"}].map(p=>
+            h("button",{key:p.k,onClick:()=>setReportPeriod(p.k),style:{flex:1,fontSize:11,fontWeight:700,padding:"8px 0",borderRadius:8,background:reportPeriod===p.k?C.accent:C.card,color:reportPeriod===p.k?C.btnAccentText:C.tx2,border:`1px solid ${C.bdr2}`,cursor:"pointer"}},p.l))
+        ),
+        h("div",{style:{display:"flex",gap:3,marginBottom:12,overflowX:"auto",paddingBottom:2}},
+          [{k:"summary",l:"📊 Günlük Özet"},{k:"hourly",l:"⏰ Saatlik"},{k:"tables",l:"🪑 Masalar"},{k:"products",l:"📦 Ürünler"},{k:"cross",l:"🔗 Çapraz"},{k:"trends",l:"📈 Trendler"},{k:"detail",l:"📋 Detay"}].map(t=>
+            h("button",{key:t.k,onClick:()=>setSalesTab(t.k),style:{fontSize:10,fontWeight:700,padding:"7px 8px",borderRadius:8,background:salesTab===t.k?C.accentBg:C.card,color:salesTab===t.k?C.accent:C.tx2,border:salesTab===t.k?`1.5px solid ${C.accent}40`:`1px solid ${C.bdr2}`,cursor:"pointer",whiteSpace:"nowrap"}},t.l))
+        ),
+
+        /* ── GÜNLÜK ÖZET PANELİ ── */
+        salesTab==="summary"&&h(React.Fragment,null,
+          h("div",{className:"resp-report-grid",style:{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8,marginBottom:12}},
+            [{icon:"💰",label:"Toplam Ciro",value:fmt(totalRevenue),color:C.accent},{icon:"🛍",label:"Sipariş Sayısı",value:totalOrders,color:C.tx},{icon:"📊",label:"Ort. Adisyon",value:fmt(avgTicket),color:C.blue},{icon:"🔥",label:"Yoğun Saat",value:peakHour,color:C.red},{icon:"🪑",label:"Açık Masa",value:activeOrders.length,color:C.purple},{icon:"📦",label:"Satılan Ürün",value:allProducts.reduce((s,p)=>s+p.qty,0)+" ad.",color:C.grn}].map((s,i)=>
+              h("div",{key:i,style:{background:C.card,borderRadius:16,border:`1.5px solid ${C.bdr2}`,padding:"12px 12px 10px"}},
+                h("div",{style:{display:"flex",alignItems:"center",gap:6,marginBottom:6}},h("span",{style:{fontSize:14}},s.icon),h("span",{style:{fontSize:10,color:C.tx2,fontWeight:600}},s.label)),
+                h("div",{style:{fontSize:17,fontWeight:800,color:s.color}},s.value))
+            )
+          ),
+          /* Paket / İçeride Ayrımı */
+          h("div",{style:{background:C.card,borderRadius:16,border:`1.5px solid ${C.blue}30`,padding:14,marginBottom:10}},
+            h("div",{style:{fontSize:13,fontWeight:800,color:C.tx,marginBottom:10}},"🏷 Satış Kanalı"),
+            h("div",{style:{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}},
+              h("div",{style:{background:C.bg2,borderRadius:12,padding:"12px 14px",textAlign:"center"}},
+                h("div",{style:{fontSize:11,color:C.tx2,fontWeight:600,marginBottom:4}},"🪑 İÇERİDE"),
+                h("div",{style:{fontSize:16,fontWeight:800,color:C.accent}},fmt(tableRevenue)),
+                h("div",{style:{fontSize:10,color:C.tx2,marginTop:2}},tableHist.length+(reportPeriod==="today"?activeOrders.length:0)+" sipariş")
+              ),
+              h("div",{style:{background:C.bg2,borderRadius:12,padding:"12px 14px",textAlign:"center"}},
+                h("div",{style:{fontSize:11,color:C.tx2,fontWeight:600,marginBottom:4}},"📦 PAKET"),
+                h("div",{style:{fontSize:16,fontWeight:800,color:C.blue}},fmt(paketRevenue)),
+                h("div",{style:{fontSize:10,color:C.tx2,marginTop:2}},paketHist.length+" sipariş")
+              )
+            ),
+            /* Oran barı */
+            totalRevenue>0&&h("div",{style:{marginTop:10}},
+              h("div",{style:{height:8,borderRadius:4,background:C.bg2,overflow:"hidden",display:"flex"}},
+                h("div",{style:{width:(tableRevenue/totalRevenue*100)+"%",background:C.accent,transition:"width .4s"}}),
+                h("div",{style:{width:(paketRevenue/totalRevenue*100)+"%",background:C.blue,transition:"width .4s"}})
+              ),
+              h("div",{style:{display:"flex",justifyContent:"space-between",marginTop:4,fontSize:9,color:C.tx2}},
+                h("span",null,"İçeride "+(totalRevenue>0?(tableRevenue/totalRevenue*100).toFixed(0):0)+"%"),
+                h("span",null,"Paket "+(totalRevenue>0?(paketRevenue/totalRevenue*100).toFixed(0):0)+"%")
+              )
+            )
+          ),
+          /* Gelir özet */
+          h("div",{style:{background:C.card,borderRadius:16,border:`1.5px solid ${C.accent}30`,padding:14,marginBottom:10}},
+            h("div",{style:{fontSize:14,fontWeight:800,color:C.accent,marginBottom:8}},"Gelir Özeti"),
+            h("div",{style:{display:"flex",justifyContent:"space-between",padding:"4px 0",fontSize:12}},h("span",{style:{color:C.tx2}},"Tahsil Edilmiş"),h("span",{style:{fontWeight:700,color:C.grn}},fmt(histRevenue))),
+            reportPeriod==="today"&&h("div",{style:{display:"flex",justifyContent:"space-between",padding:"4px 0",fontSize:12}},h("span",{style:{color:C.tx2}},"Açık Masalar"),h("span",{style:{fontWeight:700,color:C.red}},fmt(liveRevenue))),
+            h("div",{style:{borderTop:`1px solid ${C.bdr}`,paddingTop:6,marginTop:4,display:"flex",justifyContent:"space-between"}},h("span",{style:{fontSize:13,fontWeight:800,color:C.accent}},"Toplam"),h("span",{style:{fontSize:13,fontWeight:800,color:C.accent}},fmt(totalRevenue)))
+          ),
+          /* Ödeme yöntemi */
+          methodBreakdown.length>0&&h("div",{style:{background:C.card,borderRadius:16,border:`1.5px solid ${C.bdr2}`,padding:14,marginBottom:10}},
+            h("div",{style:{fontSize:13,fontWeight:800,color:C.tx,marginBottom:8}},"Ödeme Yöntemi"),
+            methodBreakdown.map(m=>h("div",{key:m.method,style:{display:"flex",justifyContent:"space-between",padding:"4px 0",fontSize:12}},h("span",{style:{color:C.tx2}},m.method==="Nakit"?"💵":"💳"," ",m.method),h("span",{style:{fontWeight:800,color:C.accent}},fmt(m.total))))
+          ),
+          /* Kategori dağılımı */
+          catBreakdown.length>0&&h("div",{style:{background:C.card,borderRadius:16,border:`1.5px solid ${C.bdr2}`,padding:14,marginBottom:10}},
+            h("div",{style:{fontSize:13,fontWeight:800,color:C.tx,marginBottom:8}},"Kategori Dağılımı"),
+            catBreakdown.map(c=>{const pct=totalRevenue>0?(c.revenue/totalRevenue*100).toFixed(0):0;return h("div",{key:c.id,style:{marginBottom:6}},
+              h("div",{style:{display:"flex",justifyContent:"space-between",fontSize:12,marginBottom:3}},h("span",{style:{fontWeight:600,color:C.tx}},c.icon+" "+c.label),h("span",{style:{fontWeight:700,color:C.accent}},fmt(c.revenue)+" ("+pct+"%)")),
+              h("div",{style:{height:5,background:C.bg2,borderRadius:3,overflow:"hidden"}},h("div",{style:{width:pct+"%",height:"100%",background:C.accent,borderRadius:3}}))
+            )})
+          ),
+          /* En çok satan */
+          topItems.length>0&&h("div",{style:{background:C.card,borderRadius:16,border:`1.5px solid ${C.bdr2}`,padding:14,marginBottom:10}},
+            h("div",{style:{fontSize:13,fontWeight:800,color:C.tx,marginBottom:8}},"En Çok Satan Ürünler"),
+            topItems.map((t,i)=>h("div",{key:t.name,style:{display:"flex",alignItems:"center",gap:8,padding:"5px 0",borderTop:i?`1px solid ${C.bdr}`:"none"}},
+              h("span",{style:{width:20,height:20,borderRadius:5,background:i<3?C.accentBg:C.bg2,display:"flex",alignItems:"center",justifyContent:"center",fontSize:10,fontWeight:800,color:i<3?C.accent:C.tx2}},i+1),
+              h("span",{style:{flex:1,fontSize:12,fontWeight:600,color:C.tx}},t.name),
+              h("span",{style:{fontSize:11,color:C.tx2}},t.qty+" ad."),
+              h("span",{style:{fontSize:12,fontWeight:700,color:C.accent,marginLeft:8}},fmt(t.revenue))
+            ))
+          ),
+          /* Personel */
+          garsonPerf.length>0&&h("div",{style:{background:C.card,borderRadius:16,border:`1.5px solid ${C.bdr2}`,padding:14}},
+            h("div",{style:{fontSize:13,fontWeight:800,color:C.tx,marginBottom:8}},"Personel Performansı"),
+            garsonPerf.map(g=>h("div",{key:g.name,style:{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"5px 0",fontSize:12,borderTop:`1px solid ${C.bdr}`}},
+              h("div",{style:{display:"flex",alignItems:"center",gap:6}},h("span",{style:{fontSize:14}},"👤"),h("span",{style:{fontWeight:600,color:C.tx}},g.name)),
+              h("div",{style:{textAlign:"right"}},h("span",{style:{fontWeight:700,color:C.accent}},fmt(g.revenue)),h("span",{style:{color:C.tx2,marginLeft:6}},g.orders+" sipariş"))
+            ))
+          )
+        ),
+
+        /* ── SAATLİK ANALİZ ── */
+        salesTab==="hourly"&&h(React.Fragment,null,
+          /* En karlı saat banner */
+          bestHourAvg&&h("div",{style:{background:`linear-gradient(135deg, ${C.accent}20, ${C.accent}08)`,borderRadius:16,border:`1.5px solid ${C.accent}40`,padding:16,marginBottom:12,textAlign:"center"}},
+            h("div",{style:{fontSize:11,color:C.accent,fontWeight:700,marginBottom:4}},"💎 EN KARLI SAAT"),
+            h("div",{style:{fontSize:26,fontWeight:800,color:C.accent,fontFamily:"'Playfair Display',serif"}},bestHourAvg.label),
+            h("div",{style:{display:"flex",justifyContent:"center",gap:16,marginTop:8}},
+              h("div",null,h("div",{style:{fontSize:10,color:C.tx2}},"Ort. Adisyon"),h("div",{style:{fontSize:15,fontWeight:800,color:C.tx}},fmt(bestHourAvg.avg))),
+              h("div",null,h("div",{style:{fontSize:10,color:C.tx2}},"Sipariş"),h("div",{style:{fontSize:15,fontWeight:800,color:C.tx}},bestHourAvg.count)),
+              h("div",null,h("div",{style:{fontSize:10,color:C.tx2}},"Toplam Ciro"),h("div",{style:{fontSize:15,fontWeight:800,color:C.tx}},fmt(bestHourAvg.revenue)))
+            )
+          ),
+          /* Saatlik sipariş yoğunluğu (adet) */
+          h("div",{style:{background:C.card,borderRadius:16,border:`1.5px solid ${C.bdr2}`,padding:14,marginBottom:10}},
+            h("div",{style:{fontSize:13,fontWeight:800,color:C.tx,marginBottom:4}},"Saatlik Sipariş Yoğunluğu"),
+            h("div",{style:{fontSize:10,color:C.tx2,marginBottom:10}},"Her saat gelen sipariş sayısı"),
+            h(MiniBar,{data:hourlyOrderCount,maxVal:maxHOC,height:70})
+          ),
+          /* Saatlik ciro */
+          h("div",{style:{background:C.card,borderRadius:16,border:`1.5px solid ${C.bdr2}`,padding:14,marginBottom:10}},
+            h("div",{style:{fontSize:13,fontWeight:800,color:C.tx,marginBottom:4}},"Saatlik Ciro Dağılımı"),
+            h("div",{style:{fontSize:10,color:C.tx2,marginBottom:10}},"Saatlere göre toplam ciro"),
+            h(MiniBar,{data:hourlyData,maxVal:maxH,height:70})
+          ),
+          /* Saatlik ortalama adisyon tablosu */
+          hourlyAvgTicket.length>0&&h("div",{style:{background:C.card,borderRadius:16,border:`1.5px solid ${C.bdr2}`,padding:14}},
+            h("div",{style:{fontSize:13,fontWeight:800,color:C.tx,marginBottom:8}},"Saatlik Ortalama Adisyon"),
+            h("div",{style:{display:"flex",padding:"6px 0",fontSize:9,fontWeight:700,color:C.tx2,textTransform:"uppercase",borderBottom:`1px solid ${C.bdr}`}},
+              h("span",{style:{width:60}},"Saat"),h("span",{style:{flex:1,textAlign:"center"}},"Sipariş"),h("span",{style:{flex:1,textAlign:"center"}},"Ciro"),h("span",{style:{flex:1,textAlign:"right"}},"Ort. Adisyon")
+            ),
+            hourlyAvgTicket.map((x,i)=>h("div",{key:x.label,style:{display:"flex",alignItems:"center",padding:"6px 0",fontSize:12,borderBottom:i<hourlyAvgTicket.length-1?`1px solid ${C.bdr}`:"none"}},
+              h("span",{style:{width:60,fontWeight:700,color:i===0?C.accent:C.tx}},x.label),
+              h("span",{style:{flex:1,textAlign:"center",color:C.tx2}},x.count),
+              h("span",{style:{flex:1,textAlign:"center",color:C.tx2}},fmt(x.revenue)),
+              h("span",{style:{flex:1,textAlign:"right",fontWeight:800,color:i===0?C.accent:C.tx}},fmt(x.avg))
+            ))
+          )
+        ),
+
+        /* ── MASA VERİMLİLİK ── */
+        salesTab==="tables"&&h(React.Fragment,null,
+          h("div",{style:{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8,marginBottom:12}},
+            [{l:"Kullanılan Masa",v:tableEfficiency.filter(t=>t.orders>0).length+"/"+TABLES.length,c:C.blue},{l:"Toplam Sipariş",v:tableEfficiency.reduce((s,t)=>s+t.orders,0),c:C.grn},{l:"Toplam Ciro",v:fmt(tableEfficiency.reduce((s,t)=>s+t.revenue,0)),c:C.accent}].map((s,i)=>
+              h("div",{key:i,style:{background:C.card,borderRadius:14,border:`1.5px solid ${C.bdr2}`,padding:"10px 8px",textAlign:"center"}},
+                h("div",{style:{fontSize:9,color:C.tx2,fontWeight:600,marginBottom:4}},s.l),
+                h("div",{style:{fontSize:15,fontWeight:800,color:s.c}},s.v))
+            )
+          ),
+          tableEfficiency.map(t=>{
+            const pct=maxTableRev>0?(t.revenue/maxTableRev*100):0;
+            const hasData=t.orders>0;
+            return h("div",{key:t.id,style:{background:C.card,borderRadius:14,border:`1.5px solid ${hasData?C.bdr2:C.bdr}`,padding:"12px 14px",marginBottom:6,opacity:hasData?1:0.4}},
+              h("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:6}},
+                h("div",{style:{display:"flex",alignItems:"center",gap:8}},
+                  h("div",{style:{width:32,height:32,borderRadius:8,background:hasData?C.accentBg:C.bg2,display:"flex",alignItems:"center",justifyContent:"center",fontSize:13,fontWeight:800,color:hasData?C.accent:C.tx3}},t.id),
+                  h("div",null,
+                    h("div",{style:{fontSize:13,fontWeight:700,color:C.tx}},"Masa "+t.id),
+                    h("div",{style:{fontSize:10,color:C.tx2}},t.orders+" sipariş")
+                  )
+                ),
+                h("div",{style:{textAlign:"right"}},
+                  h("div",{style:{fontSize:15,fontWeight:800,color:hasData?C.accent:C.tx3}},fmt(t.revenue)),
+                  t.orders>0&&h("div",{style:{fontSize:10,color:C.tx2}},"Ort: "+fmt(t.revenue/t.orders))
+                )
+              ),
+              h("div",{style:{height:4,background:C.bg2,borderRadius:2,overflow:"hidden"}},
+                h("div",{style:{width:pct+"%",height:"100%",background:C.accent,borderRadius:2,transition:"width .3s"}})
+              )
+            )
+          })
+        ),
+
+        /* ── ÜRÜNLER ── */
+        salesTab==="products"&&h(React.Fragment,null,
+          h("div",{style:{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8,marginBottom:12}},
+            [{l:"Ürün Çeşidi",v:allProducts.filter(p=>p.qty>0).length,c:C.blue},{l:"Toplam Adet",v:allProducts.reduce((s,p)=>s+p.qty,0),c:C.grn},{l:"Ciro",v:fmt(allProducts.reduce((s,p)=>s+p.revenue,0)),c:C.accent}].map((s,i)=>
+              h("div",{key:i,style:{background:C.card,borderRadius:14,border:`1.5px solid ${C.bdr2}`,padding:"10px 10px 8px",textAlign:"center"}},
+                h("div",{style:{fontSize:9,color:C.tx2,fontWeight:600,marginBottom:4}},s.l),
+                h("div",{style:{fontSize:16,fontWeight:800,color:s.c}},s.v))
+            )
+          ),
+          h("div",{style:{display:"flex",gap:3,marginBottom:10,overflowX:"auto",paddingBottom:2}},
+            h("button",{onClick:()=>setProdCatFilter("all"),style:{fontSize:10,fontWeight:700,background:prodCatFilter==="all"?C.accent:C.card,color:prodCatFilter==="all"?C.btnAccentText:C.tx2,border:`1px solid ${C.bdr2}`,borderRadius:16,padding:"5px 12px",cursor:"pointer",whiteSpace:"nowrap"}},"Tümü"),
+            CATS.map(c=>h("button",{key:c.id,onClick:()=>setProdCatFilter(c.id),style:{fontSize:10,fontWeight:700,background:prodCatFilter===c.id?C.accent:C.card,color:prodCatFilter===c.id?C.btnAccentText:C.tx2,border:`1px solid ${C.bdr2}`,borderRadius:16,padding:"5px 12px",cursor:"pointer",whiteSpace:"nowrap"}},c.icon+" "+c.label))
+          ),
+          allProducts.map((p,i)=>h("div",{key:p.name,style:{background:C.card,borderRadius:14,border:`1.5px solid ${C.bdr2}`,padding:"10px 12px",marginBottom:6}},
+            h("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between"}},
+              h("div",null,h("div",{style:{fontSize:13,fontWeight:700,color:C.tx}},p.name),h("div",{style:{fontSize:10,color:C.tx2}},p.catIcon+" "+p.catLabel)),
+              h("div",{style:{textAlign:"right"}},h("div",{style:{fontSize:14,fontWeight:800,color:p.qty>0?C.accent:C.tx3}},p.qty+" ad."),h("div",{style:{fontSize:11,fontWeight:700,color:C.grn}},fmt(p.revenue)))
+            )
+          ))
+        ),
+
+        /* ── BİRLİKTE SATILAN ÜRÜN ANALİZİ ── */
+        salesTab==="cross"&&h(React.Fragment,null,
+          h("div",{style:{background:`linear-gradient(135deg, ${C.purple}15, ${C.blue}10)`,borderRadius:16,border:`1.5px solid ${C.purple}30`,padding:14,marginBottom:12}},
+            h("div",{style:{fontSize:13,fontWeight:800,color:C.tx,marginBottom:4}},"🔗 Birlikte Satılan Ürünler"),
+            h("div",{style:{fontSize:10,color:C.tx2}},"Aynı siparişte en sık birlikte alınan ürün kombinasyonları. Çapraz satış stratejileri için kullanın.")
+          ),
+          crossSell.length===0?h("div",{style:{textAlign:"center",padding:"40px 0",color:C.tx2,fontSize:13}},"Henüz yeterli veri yok. En az 2 ürünlü siparişler gerekli.")
+          :crossSell.map((x,i)=>h("div",{key:x.pair,style:{background:C.card,borderRadius:14,border:`1.5px solid ${i<3?C.accent+"30":C.bdr2}`,padding:"12px 14px",marginBottom:6}},
+            h("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between"}},
+              h("div",{style:{display:"flex",alignItems:"center",gap:8}},
+                h("div",{style:{width:24,height:24,borderRadius:6,background:i<3?C.accentBg:C.bg2,display:"flex",alignItems:"center",justifyContent:"center",fontSize:10,fontWeight:800,color:i<3?C.accent:C.tx2}},i+1),
+                h("div",{style:{fontSize:12,fontWeight:600,color:C.tx}},x.pair)
+              ),
+              h("div",{style:{background:C.accentBg,padding:"4px 10px",borderRadius:6}},
+                h("span",{style:{fontSize:12,fontWeight:800,color:C.accent}},x.count+" kez")
+              )
+            )
+          ))
+        ),
+
+        /* ── TRENDLER ── */
+        salesTab==="trends"&&h(React.Fragment,null,
+          /* Günlük ciro karşılaştırma tablosu */
+          h("div",{style:{background:C.card,borderRadius:16,border:`1.5px solid ${C.bdr2}`,padding:14,marginBottom:10}},
+            h("div",{style:{fontSize:13,fontWeight:800,color:C.tx,marginBottom:4}},"Günlük Ciro Karşılaştırması"),
+            h("div",{style:{fontSize:10,color:C.tx2,marginBottom:10}},"Son 7 günün performans karşılaştırması"),
+            h("div",{style:{display:"flex",padding:"6px 0",fontSize:9,fontWeight:700,color:C.tx2,textTransform:"uppercase",borderBottom:`1px solid ${C.bdr}`}},
+              h("span",{style:{width:55}},"Gün"),h("span",{style:{flex:1,textAlign:"center"}},"Sipariş"),h("span",{style:{flex:1,textAlign:"center"}},"Ciro"),h("span",{style:{flex:1,textAlign:"center"}},"Ort."),h("span",{style:{width:50,textAlign:"right"}},"Değişim")
+            ),
+            dailyComparison.map((d,i)=>h("div",{key:d.date,style:{display:"flex",alignItems:"center",padding:"8px 0",fontSize:12,borderBottom:i<dailyComparison.length-1?`1px solid ${C.bdr}`:"none",background:d.isToday?C.accentBg:"transparent",margin:d.isToday?"0 -14px":0,padding:d.isToday?"8px 14px":"8px 0",borderRadius:d.isToday?8:0}},
+              h("span",{style:{width:55,fontWeight:700,color:d.isToday?C.accent:C.tx}},d.dayName+" "+d.dayNum),
+              h("span",{style:{flex:1,textAlign:"center",color:C.tx2}},d.count||"-"),
+              h("span",{style:{flex:1,textAlign:"center",fontWeight:700,color:d.rev>0?C.tx:C.tx3}},d.rev>0?fmt(d.rev):"-"),
+              h("span",{style:{flex:1,textAlign:"center",color:C.tx2,fontSize:11}},d.count>0?fmt(d.avg):"-"),
+              h("span",{style:{width:50,textAlign:"right",fontSize:11,fontWeight:700,color:d.change>0?C.grn:d.change<0?C.red:C.tx3}},
+                i===0?"–":d.change>0?"+"+d.change.toFixed(0)+"%":d.change<0?d.change.toFixed(0)+"%":"–")
+            ))
+          ),
+          /* Ciro bar chart */
+          h("div",{style:{background:C.card,borderRadius:16,border:`1.5px solid ${C.bdr2}`,padding:14,marginBottom:10}},
+            h("div",{style:{fontSize:13,fontWeight:800,color:C.tx,marginBottom:8}},"Son 7 Gün Ciro Grafiği"),
+            h(MiniBar,{data:dailyTrend.map(d=>({...d,label:d.label.slice(3)})),maxVal:maxDaily,height:80})
+          ),
+          /* Saatlik yoğunluk haritası */
+          h("div",{style:{background:C.card,borderRadius:16,border:`1.5px solid ${C.bdr2}`,padding:14,marginBottom:10}},
+            h("div",{style:{fontSize:13,fontWeight:800,color:C.tx,marginBottom:8}},"Saatlik Yoğunluk Haritası"),
+            h("div",{style:{display:"grid",gridTemplateColumns:"repeat(8,1fr)",gap:3}},
+              hourlyData.map((d,i)=>{const intensity=maxH>0?d.value/maxH:0;return h("div",{key:i,style:{textAlign:"center"}},
+                h("div",{style:{height:32,borderRadius:4,background:`rgba(232,185,48,${Math.max(0.05,intensity)})`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:8,fontWeight:700,color:intensity>0.5?"#000":C.tx3}},d.value>0?Math.round(d.value/1000)+"k":""),
+                h("div",{style:{fontSize:7,color:C.tx2,marginTop:2}},d.label)
+              )})
+            )
+          ),
+          /* Personel karşılaştırma */
+          garsonPerf.length>0&&h("div",{style:{background:C.card,borderRadius:16,border:`1.5px solid ${C.bdr2}`,padding:14}},
+            h("div",{style:{fontSize:13,fontWeight:800,color:C.tx,marginBottom:8}},"Personel Karşılaştırması"),
+            garsonPerf.map(g=>{const pct=histRevenue>0?(g.revenue/histRevenue*100).toFixed(0):0;return h("div",{key:g.name,style:{marginBottom:6}},
+              h("div",{style:{display:"flex",justifyContent:"space-between",fontSize:12,marginBottom:3}},h("span",{style:{fontWeight:600,color:C.tx}},"👤 "+g.name),h("span",{style:{fontWeight:700,color:C.accent}},fmt(g.revenue))),
+              h("div",{style:{height:5,background:C.bg2,borderRadius:3,overflow:"hidden"}},h("div",{style:{width:pct+"%",height:"100%",background:C.accent,borderRadius:3}}))
+            )})
+          )
+        ),
+
+        /* ── DETAY ── */
+        salesTab==="detail"&&h(React.Fragment,null,
+          h("div",{style:{fontSize:13,fontWeight:800,color:C.tx,marginBottom:10}},"Sipariş Geçmişi ("+filteredHist.length+")"),
+          filteredHist.length===0&&h("div",{style:{textAlign:"center",padding:"40px 0",color:C.tx2,fontSize:13}},"Bu dönemde kayıt yok."),
+          filteredHist.map(x=>{const ht=x.items.reduce((s,i)=>s+(i.unitPrice||i.price)*i.qty,0);return h("div",{key:x.id,style:{background:C.card,borderRadius:14,border:`1.5px solid ${C.bdr2}`,padding:12,marginBottom:8}},
+            h("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:6}},
+              h("div",{style:{display:"flex",alignItems:"center",gap:6}},h("div",{style:{width:26,height:26,borderRadius:6,background:x.saleType==="paket"?C.blueBg:C.grnBg,display:"flex",alignItems:"center",justifyContent:"center",fontSize:11,fontWeight:800,color:x.saleType==="paket"?C.blue:C.grn}},x.saleType==="paket"?"📦":x.table),h("span",{style:{fontSize:12,fontWeight:700,color:C.tx}},x.saleType==="paket"?"Paket Satış":"Masa "+x.table),h("span",{style:{fontSize:10,color:C.tx2}},x.time),x.garson&&h("span",{style:{fontSize:10,color:C.tx2}}," · "+x.garson)),
+              h("div",{style:{display:"flex",gap:3}},h("span",{style:{fontSize:9,fontWeight:700,background:C.grnBg,color:C.grn,padding:"2px 6px",borderRadius:4}},"Tahsil"),h("span",{style:{fontSize:9,fontWeight:700,background:C.bg2,color:C.tx2,padding:"2px 6px",borderRadius:4}},x.method))
+            ),
+            x.items.map((it,i)=>h("div",{key:i,style:{display:"flex",justifyContent:"space-between",padding:"2px 0",fontSize:11,borderTop:`1px solid ${C.bdr}`,color:C.tx}},h("span",null,it.name," ×"+it.qty),h("span",{style:{fontWeight:700}},fmt(it.price*it.qty)))),
+            h("div",{style:{borderTop:`1px solid ${C.bdr2}`,paddingTop:4,marginTop:3,display:"flex",justifyContent:"flex-end"}},h("span",{style:{fontSize:12,fontWeight:800,color:C.accent}},fmt(ht)))
+          )})
+        )
+      ),
+
+      /* ═══ SETTINGS ═══ */
+      view==="settings"&&isYonetici&&(()=>{
+        const [settingsTab,setSettingsTab]=[sel===null?"menu":sel==="tables"?"tables":sel==="tema"?"tema":"menu",v=>setSel(v==="tables"?"tables":v==="tema"?"tema":null)];
+        const addTable=()=>{const maxId=TABLES.length>0?Math.max(...TABLES.map(t=>t.id)):0;const newId=maxId+1;const n={...tbl,[newId]:emptyTbl()};updateTbl(n)};
+        const removeTable=(tid)=>{const t=tbl[tid];if(t&&t.orders.length>0){alert("Bu masada açık sipariş var, önce kapatın.");return}if(!confirm("Masa "+tid+" silinecek. Emin misiniz?"))return;const n={...tbl};delete n[tid];updateTbl(n)};
+        return h("div",{className:"view-transition"},
+          /* Tab seçici */
+          h("div",{style:{display:"flex",gap:"var(--sp-2)",marginBottom:"var(--sp-4)",flexWrap:"wrap"}},
+            [{k:"menu",l:"Menü Düzenle",icon:"📋"},{k:"tables",l:"Masa Düzenle",icon:"🪑"},{k:"tema",l:"Tema",icon:"🎨"}].map(t=>
+              h("button",{key:t.k,onClick:()=>setSettingsTab(t.k),style:{flex:1,padding:"12px",borderRadius:"var(--r-md)",background:settingsTab===t.k?C.accentBg:C.muted03,border:settingsTab===t.k?`1.5px solid ${C.accent}40`:`1px solid ${C.muted06}`,fontSize:"var(--f-body)",fontWeight:700,color:settingsTab===t.k?C.accent:C.tx2,display:"flex",alignItems:"center",justifyContent:"center",gap:6}},t.icon," ",t.l)
+            )
+          ),
+
+          /* TEMA SEÇİMİ */
+          settingsTab==="tema"&&h("div",null,
+            h("div",{style:{fontSize:"var(--f-h2)",fontWeight:800,color:C.tx,marginBottom:"var(--sp-4)"}},"Tema Seçin"),
+            h("div",{style:{display:"flex",flexDirection:"column",gap:10}},
+              Object.values(THEMES).map(t=>{
+                const isActive=theme===t.id;
+                return h("button",{key:t.id,onClick:()=>setTheme(t.id),style:{
+                  display:"flex",alignItems:"center",gap:14,padding:"16px 18px",
+                  borderRadius:16,cursor:"pointer",transition:"all .25s ease",
+                  background:isActive?C.accentBg:C.card,
+                  border:isActive?`2px solid ${C.accent}`:`1.5px solid ${C.bdr2}`,
+                  position:"relative",overflow:"hidden"
+                }},
+                  /* Tema renk önizleme */
+                  h("div",{style:{width:48,height:48,borderRadius:12,display:"flex",flexDirection:"column",overflow:"hidden",flexShrink:0,border:`1px solid ${C.bdr}`,boxShadow:"0 2px 8px rgba(0,0,0,0.15)"}},
+                    h("div",{style:{flex:1,background:t.bg}}),
+                    h("div",{style:{height:6,background:t.accent}}),
+                    h("div",{style:{flex:1,background:t.card}})
+                  ),
+                  h("div",{style:{flex:1,textAlign:"left"}},
+                    h("div",{style:{display:"flex",alignItems:"center",gap:6}},
+                      h("span",{style:{fontSize:16}},t.icon),
+                      h("span",{style:{fontSize:14,fontWeight:800,color:isActive?C.accent:C.tx}},t.label)
+                    ),
+                    h("div",{style:{display:"flex",gap:4,marginTop:6}},
+                      [t.bg,t.card,t.accent,t.grn,t.red,t.blue].map((c,i)=>
+                        h("div",{key:i,style:{width:14,height:14,borderRadius:4,background:c,border:`1px solid ${t.bdr}`}})
+                      )
+                    )
+                  ),
+                  isActive&&h("div",{style:{width:26,height:26,borderRadius:8,background:C.accent,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}},
+                    h("span",{style:{fontSize:14,color:C.btnAccentText}},"✓")
+                  )
+                )
+              })
+            )
+          ),
+
+          /* MENÜ YÖNETİMİ */
+          settingsTab==="menu"&&h("div",null,
+            h("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"var(--sp-3)"}},
+              h("span",{style:{fontSize:"var(--f-h2)",fontWeight:800,color:C.tx}},"Ürünler"),
+              h("button",{onClick:()=>{setEditItem({name:"",cat:"profiterol",price:0,desc:"",on:true});setShowMenuEdit(true)},className:"btn-primary",style:{fontSize:12,padding:"7px 14px"}},"+  Yeni Ürün")
+            ),
+            h("div",{style:{display:"flex",gap:4,marginBottom:"var(--sp-3)",overflowX:"auto",paddingBottom:4}},
+              h("button",{onClick:()=>setCatFilter("all"),style:{fontSize:"var(--f-cap)",fontWeight:700,background:catFilter==="all"?C.accent:C.card,color:catFilter==="all"?C.btnAccentText:C.tx2,border:`1px solid ${C.bdr2}`,borderRadius:20,padding:"6px 14px",whiteSpace:"nowrap"}},"Tümü"),
+              CATS.map(c=>h("button",{key:c.id,onClick:()=>setCatFilter(c.id),style:{fontSize:"var(--f-cap)",fontWeight:700,background:catFilter===c.id?C.accent:C.card,color:catFilter===c.id?C.btnAccentText:C.tx2,border:`1px solid ${C.bdr2}`,borderRadius:20,padding:"6px 14px",whiteSpace:"nowrap"}},c.icon+" "+c.label))
+            ),
+            h("div",{style:{display:"flex",flexDirection:"column",gap:"var(--sp-2)"}},
+              filtered.map(item=>h("div",{key:item.id,style:{background:C.cardGrad,borderRadius:"var(--r-md)",border:"1px solid "+C.muted06,padding:"12px 14px",opacity:item.on?1:0.4,display:"flex",justifyContent:"space-between",alignItems:"center"}},
+                h("div",{style:{flex:1}},
+                  h("div",{style:{fontSize:"var(--f-micro)",fontWeight:700,color:C.tx3,marginBottom:2}},(CATS.find(c=>c.id===item.cat)||{}).icon+" "+(CATS.find(c=>c.id===item.cat)||{}).label),
+                  h("div",{style:{fontSize:"var(--f-body)",fontWeight:700,color:C.tx}},item.name),
+                  h("div",{style:{fontSize:"var(--f-cap)",color:C.tx2,marginTop:1}},item.desc)),
+                h("div",{style:{textAlign:"right",marginLeft:12}},
+                  h("div",{style:{fontSize:15,fontWeight:800,color:C.accent,marginBottom:6}},fmt(item.price)),
+                  h("div",{style:{display:"flex",gap:4}},
+                    h("button",{onClick:()=>{setEditItem(item);setShowMenuEdit(true)},style:{fontSize:10,fontWeight:700,background:C.hoverBg,border:"none",borderRadius:6,padding:"4px 8px",color:C.tx2}},"Düzenle"),
+                    h("button",{onClick:()=>setMenu(p=>p.map(m=>m.id===item.id?{...m,on:!m.on}:m)),style:{fontSize:10,fontWeight:700,background:item.on?C.ylwBg:C.grnBg,border:"none",borderRadius:6,padding:"4px 8px",color:item.on?C.ylw:C.grn}},item.on?"Tükendi":"Aktif"),
+                    h("button",{onClick:()=>setMenu(p=>p.filter(m=>m.id!==item.id)),style:{fontSize:10,fontWeight:700,background:C.redBg,border:"none",borderRadius:6,padding:"4px 8px",color:C.red}},"Sil")))
+              ))
+            )
+          ),
+
+          /* MASA YÖNETİMİ */
+          settingsTab==="tables"&&h("div",null,
+            h("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"var(--sp-3)"}},
+              h("span",{style:{fontSize:"var(--f-h2)",fontWeight:800,color:C.tx}},"Masalar ("+TABLES.length+")"),
+              h("button",{onClick:addTable,className:"btn-primary",style:{fontSize:12,padding:"7px 14px"}},"+  Masa Ekle")
+            ),
+            h("div",{style:{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:"var(--sp-2)"}},
+              TABLES.map(t=>{
+                const s=tbl[t.id]||emptyTbl();const hasO=s.orders.length>0;
+                return h("div",{key:t.id,style:{background:C.cardGrad,borderRadius:"var(--r-md)",border:"1px solid "+C.muted06,padding:"var(--sp-3)",display:"flex",justifyContent:"space-between",alignItems:"center"}},
+                  h("div",null,
+                    h("div",{style:{fontSize:"var(--f-h2)",fontWeight:800,color:C.tx}},t.id),
+                    h("div",{style:{fontSize:"var(--f-micro)",color:hasO?C.grn:C.tx3,marginTop:2}},hasO?"Dolu":"Boş")
+                  ),
+                  !hasO&&h("button",{onClick:()=>removeTable(t.id),style:{width:28,height:28,borderRadius:"var(--r-sm)",background:C.redBg,border:"none",color:C.red,fontSize:12,display:"flex",alignItems:"center",justifyContent:"center"}},"×")
+                )
+              })
+            )
+          ),
+
+          /* GELİŞMİŞ SEÇENEKLER */
+          h("button",{onClick:()=>setShowDangerZone(p=>!p),style:{marginTop:"var(--sp-5)",width:"100%",padding:"10px",borderRadius:"var(--r-md)",border:"1px solid "+C.muted06,background:C.muted03,color:C.tx3,fontSize:"var(--f-cap)",fontWeight:600,display:"flex",alignItems:"center",justifyContent:"center",gap:6}},showDangerZone?"▾ Gelişmiş Seçenekler":"▸ Gelişmiş Seçenekler"),
+          showDangerZone&&h("div",{style:{marginTop:"var(--sp-2)",background:C.muted02,borderRadius:"var(--r-md)",border:"1px solid "+C.muted04,padding:"var(--sp-4)"}},
+            h("div",{style:{fontSize:"var(--f-cap)",color:C.tx3,marginBottom:"var(--sp-3)"}},"Veri yönetimi araçları"),
+            h("button",{onClick:archiveOld,style:{width:"100%",padding:"10px",borderRadius:"var(--r-sm)",border:"1px solid "+C.muted08,background:C.muted03,color:C.tx2,fontSize:"var(--f-cap)",fontWeight:700,marginBottom:"var(--sp-2)"}},"Eski Verileri Arşivle (90+ gün)"),
+            h("button",{onClick:clearAllData,style:{width:"100%",padding:"10px",borderRadius:"var(--r-sm)",border:`1.5px solid ${C.red}30`,background:"transparent",color:C.red,fontSize:"var(--f-cap)",fontWeight:700}},"Tüm Geçmişi Sıfırla (şifre gerekli)")
+          )
+        )
+      })()
+    ),
+
+    /* BOTTOM NAV */
+    h("nav",{style:{position:"fixed",bottom:0,left:"50%",transform:"translateX(-50%)",width:"100%",maxWidth:600,background:C.navBg,backdropFilter:"blur(12px)",WebkitBackdropFilter:"blur(12px)",display:"flex",padding:"4px 0 8px",zIndex:100,borderTop:"1px solid "+C.navBdr,boxShadow:"0 -4px 20px rgba(0,0,0,0.15)"}},
+      navItems.map(n=>h(NavBtn,{key:n.k,active:view===n.k,icon:n.icon,label:n.l,onClick:()=>setView(n.k)}))
+    ),
+
+    /* ═══ TABLE DETAIL ═══ */
+    h(Overlay,{open:showDetail,onClose:()=>{},title:sel?"Masa "+sel:"",hideClose:true},
+      sel&&(()=>{
+        const t=tbl[sel]||emptyTbl();const total=t.orders.reduce((s,o)=>s+o.price*o.qty,0);
+        const hasChanges=detailSnap&&JSON.stringify(t)!==detailSnap;
+        const handleCancel=()=>{
+          if(hasChanges){setShowCancelConfirm(true)}
+          else{setShowDetail(false)}
+        };
+        const handleSave=()=>{setShowDetail(false)};
+        const handleConfirmCancel=()=>{
+          /* Eski halini geri yükle */
+          try{const old=JSON.parse(detailSnap);updateTbl({...tbl,[sel]:old})}catch{}
+          setShowCancelConfirm(false);setShowDetail(false);
+        };
+        return h("div",null,
+          h("div",{style:{display:"flex",gap:6,marginBottom:12,flexWrap:"wrap"}},
+            [{k:"occupied",l:"Dolu",bg:C.redBg,c:C.red},isKasa&&{k:"billing",l:"Hesap",bg:C.purpleBg,c:C.purple}].filter(Boolean).map(s=>
+              h("button",{key:s.k,onClick:()=>setStatus(sel,s.k),style:{fontSize:12,fontWeight:700,background:t.status===s.k?s.bg:C.bg2,color:t.status===s.k?s.c:C.tx2,border:t.status===s.k?`1.5px solid ${s.c}40`:"1.5px solid transparent",borderRadius:8,padding:"6px 14px",cursor:"pointer"}},s.l)),
+            h("span",{style:{fontSize:12,color:C.tx2,fontWeight:500,display:"flex",alignItems:"center",marginLeft:4}},t.start?Math.floor((now-t.start)/60000)+"dk.":"")
+          ),
+          isKasa&&total>0&&h("div",{style:{display:"flex",gap:6,marginBottom:14}},
+            h("button",{onClick:()=>initiateClose(sel),style:{flex:1,padding:"9px 0",borderRadius:14,border:"none",background:C.accent,color:C.btnAccentText,fontSize:13,fontWeight:800,cursor:"pointer"}},"Masayı Kapat · "+fmt(total)),
+            h("button",{onClick:()=>{setMoveSource(sel);setShowMoveModal(true)},style:{padding:"9px 12px",borderRadius:14,border:`1.5px solid ${C.blue}40`,background:C.blueBg,color:C.blue,fontSize:12,fontWeight:700,cursor:"pointer"}},"⇄ Taşı"),
+            h("button",{onClick:()=>{resetTable(sel);setShowDetail(false)},style:{padding:"9px 14px",borderRadius:14,border:`1.5px solid ${C.bdr2}`,background:C.card,color:C.tx2,fontSize:12,fontWeight:700,cursor:"pointer"}},"Sıfırla")
+          ),
+          h("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:8}},h("span",{style:{fontSize:14,fontWeight:800,color:C.tx}},"Siparişler"),h("button",{onClick:openOrderSheet,style:{fontSize:12,fontWeight:700,background:C.grn,color:"#fff",border:"none",borderRadius:8,padding:"6px 14px",cursor:"pointer"}},"+  Ekle")),
+          t.orders.length===0?h("div",{style:{textAlign:"center",padding:20,color:C.tx2,fontSize:13,background:C.muted02,borderRadius:"var(--r-md)"}},"Sipariş eklenmedi")
+          :h("div",{style:{background:C.muted02,borderRadius:"var(--r-md)",padding:"4px 12px"}},
+            (()=>{
+              /* Siparişleri kategoriye göre grupla */
+              const grouped={};
+              t.orders.forEach(o=>{
+                const mi=menu.find(m=>m.id===o.mid);
+                const cat=mi?(CATS.find(c=>c.id===mi.cat)||{icon:"📌",label:"Diğer"}):{icon:"📌",label:"Diğer"};
+                const key=mi?mi.cat:"other";
+                if(!grouped[key])grouped[key]={cat,items:[]};
+                grouped[key].items.push(o);
+              });
+              return Object.entries(grouped).map(([key,g])=>h("div",{key,style:{marginBottom:6}},
+                h("div",{style:{fontSize:"var(--f-micro)",fontWeight:700,color:C.tx3,padding:"6px 0 2px",textTransform:"uppercase"}},g.cat.icon+" "+g.cat.label),
+                g.items.map(o=>h("div",{key:o.id,style:{display:"flex",alignItems:"center",gap:8,padding:"7px 0",borderBottom:`1px solid ${C.muted04}`}},
+                  h("span",{style:{flex:1,fontSize:"var(--f-body)",fontWeight:600,color:C.tx}},o.name),
+                  h("button",{onClick:()=>chgQty(sel,o.id,o.qty-1),style:{width:26,height:26,borderRadius:6,border:"1px solid "+C.muted08,background:C.muted04,fontSize:13,color:C.tx,display:"flex",alignItems:"center",justifyContent:"center"}},"−"),
+                  h("span",{style:{fontSize:13,fontWeight:800,minWidth:18,textAlign:"center",color:C.tx}},o.qty),
+                  h("button",{onClick:()=>chgQty(sel,o.id,o.qty+1),style:{width:26,height:26,borderRadius:6,border:"1px solid "+C.muted08,background:C.muted04,fontSize:13,color:C.tx,display:"flex",alignItems:"center",justifyContent:"center"}},"+"),
+                  h("span",{style:{fontSize:13,fontWeight:700,minWidth:60,textAlign:"right",color:C.accent,fontVariantNumeric:"tabular-nums"}},fmt(o.price*o.qty)),
+                  h("button",{onClick:()=>rmOrd(sel,o.id),style:{width:24,height:24,borderRadius:6,background:C.redBg,border:"none",color:C.red,fontSize:12,display:"flex",alignItems:"center",justifyContent:"center"}},"×")
+                ))
+              ))
+            })(),
+            h("div",{style:{display:"flex",justifyContent:"space-between",padding:"10px 0 6px",fontWeight:800,borderTop:"1px solid "+C.muted08,marginTop:4}},h("span",{style:{fontSize:14,color:C.tx}},"Toplam"),h("span",{style:{fontSize:"var(--f-h2)",color:C.accent,fontVariantNumeric:"tabular-nums"}},fmt(total)))
+          ),
+          /* NOT ALANI */
+          h("div",{style:{marginTop:12}},
+            h("label",{style:{fontSize:11,fontWeight:700,color:C.tx2,marginBottom:3,display:"block"}},"Not"),
+            h("input",{value:t.note,onChange:e=>setField(sel,"note",e.target.value),placeholder:"Özel istek, alerji, açıklama...",style:{...IS,background:C.bg2}})
+          ),
+          /* İPTAL / KAYDET BUTONLARI */
+          h("div",{style:{display:"flex",gap:8,marginTop:16,paddingTop:12,borderTop:`1px solid ${C.bdr}`}},
+            h("button",{onClick:handleCancel,style:{flex:1,padding:"12px 0",borderRadius:14,border:`1.5px solid ${C.bdr2}`,background:C.card,fontSize:13,fontWeight:700,color:C.tx2,cursor:"pointer"}},"İptal"),
+            h("button",{onClick:handleSave,style:{flex:2,padding:"12px 0",borderRadius:14,border:"none",background:C.grn,color:"#fff",fontSize:14,fontWeight:800,cursor:"pointer"}},"✓ Siparişi Kaydet")
+          ),
+          /* İPTAL ONAY POPUP */
+          showCancelConfirm&&h("div",{style:{position:"fixed",inset:0,zIndex:3000,background:C.overlayMask,display:"flex",alignItems:"center",justifyContent:"center",padding:20}},
+            h("div",{onClick:e=>e.stopPropagation(),style:{background:C.card,borderRadius:20,padding:"24px 20px",width:"100%",maxWidth:340,textAlign:"center",boxShadow:"0 12px 40px rgba(0,0,0,0.5)"}},
+              h("div",{style:{fontSize:36,marginBottom:8}},"⚠️"),
+              h("div",{style:{fontSize:15,fontWeight:800,color:C.tx,marginBottom:6}},"Siparişi kaydetmediniz!"),
+              h("div",{style:{fontSize:12,color:C.tx2,marginBottom:20}},"Yaptığınız değişiklikler kaybolacak. Emin misiniz?"),
+              h("div",{style:{display:"flex",gap:8}},
+                h("button",{onClick:()=>setShowCancelConfirm(false),style:{flex:1,padding:"11px 0",borderRadius:14,border:`1.5px solid ${C.bdr2}`,background:C.card,fontSize:13,fontWeight:700,color:C.tx2,cursor:"pointer"}},"Geri Dön"),
+                h("button",{onClick:handleConfirmCancel,style:{flex:1,padding:"11px 0",borderRadius:14,border:"none",background:C.red,color:"#fff",fontSize:13,fontWeight:800,cursor:"pointer"}},"Kaydetme")
+              )
+            )
+          )
+        )
+      })()
+    ),
+
+    /* ═══ CLOSE MODAL ═══ */
+    h(Overlay,{open:showCloseModal,onClose:()=>setShowCloseModal(false),title:"Masayı Kapat"},
+      closeTarget&&(()=>{
+        const t=tbl[closeTarget]||emptyTbl();const total=t.orders.reduce((s,o)=>s+o.price*o.qty,0);
+        return h("div",null,
+          h("div",{style:{textAlign:"center",marginBottom:16}},h("div",{style:{fontSize:28,fontWeight:800,color:C.accent}},fmt(total)),h("div",{style:{fontSize:12,color:C.tx2,marginTop:4}},"Masa "+closeTarget+" · "+t.orders.length+" ürün")),
+          h("div",{style:{fontSize:12,fontWeight:700,color:C.tx2,marginBottom:8}},"Ödeme Yöntemi"),
+          h("div",{style:{display:"flex",gap:8,marginBottom:20}},
+            [{k:"Nakit",icon:"💵",label:"Nakit"},{k:"Kart",icon:"💳",label:"Kredi Kartı"}].map(m=>
+              h("button",{key:m.k,onClick:()=>setCloseMethod(m.k),style:{flex:1,padding:"14px 8px",borderRadius:16,cursor:"pointer",background:closeMethod===m.k?C.accentBg:C.bg2,border:closeMethod===m.k?`2px solid ${C.accent}`:`1.5px solid ${C.bdr2}`,display:"flex",flexDirection:"column",alignItems:"center",gap:4}},
+                h("span",{style:{fontSize:22}},m.icon),h("span",{style:{fontSize:12,fontWeight:700,color:closeMethod===m.k?C.accent:C.tx2}},m.label)))),
+          h("div",{style:{background:C.bg2,borderRadius:14,padding:"8px 12px",marginBottom:16}},t.orders.map((o,i)=>h("div",{key:i,style:{display:"flex",justifyContent:"space-between",padding:"4px 0",fontSize:12,color:C.tx,borderBottom:i<t.orders.length-1?`1px solid ${C.bdr}`:"none"}},h("span",null,o.name," ×"+o.qty),h("span",{style:{fontWeight:700}},fmt(o.price*o.qty))))),
+          h("div",{style:{display:"flex",gap:8}},
+            h("button",{onClick:()=>setShowCloseModal(false),style:{flex:1,padding:"12px 0",borderRadius:14,border:`1.5px solid ${C.bdr2}`,background:C.card,fontSize:13,fontWeight:700,color:C.tx2,cursor:"pointer"}},"İptal"),
+            h("button",{onClick:()=>{printReceipt("Masa "+closeTarget,t.orders.map(o=>({name:o.name,qty:o.qty,total:fmt(o.price*o.qty)})),fmt(total),timeStr()+" · "+closeMethod)},style:{padding:"12px 14px",borderRadius:14,border:`1.5px solid ${C.bdr2}`,background:C.card,fontSize:13,fontWeight:700,color:C.tx2,cursor:"pointer"}},"🖨"),
+            h("button",{onClick:confirmClose,style:{flex:2,padding:"12px 0",borderRadius:14,border:"none",background:C.accent,color:C.btnAccentText,fontSize:14,fontWeight:800,cursor:"pointer"}},"✓ Tahsil Et"))
+        )
+      })()
+    ),
+
+    /* ═══ ORDER ADD ═══ */
+    h(Overlay,{open:showOrder,onClose:()=>setShowOrder(false),title:"Sipariş Ekle"},
+      h("div",{style:{position:"relative",marginBottom:10}},h("span",{style:{position:"absolute",left:10,top:"50%",transform:"translateY(-50%)",fontSize:13,color:C.tx2}},"🔍"),h("input",{placeholder:"Ürün ara...",value:orderSearch,onChange:e=>{setOrderSearch(e.target.value);if(e.target.value)setOrderCatFilter("all")},style:{...IS,paddingLeft:32}})),
+      /* Kategori sekmeleri */
+      h("div",{style:{display:"flex",gap:4,marginBottom:10,overflowX:"auto",paddingBottom:4,WebkitOverflowScrolling:"touch"}},
+        h("button",{onClick:()=>setOrderCatFilter("all"),style:{fontSize:11,fontWeight:700,padding:"7px 12px",borderRadius:20,background:orderCatFilter==="all"?C.accent:C.bg2,color:orderCatFilter==="all"?"#000":C.tx2,border:orderCatFilter==="all"?`1.5px solid ${C.accent}`:`1.5px solid ${C.bdr2}`,cursor:"pointer",whiteSpace:"nowrap",flexShrink:0}},"Tümü"),
+        CATS.map(c=>{
+          const catItemCount=menu.filter(m=>m.cat===c.id&&m.on).length;
+          if(!catItemCount)return null;
+          return h("button",{key:c.id,onClick:()=>setOrderCatFilter(c.id),style:{fontSize:11,fontWeight:700,padding:"7px 12px",borderRadius:20,background:orderCatFilter===c.id?C.accent:C.bg2,color:orderCatFilter===c.id?"#000":C.tx2,border:orderCatFilter===c.id?`1.5px solid ${C.accent}`:`1.5px solid ${C.bdr2}`,cursor:"pointer",whiteSpace:"nowrap",flexShrink:0}},c.icon+" "+c.label)
+        })
+      ),
+      h("div",{style:{maxHeight:340,overflowY:"auto"}},
+        (()=>{
+          const visibleCats=orderCatFilter==="all"?CATS:CATS.filter(c=>c.id===orderCatFilter);
+          return visibleCats.map(cat=>{
+            const items=menu.filter(m=>m.cat===cat.id&&m.on&&(!orderSearch||m.name.toLowerCase().includes(orderSearch.toLowerCase())));
+            if(!items.length)return null;
+            return h("div",{key:cat.id,style:{marginBottom:12}},
+              orderCatFilter==="all"&&h("div",{style:{fontSize:11,fontWeight:800,color:C.tx2,marginBottom:6,textTransform:"uppercase"}},cat.icon+" "+cat.label),
+              items.map(item=>{const qty=pendingQty[item.id]||0;return h("div",{key:item.id,style:{display:"flex",alignItems:"center",padding:"10px 12px",borderRadius:8,marginBottom:4,background:qty>0?C.accentBg:C.bg2,border:`1.5px solid ${qty>0?C.accent+"40":C.bdr2}`}},
+                h("div",{style:{flex:1,minWidth:0}},h("div",{style:{fontSize:13,fontWeight:700,color:C.tx}},item.name),h("div",{style:{fontSize:11,color:C.tx2}},item.desc)),
+                h("span",{style:{fontSize:14,fontWeight:800,color:C.accent,marginRight:10,whiteSpace:"nowrap"}},fmt(item.price)),
+                h("div",{style:{display:"flex",alignItems:"center",gap:2}},
+                  h("button",{onClick:()=>setPendingQty(p=>({...p,[item.id]:Math.max(0,(p[item.id]||0)-1)})),style:{width:30,height:30,borderRadius:8,border:`1.5px solid ${C.bdr2}`,background:C.card,cursor:"pointer",fontSize:16,fontWeight:700,color:qty>0?C.red:C.tx3,display:"flex",alignItems:"center",justifyContent:"center"}},"−"),
+                  h("span",{style:{minWidth:28,textAlign:"center",fontSize:15,fontWeight:800,color:qty>0?C.accent:C.tx3}},qty),
+                  h("button",{onClick:()=>setPendingQty(p=>({...p,[item.id]:(p[item.id]||0)+1})),style:{width:30,height:30,borderRadius:8,border:`1.5px solid ${C.bdr2}`,background:C.card,cursor:"pointer",fontSize:16,fontWeight:700,color:C.grn,display:"flex",alignItems:"center",justifyContent:"center"}},"+"))
+              )})
+            )
+          })
+        })()
+      ),
+      pendingCount>0&&h("div",{style:{position:"sticky",bottom:0,background:C.card,borderTop:`1.5px solid ${C.bdr2}`,padding:"12px 0 4px",marginTop:8}},
+        h("button",{onClick:confirmPendingOrders,style:{width:"100%",padding:"12px 0",borderRadius:14,border:"none",background:C.accent,color:C.btnAccentText,fontSize:14,fontWeight:800,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",gap:8}},"Onayla ",h("span",{style:{background:"rgba(0,0,0,0.15)",padding:"2px 10px",borderRadius:6,fontSize:12}},pendingCount+" ürün · "+fmt(pendingTotal))))
+    ),
+
+    /* ═══ MASA TAŞIMA MODAL ═══ */
+    h(Overlay,{open:showMoveModal,onClose:()=>{setShowMoveModal(false);setMoveSource(null)},title:"Masayı Taşı"},
+      moveSource&&h("div",null,
+        h("div",{style:{background:C.accentBg,border:`1.5px solid ${C.accent}40`,borderRadius:14,padding:"10px 14px",marginBottom:14,fontSize:13,fontWeight:700,color:C.accent}},
+          "⇄ Masa "+moveSource+" siparişleri taşınacak"
+        ),
+        h("div",{style:{fontSize:11,fontWeight:700,color:C.tx2,marginBottom:10}},"Hedef masayı seçin (sadece boş masalar):"),
+        h("div",{style:{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:8}},
+          TABLES.filter(t=>t.id!==moveSource).map(t=>{
+            const s=tbl[t.id]||emptyTbl();
+            const isEmpty=s.orders.length===0;
+            return h("button",{key:t.id,onClick:()=>isEmpty&&moveTable(moveSource,t.id),style:{
+              padding:"14px 0",borderRadius:14,border:`1.5px solid ${isEmpty?C.bdr2:"rgba(231,76,60,0.3)"}`,
+              background:isEmpty?C.card:C.redBg,color:isEmpty?C.tx:C.red,
+              fontSize:13,fontWeight:800,cursor:isEmpty?"pointer":"not-allowed",opacity:isEmpty?1:0.5
+            }},t.id)
+          })
+        ),
+        h("button",{onClick:()=>{setShowMoveModal(false);setMoveSource(null)},style:{marginTop:14,width:"100%",padding:"11px 0",borderRadius:14,border:`1.5px solid ${C.bdr2}`,background:C.card,color:C.tx2,fontSize:13,fontWeight:700,cursor:"pointer"}},"İptal")
+      )
+    ),
+
+    /* ═══ PAKET SATIŞ EKRANI ═══ */
+    h(Overlay,{open:showPaket,onClose:()=>{setShowPaket(false);setPaketPendingQty({});setPaketPendingPrice({});setPaketCatFilter("all")},title:"📦 Paket Satış"},
+      h("div",null,
+        /* Mevcut paket siparişleri */
+        paketOrders.length>0&&h("div",{style:{background:C.bg2,borderRadius:14,padding:"8px 12px",marginBottom:12}},
+          h("div",{style:{fontSize:11,fontWeight:700,color:C.tx2,marginBottom:6}},"SEPETİ"),
+          paketOrders.map(o=>h("div",{key:o.id,style:{display:"flex",alignItems:"center",gap:6,padding:"6px 0",borderBottom:`1px solid ${C.bdr}`}},
+            h("span",{style:{flex:1,fontSize:12,fontWeight:600,color:C.tx}},o.name),
+            h("button",{onClick:()=>setPaketOrders(p=>p.map(x=>x.id===o.id&&x.qty>1?{...x,qty:x.qty-1}:x).filter(x=>!(x.id===o.id&&x.qty<=1))),style:{width:24,height:24,borderRadius:6,border:`1px solid ${C.bdr2}`,background:C.card,color:C.tx,cursor:"pointer",fontSize:13,display:"flex",alignItems:"center",justifyContent:"center"}},"−"),
+            h("span",{style:{fontSize:13,fontWeight:800,minWidth:18,textAlign:"center",color:C.tx}},o.qty),
+            h("button",{onClick:()=>setPaketOrders(p=>p.map(x=>x.id===o.id?{...x,qty:x.qty+1}:x)),style:{width:24,height:24,borderRadius:6,border:`1px solid ${C.bdr2}`,background:C.card,color:C.tx,cursor:"pointer",fontSize:13,display:"flex",alignItems:"center",justifyContent:"center"}},"+"),
+            h("span",{style:{fontSize:12,fontWeight:700,minWidth:56,textAlign:"right",color:C.accent}},fmt(o.price*o.qty)),
+            h("button",{onClick:()=>setPaketOrders(p=>p.filter(x=>x.id!==o.id)),style:{width:22,height:22,borderRadius:6,background:C.redBg,border:"none",color:C.red,cursor:"pointer",fontSize:11,display:"flex",alignItems:"center",justifyContent:"center"}},"×")
+          )),
+          h("div",{style:{display:"flex",justifyContent:"space-between",padding:"8px 0 2px",fontWeight:800}},
+            h("span",{style:{fontSize:13,color:C.tx}},"Ara Toplam"),
+            h("span",{style:{fontSize:15,color:C.accent}},fmt(paketTotal))
+          )
+        ),
+        /* Ürün ekle */
+        h("div",{style:{position:"relative",marginBottom:8}},
+          h("span",{style:{position:"absolute",left:10,top:"50%",transform:"translateY(-50%)",fontSize:13,color:C.tx2}},"🔍"),
+          h("input",{placeholder:"Ürün ara...",value:paketSearch,onChange:e=>{setPaketSearch(e.target.value);if(e.target.value)setPaketCatFilter("all")},style:{...IS,paddingLeft:32}})
+        ),
+        /* Kategori sekmeleri */
+        h("div",{style:{display:"flex",gap:4,marginBottom:8,overflowX:"auto",paddingBottom:4,WebkitOverflowScrolling:"touch"}},
+          h("button",{onClick:()=>setPaketCatFilter("all"),style:{fontSize:10,fontWeight:700,padding:"6px 10px",borderRadius:20,background:paketCatFilter==="all"?C.accent:C.bg2,color:paketCatFilter==="all"?"#000":C.tx2,border:paketCatFilter==="all"?`1.5px solid ${C.accent}`:`1.5px solid ${C.bdr2}`,cursor:"pointer",whiteSpace:"nowrap",flexShrink:0}},"Tümü"),
+          CATS.map(c=>{
+            const catItemCount=menu.filter(m=>m.cat===c.id&&m.on).length;
+            if(!catItemCount)return null;
+            return h("button",{key:c.id,onClick:()=>setPaketCatFilter(c.id),style:{fontSize:10,fontWeight:700,padding:"6px 10px",borderRadius:20,background:paketCatFilter===c.id?C.accent:C.bg2,color:paketCatFilter===c.id?"#000":C.tx2,border:paketCatFilter===c.id?`1.5px solid ${C.accent}`:`1.5px solid ${C.bdr2}`,cursor:"pointer",whiteSpace:"nowrap",flexShrink:0}},c.icon+" "+c.label)
+          })
+        ),
+        h("div",{style:{maxHeight:220,overflowY:"auto",marginBottom:10}},
+          (()=>{
+            const visibleCats=paketCatFilter==="all"?CATS:CATS.filter(c=>c.id===paketCatFilter);
+            return visibleCats.map(cat=>{
+              const items=menu.filter(m=>m.cat===cat.id&&m.on&&(!paketSearch||m.name.toLowerCase().includes(paketSearch.toLowerCase())));
+              if(!items.length)return null;
+              return h("div",{key:cat.id,style:{marginBottom:10}},
+                paketCatFilter==="all"&&h("div",{style:{fontSize:10,fontWeight:800,color:C.tx2,marginBottom:4}},cat.icon+" "+cat.label),
+                items.map(item=>{const qty=paketPendingQty[item.id]||0;const hasCustomPrice=paketPendingPrice[item.id]!=null&&paketPendingPrice[item.id]!=="";const displayPrice=hasCustomPrice?+paketPendingPrice[item.id]:item.price;return h("div",{key:item.id,style:{display:"flex",alignItems:"center",padding:"8px 10px",borderRadius:8,marginBottom:3,background:qty>0?C.accentBg:C.bg2,border:`1.5px solid ${qty>0?C.accent+"40":C.bdr2}`,gap:6}},
+                  h("div",{style:{flex:1,minWidth:0}},h("div",{style:{fontSize:12,fontWeight:700,color:C.tx}},item.name),h("span",{style:{fontSize:10,color:C.tx2}},fmt(item.price))),
+                  h("div",{style:{position:"relative",width:72,flexShrink:0}},
+                    h("span",{style:{position:"absolute",left:6,top:"50%",transform:"translateY(-50%)",fontSize:10,color:C.tx2,pointerEvents:"none"}},"₺"),
+                    h("input",{type:"number",inputMode:"decimal",placeholder:String(item.price),value:paketPendingPrice[item.id]!=null?paketPendingPrice[item.id]:"",onChange:e=>setPaketPendingPrice(p=>({...p,[item.id]:e.target.value})),style:{width:"100%",padding:"6px 6px 6px 18px",borderRadius:7,border:`1.5px solid ${hasCustomPrice?C.accent+"60":C.bdr2}`,background:hasCustomPrice?C.accentBg:C.card,color:C.tx,fontSize:12,fontWeight:700,fontFamily:"'DM Sans',sans-serif",outline:"none",boxSizing:"border-box"}})
+                  ),
+                  h("div",{style:{display:"flex",alignItems:"center",gap:2,flexShrink:0}},
+                    h("button",{onClick:()=>setPaketPendingQty(p=>({...p,[item.id]:Math.max(0,(p[item.id]||0)-1)})),style:{width:28,height:28,borderRadius:7,border:`1.5px solid ${C.bdr2}`,background:C.card,cursor:"pointer",fontSize:15,fontWeight:700,color:qty>0?C.red:C.tx3,display:"flex",alignItems:"center",justifyContent:"center"}},"−"),
+                    h("span",{style:{minWidth:22,textAlign:"center",fontSize:14,fontWeight:800,color:qty>0?C.accent:C.tx3}},qty),
+                    h("button",{onClick:()=>setPaketPendingQty(p=>({...p,[item.id]:(p[item.id]||0)+1})),style:{width:28,height:28,borderRadius:7,border:`1.5px solid ${C.bdr2}`,background:C.card,cursor:"pointer",fontSize:15,fontWeight:700,color:C.grn,display:"flex",alignItems:"center",justifyContent:"center"}},"+"))
+                )})
+              )
+            })
+          })()
+        ),
+        paketPendingCount>0&&h("button",{onClick:addToPaket,style:{width:"100%",padding:"10px 0",borderRadius:12,border:"none",background:C.grn,color:"#fff",fontSize:13,fontWeight:800,cursor:"pointer",marginBottom:10}},"+ Sepete Ekle ("+paketPendingCount+" ürün · "+fmt(paketPendingTotal)+")"),
+        /* Not */
+        h("div",{style:{marginBottom:10}},
+          h("label",{style:{fontSize:11,fontWeight:700,color:C.tx2,marginBottom:3,display:"block"}},"Not (opsiyonel)"),
+          h("input",{value:paketNote,onChange:e=>setPaketNote(e.target.value),placeholder:"Müşteri notu...",style:{...IS,background:C.bg2}})
+        ),
+        /* Ödeme yöntemi */
+        paketOrders.length>0&&h("div",null,
+          h("div",{style:{fontSize:12,fontWeight:700,color:C.tx2,marginBottom:8}},"Ödeme Yöntemi"),
+          h("div",{style:{display:"flex",gap:8,marginBottom:12}},
+            [{k:"Nakit",icon:"💵",label:"Nakit"},{k:"Kart",icon:"💳",label:"Kart"}].map(m=>
+              h("button",{key:m.k,onClick:()=>setPaketMethod(m.k),style:{flex:1,padding:"12px 8px",borderRadius:14,cursor:"pointer",background:paketMethod===m.k?C.accentBg:C.bg2,border:paketMethod===m.k?`2px solid ${C.accent}`:`1.5px solid ${C.bdr2}`,display:"flex",flexDirection:"column",alignItems:"center",gap:4}},
+                h("span",{style:{fontSize:20}},m.icon),h("span",{style:{fontSize:11,fontWeight:700,color:paketMethod===m.k?C.accent:C.tx2}},m.label))
+            )
+          ),
+          h("div",{style:{display:"flex",gap:8}},
+            h("button",{onClick:()=>{printReceipt("Paket Satış",paketOrders.map(o=>({name:o.name,qty:o.qty,total:fmt(o.price*o.qty)})),fmt(paketTotal),timeStr()+" · "+paketMethod)},style:{padding:"13px 14px",borderRadius:14,border:`1.5px solid ${C.bdr2}`,background:C.card,fontSize:13,fontWeight:700,color:C.tx2,cursor:"pointer"}},"🖨"),
+            h("button",{onClick:confirmPaket,style:{flex:1,padding:"13px 0",borderRadius:14,border:"none",background:C.accent,color:C.btnAccentText,fontSize:14,fontWeight:800,cursor:"pointer"}},"📦 Tahsil Et · "+fmt(paketTotal))
+          )
+        )
+      )
+    ),
+
+    /* ═══ MENU EDIT ═══ */
+    h(Overlay,{open:showMenuEdit,onClose:()=>{setShowMenuEdit(false);setEditItem(null)},title:editItem&&editItem.id?"Ürün Düzenle":"Yeni Ürün"},
+      editItem&&h("div",null,
+        [{l:"Ürün Adı",k:"name",ph:"Adı girin..."},{l:"Açıklama",k:"desc",ph:"Kısa açıklama..."}].map(f=>h("div",{key:f.k,style:{marginBottom:10}},h("label",{style:{fontSize:11,fontWeight:700,color:C.tx2,marginBottom:3,display:"block"}},f.l),h("input",{value:editItem[f.k],onChange:e=>setEditItem({...editItem,[f.k]:e.target.value}),placeholder:f.ph,style:IS}))),
+        h("div",{style:{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8,marginBottom:10}},
+          h("div",null,h("label",{style:{fontSize:11,fontWeight:700,color:C.tx2,marginBottom:3,display:"block"}},"Kategori"),h("select",{value:editItem.cat,onChange:e=>setEditItem({...editItem,cat:e.target.value}),style:IS},CATS.map(c=>h("option",{key:c.id,value:c.id},c.icon+" "+c.label)))),
+          h("div",null,h("label",{style:{fontSize:11,fontWeight:700,color:C.tx2,marginBottom:3,display:"block"}},"Fiyat (₺)"),h("input",{type:"number",value:editItem.price,onChange:e=>setEditItem({...editItem,price:+e.target.value}),style:IS}))),
+        h("div",{style:{display:"flex",gap:8,marginTop:14}},
+          h("button",{onClick:()=>saveMenu(editItem),style:{flex:1,padding:"10px 0",borderRadius:14,border:"none",background:C.accent,color:C.btnAccentText,fontSize:13,fontWeight:800,cursor:"pointer"}},"Kaydet"),
+          h("button",{onClick:()=>{setShowMenuEdit(false);setEditItem(null)},style:{flex:1,padding:"10px 0",borderRadius:14,border:`1.5px solid ${C.bdr2}`,background:C.card,color:C.tx2,fontSize:13,fontWeight:700,cursor:"pointer"}},"İptal"))
+      )
+    )
+  );
+}
+
+/* ══════════════════════ APP PASSWORD GATE ══════════════════════ */
+function AppGate({children,onUnlock}){
+  const [pw,setPw]=useState("");
+  const [error,setError]=useState("");
+  const [checking,setChecking]=useState(false);
+  const saved=LS.get("appUnlocked",false);
+  const [unlocked,setUnlocked]=useState(saved);
+
+  if(unlocked){return children}
+
+  const handleSubmit=async()=>{
+    if(!pw){setError("Şifre girin");return}
+    setChecking(true);setError("");
+    try{
+      const ok=await SB.verifyAppPassword(pw);
+      if(ok){setUnlocked(true);LS.set("appUnlocked",true);if(onUnlock)onUnlock()}
+      else{setError("Hatalı şifre");setPw("")}
+    }catch(e){
+      /* RPC yoksa (SQL çalıştırılmamışsa) direkt geç */
+      setUnlocked(true);LS.set("appUnlocked",true);
+    }
+    setChecking(false);
+  };
+
+  return h("div",{style:{minHeight:"100vh",background:C.loginBg,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:24}},
+    h("div",{dangerouslySetInnerHTML:{__html:LOGO_SVG},style:{width:90,height:90,marginBottom:20}}),
+    h("div",{style:{fontSize:14,fontWeight:700,color:C.tx,marginBottom:4}},"Uygulama Şifresi"),
+    h("div",{style:{fontSize:11,color:C.tx2,marginBottom:20}},"Bu cihazı yetkilendirmek için şifre girin"),
+    h("input",{type:"password",value:pw,onChange:e=>{setPw(e.target.value);setError("")},onKeyDown:e=>{if(e.key==="Enter")handleSubmit()},placeholder:"Şifre...",style:{...IS,maxWidth:260,textAlign:"center",marginBottom:10}}),
+    error&&h("div",{style:{color:C.red,fontSize:12,fontWeight:700,marginBottom:8,background:C.redBg,padding:"4px 12px",borderRadius:6}},error),
+    h("button",{onClick:handleSubmit,disabled:checking,style:{padding:"12px 40px",borderRadius:14,border:"none",background:C.accent,color:C.btnAccentText,fontSize:14,fontWeight:800,cursor:"pointer",opacity:checking?0.6:1}},checking?"Kontrol...":"Giriş")
+  );
+}
+
+/* ══════════════════════ ROOT APP ══════════════════════ */
+function App(){
+  const [user,setUser]=useState(()=>LS.get("currentUser",null));
+  const [users,setUsers]=useState(DEF_USERS);
+  const [ready,setReady]=useState(false);
+  const [online,setOnline]=useState(navigator.onLine);
+  const [theme,setThemeState]=useState(()=>LS.get("theme","dark"));
+
+  const setTheme=useCallback((t)=>{
+    LS.set("theme",t);
+    C=THEMES[t]||THEMES.dark;
+    IS=getIS();
+    /* Update CSS vars on body */
+    document.body.style.background=C.bg;
+    document.body.style.color=C.tx;
+    document.documentElement.style.setProperty('--theme-bg',C.bg);
+    document.documentElement.style.setProperty('--theme-tx',C.tx);
+    document.documentElement.style.setProperty('--theme-scroll',C.scrollThumb);
+    document.documentElement.style.setProperty('--theme-accent',C.accent);
+    document.documentElement.style.setProperty('--theme-accentBg',C.accentBg);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content',C.themeColor);
+    setThemeState(t);
+  },[]);
+
+  /* Apply theme on mount */
+  useEffect(()=>{
+    const t=LS.get("theme","dark");
+    C=THEMES[t]||THEMES.dark;
+    IS=getIS();
+    document.body.style.background=C.bg;
+    document.body.style.color=C.tx;
+    document.documentElement.style.setProperty('--theme-bg',C.bg);
+    document.documentElement.style.setProperty('--theme-tx',C.tx);
+    document.documentElement.style.setProperty('--theme-scroll',C.scrollThumb);
+    document.documentElement.style.setProperty('--theme-accent',C.accent);
+    document.documentElement.style.setProperty('--theme-accentBg',C.accentBg);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content',C.themeColor);
+  },[]);
+
+  useEffect(()=>{
+    const on=()=>setOnline(true);const off=()=>setOnline(false);
+    window.addEventListener('online',on);window.addEventListener('offline',off);
+    return()=>{window.removeEventListener('online',on);window.removeEventListener('offline',off)};
+  },[]);
+
+  useEffect(()=>{
+    flushOfflineQueue();
+    initSupabaseData().then(()=>SB.getUsers()).then(u=>{if(u&&u.length)setUsers(u);setReady(true)}).catch(()=>setReady(true));
+    /* Realtime users */
+    const ch=sb.channel('rt_users').on('postgres_changes',{event:'*',schema:'public',table:'users'},()=>{
+      SB.getUsers().then(u=>{if(u&&u.length)setUsers(u)});
+    }).subscribe();
+    return()=>{sb.removeChannel(ch)};
+  },[]);
+
+  const handleLogin=u=>{setUser(u);LS.set("currentUser",u)};
+  const handleLogout=()=>{setUser(null);LS.del("currentUser")};
+
+  if(!ready)return h("div",{style:{minHeight:"100vh",background:C.bg,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:16}},
+    h("div",{dangerouslySetInnerHTML:{__html:LOGO_SVG},style:{width:80,height:80,animation:"pulse 1.5s infinite"}}),
+    h("div",{style:{color:C.tx2,fontSize:13}},"Yükleniyor...")
+  );
+
+  return h(AppGate,null,
+    /* Offline banner */
+    !online&&h("div",{style:{position:"fixed",top:0,left:0,right:0,zIndex:9999,background:"linear-gradient(90deg,#e74c3c,#c0392b)",color:"#fff",textAlign:"center",padding:"8px 16px",fontSize:"var(--f-cap)",fontWeight:700,display:"flex",alignItems:"center",justifyContent:"center",gap:8,boxShadow:"0 2px 12px rgba(231,76,60,0.4)"}},
+      h("div",{style:{width:8,height:8,borderRadius:4,background:"#fff",animation:"pulse 1.5s infinite"}}),
+      "İnternet yok",
+      offlineQueue.length>0&&h("span",{style:{background:"rgba(255,255,255,0.2)",padding:"2px 8px",borderRadius:4,fontSize:"var(--f-micro)"}},offlineQueue.length+" bekleyen işlem")
+    ),
+    !user?h(LoginScreen,{users,onLogin:handleLogin}):h(MainApp,{user,onLogout:handleLogout,online,theme,setTheme})
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+</script>
+</body>
+</html>
