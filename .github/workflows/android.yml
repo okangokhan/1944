@@ -2,7 +2,7 @@ name: Android APK
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, kokpit ]
   workflow_dispatch:
 
 permissions:
@@ -105,9 +105,10 @@ jobs:
           path: apk
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.0.${{ github.run_number }}
+          tag_name: kokpit-v2.0.${{ github.run_number }}
           name: Finans Kokpiti v2.0.${{ github.run_number }}
           body: |
             Tablete kurulacak dosya: FinansKokpit-v2.0.${{ github.run_number }}.apk
             (-debug.apk yalnızca hata ayıklama içindir.)
+          target_commitish: ${{ github.sha }}
           files: apk/*.apk
