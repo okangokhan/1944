@@ -112,3 +112,29 @@ jobs:
             (-debug.apk yalnızca hata ayıklama içindir.)
           target_commitish: ${{ github.sha }}
           files: apk/*.apk
+
+  # Çıktıları (APK + ekran görüntüleri) git üzerinden erişilebilir bir dala koyar
+  outputs:
+    needs: [ build, smoke ]
+    if: always() && needs.build.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk
+          path: out/apk
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: screenshots
+          path: out/shots
+      - name: kokpit-out dalına yaz
+        run: |
+          cd out
+          echo "run ${{ github.run_number }} · ${{ github.sha }} · smoke=${{ needs.smoke.result }}" > BUILD.txt
+          git init -q -b kokpit-out
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "Derleme çıktıları v2.0.${{ github.run_number }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" kokpit-out
