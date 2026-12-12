@@ -65,7 +65,7 @@ object DemoData {
         while (d <= today) {
             val weekend = d.dayOfWeek.value >= 6
             val factor = if (weekend) 140 else 100
-            fun amt(base: Long) = (base + rnd.nextLong(0, base / 2)) * factor / 100 * 100
+            fun amt(base: Long) = ((base + rnd.nextLong(0, base / 2)) * factor / 100) / 50 * 50
             val list = listOf(
                 IncomeChannel.NAKIT to amt(3_500),
                 IncomeChannel.VERGI_DISI_NAKIT to amt(900),
@@ -130,11 +130,11 @@ object DemoData {
         val rules = listOf(
             RecurringRule(
                 "demo-rule-kira", "Dükkan Kirası (Demo)", "cat-kira", defaultAmount = 3_500_000, dayOfMonth = 31,
-                startMonth = YearMonth.from(start), createdAt = now, updatedAt = now,
+                startMonth = YearMonth.from(today), createdAt = now, updatedAt = now,
             ),
             RecurringRule(
                 "demo-rule-personel", "Personel Maaşları (Demo)", "cat-personel", defaultAmount = 9_000_000, dayOfMonth = 1,
-                startMonth = YearMonth.from(start), createdAt = now, updatedAt = now,
+                startMonth = YearMonth.from(today), createdAt = now, updatedAt = now,
             ),
         )
         return Triple(incomes, expenses, suppliers to rules)

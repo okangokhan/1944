@@ -85,7 +85,7 @@ fun CalendarScreen(vm: MainViewModel, ledger: Ledger) {
                 Spacer(Modifier.width(16.dp))
                 MonthSelector(month, { vm.selectedMonth.value = it })
                 Spacer(Modifier.weight(1f))
-                Legend(K.Amber, "Bekleyen"); Spacer(Modifier.width(12.dp))
+                Legend(K.Amber, "Bekleyen"); Spacer(Modifier.width(10.dp))
                 Legend(K.Red, "Vadesi geçmiş"); Spacer(Modifier.width(12.dp))
                 Legend(K.Green, "Ödendi")
             }
@@ -145,7 +145,7 @@ private fun Legend(color: Color, text: String) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.width(10.dp).height(10.dp).background(color, RoundedCornerShape(3.dp)))
         Spacer(Modifier.width(6.dp))
-        Text(text, color = K.Muted, style = MaterialTheme.typography.labelMedium)
+        Text(text, color = K.Muted, style = MaterialTheme.typography.labelMedium, maxLines = 1, softWrap = false)
     }
 }
 
