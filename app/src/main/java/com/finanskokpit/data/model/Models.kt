@@ -126,7 +126,7 @@ data class ExpenseEntry(
         else -> PaymentStatus.VADELI
     }
     fun isOverdue(today: LocalDate): Boolean = remaining > 0 && (dueDate ?: date) < today
-    val lastPaidDate: LocalDate? get() = payments.maxByOrNull { it.date }?.date
+    val lastPaidDate: LocalDate? get() = payments.maxByOrNull { it.date.toEpochDay() }?.date
 }
 
 @Serializable

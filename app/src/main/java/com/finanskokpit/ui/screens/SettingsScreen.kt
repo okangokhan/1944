@@ -164,7 +164,7 @@ private fun RatesSection(vm: MainViewModel, ledger: Ledger) {
     var posBiz by remember(s) { mutableStateOf(s.posBusinessDaysOnly) }
     var lag by remember(s) { mutableStateOf(s.onlineSettlementLagDays.toString()) }
     var buffer by remember(s) { mutableStateOf(Fmt.moneyInput(s.minCashBuffer)) }
-    var holidays by remember(s) { mutableStateOf(s.holidays.mapNotNull { runCatching { LocalDate.parse(it) }.getOrNull() }.sorted()) }
+    var holidays by remember(s) { mutableStateOf(s.holidays.mapNotNull { runCatching { LocalDate.parse(it) }.getOrNull() }.sortedBy { it.toEpochDay() }) }
     var newHoliday by remember { mutableStateOf<LocalDate?>(null) }
     var defaultPay by remember(s) { mutableStateOf(s.defaultPaymentAccountId) }
     var incomeAcc by remember(s) { mutableStateOf(s.defaultIncomeAccounts) }
@@ -206,7 +206,7 @@ private fun RatesSection(vm: MainViewModel, ledger: Ledger) {
                 DateField(null, newHoliday, { newHoliday = it }, placeholder = "Tatil günü seçin")
                 Spacer(Modifier.width(8.dp))
                 OutlinedButton(enabled = newHoliday != null, onClick = {
-                    newHoliday?.let { if (it !in holidays) holidays = (holidays + it).sorted() }
+                    newHoliday?.let { if (it !in holidays) holidays = (holidays + it).sortedBy { d -> d.toEpochDay() } }
                     newHoliday = null
                 }) { Text("Ekle") }
             }

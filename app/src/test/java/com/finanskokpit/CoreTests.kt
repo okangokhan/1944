@@ -158,7 +158,7 @@ class DomainTest {
 
     @Test fun breakEven() {
         val r = BreakEvenCalculator.calculate(10_000_000, listOf(exp(today, 4_000_000, "v"), exp(today, 5_000_000, "f"))) { it.categoryId == "f" }
-        assertEquals(6_000_000, r.contribution)
+        assertEquals(6_000_000L, r.contribution)
         assertEquals(12_000L, r.ratioBps)
         assertEquals(BreakEvenState.PASSED, r.state)
         assertEquals(BreakEvenState.NO_FIXED, BreakEvenCalculator.calculate(100, emptyList()) { true }.state)
@@ -175,7 +175,7 @@ class DomainTest {
             expenses = listOf(exp(today, 20_000)),
         )
         val s = Analytics.monthSummary(l, YearMonth.from(today), today)
-        assertEquals(273_457, s.gross)
+        assertEquals(273_457L, s.gross)
         assertEquals(3_086 + 30_000L, s.commission)
         assertEquals(s.gross - s.commission - 20_000, s.netProfit)
         assertEquals(12, s.elapsedDays)
@@ -214,7 +214,7 @@ class DomainTest {
         assertEquals(PaymentStatus.VADELI, e.status)
         val p1 = e.copy(payments = listOf(Payment("a", today, 4_000, "acc", createdAt = now)))
         assertEquals(PaymentStatus.KISMI, p1.status)
-        assertEquals(6_000, p1.remaining)
+        assertEquals(6_000L, p1.remaining)
         val p2 = p1.copy(payments = p1.payments + Payment("b", today, 6_000, "acc", createdAt = now))
         assertEquals(PaymentStatus.ODENDI, p2.status)
         assertTrue(!p2.isOverdue(today.plusDays(30)))

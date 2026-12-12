@@ -180,7 +180,7 @@ private fun AccountMovements(vm: MainViewModel, ledger: Ledger, today: LocalDate
     val acc = accountId?.let { ledger.accountById[it] }
     val calc = remember(ledger) { BalanceCalculator(ledger) }
     val movements = remember(ledger, accountId, today) {
-        if (acc == null) emptyList() else calc.movements(acc.id).filter { it.date <= today && it.date >= acc.openingDate }.sortedByDescending { it.date }.take(100)
+        if (acc == null) emptyList() else calc.movements(acc.id).filter { it.date <= today && it.date >= acc.openingDate }.sortedByDescending { it.date.toEpochDay() }.take(100)
     }
     val adjustments = remember(ledger, accountId) { if (acc == null) emptyList() else calc.adjustments(acc) }
     BentoCard(modifier, title = "Hesap Hareketleri", trailing = {
@@ -196,7 +196,7 @@ private fun AccountMovements(vm: MainViewModel, ledger: Ledger, today: LocalDate
                     IconButton(onClick = { vm.deleteEntity(a.count) }) { Icon(Icons.Outlined.Delete, "Sayımı sil", tint = K.Red) }
                 }
             }
-            items(ledger.transfers.filter { it.fromAccountId == accountId || it.toAccountId == accountId }.sortedByDescending { it.date }.take(20), key = { "t-" + it.id }) { t ->
+            items(ledger.transfers.filter { it.fromAccountId == accountId || it.toAccountId == accountId }.sortedByDescending { it.date.toEpochDay() }.take(20), key = { "t-" + it.id }) { t ->
                 Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text("${TrDate.short(t.date)} Virman ${ledger.accountName(t.fromAccountId)} → ${ledger.accountName(t.toAccountId)}", modifier = Modifier.weight(1f))
                     Text(Fmt.money(t.amount))

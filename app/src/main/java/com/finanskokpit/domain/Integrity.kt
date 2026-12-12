@@ -89,7 +89,7 @@ object DemoData {
                 val kg = 180_000L + rnd.nextLong(0, 40_000)
                 val pricePerKg = 4_200L + (n / 20) * 15
                 val amount = kg * pricePerKg / 1000
-                val paid = d.isBefore(today.minusDays(20))
+                val paid = d.isBefore(today.minusDays(30))
                 expenses += ExpenseEntry(
                     id = "demo-exp-${n++}", date = d, categoryId = "cat-sut", supplierId = "sup-sutas",
                     amount = amount, quantityMilli = kg, unit = MeasureUnit.KG,

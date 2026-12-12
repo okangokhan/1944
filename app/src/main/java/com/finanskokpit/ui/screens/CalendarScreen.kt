@@ -76,7 +76,7 @@ fun CalendarScreen(vm: MainViewModel, ledger: Ledger) {
             if (d != null && d in from..to) d to e else null
         }.groupBy({ it.first }, { it.second })
     }
-    val overdue = remember(ledger, today) { ledger.expenses.filter { it.isOverdue(today) }.sortedBy { it.dueDate ?: it.date } }
+    val overdue = remember(ledger, today) { ledger.expenses.filter { it.isOverdue(today) }.sortedBy { (it.dueDate ?: it.date).toEpochDay() } }
 
     Row(Modifier.fillMaxSize().padding(24.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         BentoCard(Modifier.weight(0.65f).fillMaxHeight()) {
@@ -220,7 +220,7 @@ private fun DayPayments(vm: MainViewModel, ledger: Ledger, day: LocalDate, today
                             Text(if (expanded == e.id) "Ödeme geçmişini gizle" else "Ödeme geçmişi (${e.payments.size})")
                         }
                         if (expanded == e.id) {
-                            e.payments.sortedBy { it.date }.forEach { p ->
+                            e.payments.sortedBy { it.date.toEpochDay() }.forEach { p ->
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Text("${TrDate.date(p.date)} · ${ledger.accountName(p.accountId)}", color = K.Muted, modifier = Modifier.weight(1f))
                                     Text(Fmt.money(p.amount))

@@ -279,7 +279,7 @@ object Reports {
         "Ödemeler",
         listOf("Ödeme Tarihi", "Tutar", "Hesap", "Gider Tarihi", "Kategori", "Tedarikçi", "Not"),
         list.flatMap { e ->
-            e.payments.sortedBy { it.date }.map { p ->
+            e.payments.sortedBy { it.date.toEpochDay() }.map { p ->
                 listOf(
                     Cell.Date(p.date), Cell.Money(p.amount), Cell.Text(ledger.accountName(p.accountId)),
                     Cell.Date(e.date), Cell.Text(ledger.categoryName(e.categoryId)),
@@ -350,7 +350,7 @@ object Reports {
                 remaining = list.sumOf { it.remaining },
                 overdue = list.filter { it.isOverdue(today) }.sumOf { it.remaining },
                 count = list.size,
-                priceHistory = list.sortedBy { it.date }.mapNotNull { e -> UnitPricing.infoFor(ledger, e)?.let { e.date to it.unitPrice } },
+                priceHistory = list.sortedBy { it.date.toEpochDay() }.mapNotNull { e -> UnitPricing.infoFor(ledger, e)?.let { e.date to it.unitPrice } },
             )
         }.sortedByDescending { it.total }
 }
