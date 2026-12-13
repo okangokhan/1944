@@ -26,6 +26,9 @@ import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.NavigationRailItemDefaults
@@ -48,6 +51,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.runtime.CompositionLocalProvider
+import com.finanskokpit.ui.components.LocalCompact
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.finanskokpit.notification.Notifications
@@ -116,8 +122,31 @@ fun KokpitRoot(vm: MainViewModel) {
         }
     }
 
+    val compact = LocalConfiguration.current.screenWidthDp < 600
+    CompositionLocalProvider(LocalCompact provides compact) {
     Scaffold(
         containerColor = K.Canvas,
+        bottomBar = {
+            if (compact) {
+                NavigationBar(containerColor = K.Surface, tonalElevation = 0.dp) {
+                    Screen.entries.forEach { s ->
+                        NavigationBarItem(
+                            selected = s == screen,
+                            onClick = { vm.navigate(s) },
+                            icon = { Icon(s.icon(), contentDescription = s.label) },
+                            label = { Text(s.label, style = MaterialTheme.typography.labelSmall, maxLines = 1) },
+                            colors = NavigationBarItemDefaults.colors(
+                                selectedIconColor = K.Indigo,
+                                selectedTextColor = K.Indigo,
+                                indicatorColor = K.tint(K.Indigo),
+                                unselectedIconColor = K.Muted,
+                                unselectedTextColor = K.Muted,
+                            ),
+                        )
+                    }
+                }
+            }
+        },
         snackbarHost = {
             SnackbarHost(snackbar) { data ->
                 Snackbar(
@@ -136,7 +165,7 @@ fun KokpitRoot(vm: MainViewModel) {
                 .background(K.Canvas)
                 .padding(padding),
         ) {
-            NavigationRail(
+            if (!compact) NavigationRail(
                 modifier = Modifier.width(88.dp),
                 containerColor = K.Surface,
                 header = {
@@ -183,6 +212,7 @@ fun KokpitRoot(vm: MainViewModel) {
                 }
             }
         }
+    }
     }
 }
 

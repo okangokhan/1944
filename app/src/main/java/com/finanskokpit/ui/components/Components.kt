@@ -48,6 +48,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -78,6 +81,83 @@ import java.time.LocalDate
 import java.time.YearMonth
 import java.time.ZoneOffset
 
+/** Telefon gibi dar ekranlarda (genişlik < 600dp) true. */
+val LocalCompact = staticCompositionLocalOf { false }
+
+@Composable
+fun isCompact(): Boolean = LocalCompact.current
+
+@Composable
+fun screenPadding(): Dp = if (LocalCompact.current) 12.dp else 24.dp
+
+/**
+ * Tablette tembel (Lazy) liste; telefonda tüm ekran tek bir kaydırılabilir sütun olduğu için düz sütun.
+ * Telefonda en fazla [compactLimit] öğe çizilir.
+ */
+@Composable
+fun <T> KList(
+    data: List<T>,
+    key: (T) -> Any,
+    modifier: Modifier = Modifier,
+    spacing: Dp = 0.dp,
+    compactLimit: Int = 300,
+    itemContent: @Composable (T) -> Unit,
+) {
+    if (LocalCompact.current) {
+        Column(modifier, verticalArrangement = Arrangement.spacedBy(spacing)) {
+            data.take(compactLimit).forEach { item ->
+                androidx.compose.runtime.key(key(item)) { itemContent(item) }
+            }
+            if (data.size > compactLimit) {
+                Text("… ve ${data.size - compactLimit} kayıt daha (filtreyi daraltın)", color = K.Muted, style = MaterialTheme.typography.bodySmall)
+            }
+        }
+    } else {
+        LazyColumn(modifier, verticalArrangement = Arrangement.spacedBy(spacing)) {
+            items(data, key = key) { itemContent(it) }
+        }
+    }
+}
+
+/** Tablette yan yana iki sütun, telefonda alt alta. */
+@Composable
+fun AdaptiveColumns(
+    leftWeight: Float,
+    left: @Composable ColumnScope.() -> Unit,
+    right: @Composable ColumnScope.() -> Unit,
+) {
+    if (LocalCompact.current) {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            left()
+            right()
+        }
+    } else {
+        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            Column(Modifier.weight(leftWeight), verticalArrangement = Arrangement.spacedBy(16.dp), content = left)
+            Column(Modifier.weight(1f - leftWeight), verticalArrangement = Arrangement.spacedBy(16.dp), content = right)
+        }
+    }
+}
+
+/** Tablette tek satır, telefonda [compactColumns] sütunlu ızgara. Hücreler verilen Modifier'ı kullanmalı. */
+@Composable
+fun AdaptiveGrid(cells: List<@Composable (Modifier) -> Unit>, compactColumns: Int = 2) {
+    if (LocalCompact.current) {
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            cells.chunked(compactColumns).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    row.forEach { cell -> cell(Modifier.weight(1f)) }
+                    repeat(compactColumns - row.size) { Spacer(Modifier.weight(1f)) }
+                }
+            }
+        }
+    } else {
+        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            cells.forEach { cell -> cell(Modifier.weight(1f)) }
+        }
+    }
+}
+
 @Composable
 fun BentoCard(
     modifier: Modifier = Modifier,
@@ -91,7 +171,7 @@ fun BentoCard(
         color = K.Surface,
         border = BorderStroke(1.dp, K.Border),
     ) {
-        Column(Modifier.padding(20.dp)) {
+        Column(Modifier.padding(if (LocalCompact.current) 14.dp else 20.dp)) {
             if (title != null || trailing != null) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     if (title != null) Text(title, style = MaterialTheme.typography.titleMedium, color = K.Muted, modifier = Modifier.weight(1f))
@@ -137,7 +217,11 @@ fun KpiCard(
     BentoCard(modifier) {
         Text(title, style = MaterialTheme.typography.titleSmall, color = K.Muted)
         Spacer(Modifier.height(8.dp))
-        Text(Fmt.money(value), style = MaterialTheme.typography.headlineSmall, color = color, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(
+            Fmt.money(value),
+            style = if (LocalCompact.current) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineSmall,
+            color = color, maxLines = 1, overflow = TextOverflow.Ellipsis,
+        )
         if (sub != null) {
             Spacer(Modifier.height(8.dp))
             sub()
@@ -169,7 +253,12 @@ fun MonthSelector(month: YearMonth, onChange: (YearMonth) -> Unit, suffix: Strin
         IconButton(onClick = { onChange(month.minusMonths(1)) }) {
             Icon(Icons.AutoMirrored.Outlined.KeyboardArrowLeft, contentDescription = "Önceki ay", tint = K.Text)
         }
-        Text(TrDate.month(month) + suffix, style = MaterialTheme.typography.titleLarge, modifier = Modifier.widthIn(min = 180.dp))
+        Text(
+            TrDate.month(month) + suffix,
+            style = if (LocalCompact.current) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,
+            modifier = Modifier.widthIn(min = if (LocalCompact.current) 120.dp else 180.dp),
+            maxLines = 1,
+        )
         IconButton(onClick = { onChange(month.plusMonths(1)) }) {
             Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = "Sonraki ay", tint = K.Text)
         }
@@ -385,9 +474,9 @@ fun FormDialog(
             shape = RoundedCornerShape(20.dp),
             color = K.Surface,
             border = BorderStroke(1.dp, K.Border),
-            modifier = Modifier.width(width).heightIn(max = 720.dp),
+            modifier = Modifier.widthIn(max = width).fillMaxWidth(0.96f).heightIn(max = 760.dp),
         ) {
-            Column(Modifier.padding(24.dp)) {
+            Column(Modifier.padding(if (LocalCompact.current) 16.dp else 24.dp)) {
                 Text(title, style = MaterialTheme.typography.titleLarge)
                 Spacer(Modifier.height(16.dp))
                 Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {

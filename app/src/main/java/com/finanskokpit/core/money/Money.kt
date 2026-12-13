@@ -167,6 +167,25 @@ object Fmt {
         return (if (lira < 0) "−" else "") + groupThousands(abs(lira)) + " ₺"
     }
 
+    /** Dar alanlar için kısa biçim: 950 ₺, 12,4B ₺, 1,2M ₺ */
+    fun moneyCompact(kurus: Long): String {
+        val lira = MoneyMath.mulDivHalfUp(kurus, 1, 100)
+        val a = abs(lira)
+        val sign = if (lira < 0) "−" else ""
+        return when {
+            a >= 1_000_000 -> {
+                val t = MoneyMath.mulDivHalfUp(a, 1, 100_000)
+                sign + groupThousands(t / 10) + (if (t % 10 != 0L) ",${t % 10}" else "") + "M ₺"
+            }
+            a >= 10_000 -> sign + groupThousands(MoneyMath.mulDivHalfUp(a, 1, 1_000)) + "B ₺"
+            a >= 1_000 -> {
+                val t = MoneyMath.mulDivHalfUp(a, 1, 100)
+                sign + (t / 10) + (if (t % 10 != 0L) ",${t % 10}" else "") + "B ₺"
+            }
+            else -> "$sign$a ₺"
+        }
+    }
+
     /** Giriş alanına yazılabilir biçim: "12450,00" */
     fun moneyInput(kurus: Long): String {
         val a = abs(kurus)

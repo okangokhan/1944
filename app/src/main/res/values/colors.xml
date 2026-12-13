@@ -1,5 +1,5 @@
 <resources>
-    <color name="canvas">#0B0F19</color>
-    <color name="ic_launcher_background">#0B0F19</color>
-    <color name="indigo">#6366F1</color>
+    <color name="canvas">#F4F6FB</color>
+    <color name="ic_launcher_background">#FFFFFF</color>
+    <color name="indigo">#4F46E5</color>
 </resources>

@@ -1,9 +1,10 @@
-@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 
 package com.finanskokpit.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -43,6 +44,10 @@ import com.finanskokpit.domain.cash.CashProjection
 import com.finanskokpit.ui.MainViewModel
 import com.finanskokpit.ui.Screen
 import com.finanskokpit.ui.components.Badge
+import com.finanskokpit.ui.components.AdaptiveColumns
+import com.finanskokpit.ui.components.AdaptiveGrid
+import com.finanskokpit.ui.components.isCompact
+import com.finanskokpit.ui.components.screenPadding
 import com.finanskokpit.ui.components.BarSeries
 import com.finanskokpit.ui.components.BentoCard
 import com.finanskokpit.ui.components.ChangeBadge
@@ -72,23 +77,10 @@ fun CockpitScreen(vm: MainViewModel, ledger: Ledger) {
         Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+            .padding(screenPadding()),
+        verticalArrangement = Arrangement.spacedBy(if (isCompact()) 12.dp else 16.dp),
     ) {
-        // Üst bar
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-            if (yearly) {
-                MonthSelector(month, { vm.selectedMonth.value = it })
-                Text("  ·  ${month.year} yılı", color = K.Muted)
-            } else {
-                MonthSelector(month, { vm.selectedMonth.value = it }, ": 1–${month.lengthOfMonth()}")
-            }
-            Spacer(Modifier.width(16.dp))
-            ChipRow {
-                KChip("Aylık 1–31", !yearly, { yearly = false })
-                KChip("Yıllık 12 Ay", yearly, { yearly = true })
-            }
-            Spacer(Modifier.weight(1f))
+        val alerts: @Composable () -> Unit = {
             if (projection.level != CashLevel.OK) {
                 TextButton(onClick = { vm.navigate(Screen.CASH) }) {
                     Badge(
@@ -102,6 +94,29 @@ fun CockpitScreen(vm: MainViewModel, ledger: Ledger) {
                     Badge("Vadesi geçmiş: ${overdue.size} · ${Fmt.moneyWhole(overdue.sumOf { it.remaining })}", K.Red)
                 }
             }
+        }
+        // Üst bar
+        if (isCompact()) {
+            MonthSelector(month, { vm.selectedMonth.value = it }, if (yearly) "" else ": 1–${month.lengthOfMonth()}")
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                KChip("Aylık", !yearly, { yearly = false })
+                KChip("Yıllık", yearly, { yearly = true })
+                alerts()
+            }
+        } else Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+            if (yearly) {
+                MonthSelector(month, { vm.selectedMonth.value = it })
+                Text("  ·  ${month.year} yılı", color = K.Muted)
+            } else {
+                MonthSelector(month, { vm.selectedMonth.value = it }, ": 1–${month.lengthOfMonth()}")
+            }
+            Spacer(Modifier.width(16.dp))
+            ChipRow {
+                KChip("Aylık 1–31", !yearly, { yearly = false })
+                KChip("Yıllık 12 Ay", yearly, { yearly = true })
+            }
+            Spacer(Modifier.weight(1f))
+            alerts()
         }
 
         if (yearly) {
@@ -121,37 +136,36 @@ private fun MonthlyView(
     today: java.time.LocalDate,
     projection: com.finanskokpit.domain.cash.Projection,
 ) {
-    val compareText = if (s.compareDays > 0) "Geçen ay 1–${minOf(s.compareDays, month.minusMonths(1).lengthOfMonth())}. gün" else ""
-    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-        KpiCard("Brüt Gelir (Ciro)", s.gross, Modifier.weight(1f)) {
+    val compareText = if (s.compareDays > 0) (if (isCompact()) "geçen aya göre" else "Geçen ay 1–${minOf(s.compareDays, month.minusMonths(1).lengthOfMonth())}. gün") else ""
+    AdaptiveGrid(listOf<@Composable (Modifier) -> Unit>(
+        { m -> KpiCard("Brüt Gelir (Ciro)", s.gross, m) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 ChangeBadge(s.grossChangeBps, previousIsZero = s.previousGross == 0L && s.gross > 0)
                 Spacer(Modifier.width(8.dp)); Text(compareText, color = K.Muted, style = MaterialTheme.typography.bodySmall)
             }
-        }
-        KpiCard("Net Gelir", s.net, Modifier.weight(1f), K.Green) {
+        } },
+        { m -> KpiCard("Net Gelir", s.net, m, K.Green) {
             Text("Komisyon: ${Fmt.money(s.commission)}", color = K.Violet, style = MaterialTheme.typography.bodySmall)
-        }
-        KpiCard("Toplam Gider", s.expenseTotal, Modifier.weight(1f), K.Red) {
+        } },
+        { m -> KpiCard("Toplam Gider", s.expenseTotal, m, K.Red) {
             Text("Ödenen ${Fmt.moneyWhole(s.expensePaid)} · Kalan ${Fmt.moneyWhole(s.expenseRemaining)}", color = K.Muted, style = MaterialTheme.typography.bodySmall)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 ChangeBadge(s.expenseChangeBps, positiveIsGood = false)
             }
-        }
-        KpiCard("Net Kâr", s.netProfit, Modifier.weight(1f), if (s.netProfit >= 0) K.Green else K.Red) {
+        } },
+        { m -> KpiCard("Net Kâr", s.netProfit, m, if (s.netProfit >= 0) K.Green else K.Red) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 ChangeBadge(s.profitChangeBps, previousIsZero = s.previousProfit == 0L && s.netProfit != 0L)
                 Spacer(Modifier.width(8.dp)); Text(compareText, color = K.Muted, style = MaterialTheme.typography.bodySmall)
             }
-        }
-    }
+        } },
+    ))
 
     val be = remember(ledger, month, s) { BreakEvenCalculator.forMonth(ledger, month, s.net) }
     val shares = remember(s) { Insights.channelShares(s) }
     val cost = remember(ledger, month, s) { Insights.costRatio(ledger, month, s) }
 
-    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-        Column(Modifier.weight(0.6f), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    AdaptiveColumns(0.6f, left = {
             BentoCard(Modifier.fillMaxWidth(), title = "Günlük Ortalama & Başabaş") {
                 Row {
                     Column(Modifier.weight(1f)) {
@@ -208,8 +222,7 @@ private fun MonthlyView(
                     LabelValue(it.channel.label, "Brüt ${Fmt.percent(it.grossShareBps)} · Net ${Fmt.percent(it.netShareBps)} · ${Fmt.moneyWhole(it.net)}")
                 }
             }
-        }
-        Column(Modifier.weight(0.4f), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    }, right = {
             BentoCard(Modifier.fillMaxWidth(), title = "Nakit Projeksiyonu (15 gün)", trailing = {
                 TextButton(onClick = { vm.navigate(Screen.CASH) }) { Text("Detay") }
             }) {
@@ -230,8 +243,7 @@ private fun MonthlyView(
                 LabelValue("Toplam", cost.totalBps?.let { Fmt.percent(it) } ?: "—")
             }
             WhatIfCard(ledger, s, month, today)
-        }
-    }
+    })
 
     val weekdays = remember(ledger, month, today) { Insights.weekdays(ledger, month, today) }
     BentoCard(Modifier.fillMaxWidth(), title = "Haftanın Günleri Performansı (ortalama)") {
@@ -243,8 +255,8 @@ private fun MonthlyView(
             ),
             height = 170.dp,
         )
-        Spacer(Modifier.height(8.dp))
-        Row(Modifier.fillMaxWidth()) {
+        if (!isCompact()) Spacer(Modifier.height(8.dp))
+        if (!isCompact()) Row(Modifier.fillMaxWidth()) {
             weekdays.forEach {
                 Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(Fmt.moneyWhole(it.avgGross), style = MaterialTheme.typography.labelSmall, color = K.Text)
@@ -299,31 +311,28 @@ private fun YearlyView(ledger: Ledger, year: Int) {
             height = 260.dp,
         )
     }
+    val compact = isCompact()
+    fun m(v: Long) = if (compact) Fmt.moneyWhole(v) else Fmt.money(v)
     BentoCard(Modifier.fillMaxWidth(), title = "Aylık Tablo") {
+        val heads = if (compact) listOf("Ay", "Ciro", "Gider", "Net Kâr") else listOf("Ay", "Ciro", "Gider", "Komisyon", "Net Kâr", "Kâr Marjı")
         Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-            listOf("Ay", "Ciro", "Gider", "Komisyon", "Net Kâr", "Kâr Marjı").forEach {
-                Text(it, color = K.Muted, modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelMedium)
-            }
-        }
-        points.forEach { p ->
-            Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-                Text(com.finanskokpit.core.time.TrDate.MONTHS[p.month.monthValue - 1], modifier = Modifier.weight(1f))
-                Text(Fmt.money(p.gross), modifier = Modifier.weight(1f))
-                Text(Fmt.money(p.expenses), modifier = Modifier.weight(1f), color = K.Red)
-                Text(Fmt.money(p.commission), modifier = Modifier.weight(1f), color = K.Violet)
-                Text(Fmt.money(p.profit), modifier = Modifier.weight(1f), color = if (p.profit >= 0) K.Green else K.Red)
-                Text(MoneyMath.ratioBps(p.profit, p.gross)?.let { Fmt.percent(it) } ?: "—", modifier = Modifier.weight(1f))
+            heads.forEachIndexed { i, h ->
+                Text(h, color = K.Muted, modifier = Modifier.weight(if (compact && i == 0) 0.6f else 1f), style = MaterialTheme.typography.labelMedium)
             }
         }
         val tot = points.fold(LongArray(4)) { acc, p -> acc[0] += p.gross; acc[1] += p.expenses; acc[2] += p.commission; acc[3] += p.profit; acc }
-        Spacer(Modifier.height(8.dp))
-        Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-            Text("Toplam", modifier = Modifier.weight(1f), fontWeight = FontWeight.Bold)
-            Text(Fmt.money(tot[0]), modifier = Modifier.weight(1f), fontWeight = FontWeight.Bold)
-            Text(Fmt.money(tot[1]), modifier = Modifier.weight(1f), fontWeight = FontWeight.Bold, color = K.Red)
-            Text(Fmt.money(tot[2]), modifier = Modifier.weight(1f), fontWeight = FontWeight.Bold, color = K.Violet)
-            Text(Fmt.money(tot[3]), modifier = Modifier.weight(1f), fontWeight = FontWeight.Bold, color = if (tot[3] >= 0) K.Green else K.Red)
-            Text(MoneyMath.ratioBps(tot[3], tot[0])?.let { Fmt.percent(it) } ?: "—", modifier = Modifier.weight(1f), fontWeight = FontWeight.Bold)
+        val rows = points.map { p -> Triple(com.finanskokpit.core.time.TrDate.MONTHS[p.month.monthValue - 1], longArrayOf(p.gross, p.expenses, p.commission, p.profit), false) } +
+            listOf(Triple("Toplam", tot, true))
+        rows.forEach { (name, v, bold) ->
+            val fw = if (bold) FontWeight.Bold else FontWeight.Normal
+            Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                Text(if (compact) name.take(3) else name, modifier = Modifier.weight(if (compact) 0.6f else 1f), fontWeight = fw, style = MaterialTheme.typography.bodySmall)
+                Text(m(v[0]), modifier = Modifier.weight(1f), fontWeight = fw, style = MaterialTheme.typography.bodySmall)
+                Text(m(v[1]), modifier = Modifier.weight(1f), fontWeight = fw, color = K.Red, style = MaterialTheme.typography.bodySmall)
+                if (!compact) Text(m(v[2]), modifier = Modifier.weight(1f), fontWeight = fw, color = K.Violet, style = MaterialTheme.typography.bodySmall)
+                Text(m(v[3]), modifier = Modifier.weight(1f), fontWeight = fw, color = if (v[3] >= 0) K.Green else K.Red, style = MaterialTheme.typography.bodySmall)
+                if (!compact) Text(MoneyMath.ratioBps(v[3], v[0])?.let { Fmt.percent(it) } ?: "—", modifier = Modifier.weight(1f), fontWeight = fw, style = MaterialTheme.typography.bodySmall)
+            }
         }
     }
 }

@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material3.Button
@@ -48,6 +49,11 @@ import com.finanskokpit.domain.export.Reports
 import com.finanskokpit.domain.export.StatusFilter
 import com.finanskokpit.ui.MainViewModel
 import com.finanskokpit.ui.components.Badge
+import com.finanskokpit.ui.components.AdaptiveColumns
+import com.finanskokpit.ui.components.AdaptiveGrid
+import com.finanskokpit.ui.components.KList
+import com.finanskokpit.ui.components.isCompact
+import com.finanskokpit.ui.components.screenPadding
 import com.finanskokpit.ui.components.BentoCard
 import com.finanskokpit.ui.components.ChipRow
 import com.finanskokpit.ui.components.DateField
@@ -83,8 +89,22 @@ fun ReportsScreen(vm: MainViewModel, ledger: Ledger) {
     ) { uri -> uri?.let { vm.exportXlsx(it, filter) } }
     val csvLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri -> uri?.let { vm.exportCsv(it, filter) } }
 
-    Column(Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+    val compact = isCompact()
+    Column(
+        Modifier.fillMaxSize().then(if (compact) Modifier.verticalScroll(rememberScrollState()) else Modifier).padding(screenPadding()),
+        verticalArrangement = Arrangement.spacedBy(if (compact) 12.dp else 16.dp),
+    ) {
+        if (compact) {
+            Text("Raporlar", style = MaterialTheme.typography.titleLarge)
+            ChipRow {
+                KChip("Hareketler", tab == 0, { tab = 0 })
+                KChip("Tedarikçi Karnesi", tab == 1, { tab = 1 })
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onClick = { csvLauncher.launch("FinansKokpit_$stamp.csv") }, modifier = Modifier.weight(1f)) { Text("CSV (;)") }
+                Button(onClick = { xlsxLauncher.launch("FinansKokpit_$stamp.xlsx") }, modifier = Modifier.weight(1f)) { Text("Excel'e Aktar", maxLines = 1) }
+            }
+        } else Row(verticalAlignment = Alignment.CenterVertically) {
             Text("Raporlar", style = MaterialTheme.typography.headlineSmall)
             Spacer(Modifier.width(24.dp))
             ChipRow {
@@ -126,17 +146,19 @@ private fun MovementTable(ledger: Ledger, incomes: List<com.finanskokpit.data.mo
     val com = incomes.sumOf { Ledger.commission(it) }
     val exp = expenses.sumOf { it.amount }
     val paid = expenses.sumOf { it.paidTotal }
-    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-        listOf(
-            Triple("Brüt gelir", gross, K.Text), Triple("Komisyon", com, K.Violet), Triple("Net gelir", gross - com, K.Green),
-            Triple("Gider", exp, K.Red), Triple("Kalan borç", exp - paid, K.Amber), Triple("Net sonuç", gross - com - exp, if (gross - com - exp >= 0) K.Green else K.Red),
-        ).forEach { (l, v, c) ->
-            BentoCard(Modifier.weight(1f)) {
+    val compact = isCompact()
+    AdaptiveGrid(listOf(
+        Triple("Brüt gelir", gross, K.Text), Triple("Komisyon", com, K.Violet), Triple("Net gelir", gross - com, K.Green),
+        Triple("Gider", exp, K.Red), Triple("Kalan borç", exp - paid, K.Amber), Triple("Net sonuç", gross - com - exp, if (gross - com - exp >= 0) K.Green else K.Red),
+    ).map { (l, v, c) ->
+        val cell: @Composable (Modifier) -> Unit = { m ->
+            BentoCard(m) {
                 Text(l, color = K.Muted, style = MaterialTheme.typography.bodySmall)
                 Text(Fmt.money(v), color = c, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
-    }
+        cell
+    })
     val rows = remember(incomes, expenses, today) {
         val list = mutableListOf<Row6>()
         incomes.forEach { list += Row6(it.id, it.date, it.createdAt, "Gelir", it.channel.label, it.grossAmount, if (it.channel.hasCommission) "Net ${Fmt.money(Ledger.net(it))}" else ledger.accountName(it.accountId), "Gelir", K.Green) }
@@ -153,19 +175,37 @@ private fun MovementTable(ledger: Ledger, incomes: List<com.finanskokpit.data.mo
         }
         list.sortedWith(compareByDescending<Row6> { it.date }.thenByDescending { it.created })
     }
-    BentoCard(Modifier.fillMaxSize()) {
-        Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-            Text("Tarih", color = K.Muted, modifier = Modifier.weight(0.12f))
-            Text("Tür", color = K.Muted, modifier = Modifier.weight(0.08f))
-            Text("Açıklama", color = K.Muted, modifier = Modifier.weight(0.34f))
-            Text("Tutar", color = K.Muted, modifier = Modifier.weight(0.16f))
-            Text("Ayrıntı", color = K.Muted, modifier = Modifier.weight(0.18f))
-            Text("Durum", color = K.Muted, modifier = Modifier.weight(0.12f))
+    BentoCard(if (compact) Modifier.fillMaxWidth() else Modifier.fillMaxSize()) {
+        if (!compact) {
+            Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                Text("Tarih", color = K.Muted, modifier = Modifier.weight(0.12f))
+                Text("Tür", color = K.Muted, modifier = Modifier.weight(0.08f))
+                Text("Açıklama", color = K.Muted, modifier = Modifier.weight(0.34f))
+                Text("Tutar", color = K.Muted, modifier = Modifier.weight(0.16f))
+                Text("Ayrıntı", color = K.Muted, modifier = Modifier.weight(0.18f))
+                Text("Durum", color = K.Muted, modifier = Modifier.weight(0.12f))
+            }
+            Divider()
         }
-        Divider()
         if (rows.isEmpty()) EmptyText("Filtreye uyan kayıt yok.")
-        LazyColumn {
-            items(rows, key = { it.key }) { r ->
+        KList(data = rows, key = { it.key }) { r ->
+            if (compact) {
+                Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(TrDate.date(r.date), color = K.Muted, style = MaterialTheme.typography.bodySmall)
+                        Spacer(Modifier.width(8.dp))
+                        Text(r.type, color = if (r.type == "Gelir") K.Green else K.Red, style = MaterialTheme.typography.bodySmall)
+                        Spacer(Modifier.weight(1f))
+                        Badge(r.statusText, r.statusColor)
+                    }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(r.title, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(Fmt.money(r.amount), fontWeight = FontWeight.SemiBold)
+                    }
+                    if (r.extra.isNotEmpty()) Text(r.extra, color = K.Muted, style = MaterialTheme.typography.bodySmall)
+                }
+                Divider()
+            } else {
                 Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(TrDate.date(r.date), modifier = Modifier.weight(0.12f))
                     Text(r.type, modifier = Modifier.weight(0.08f), color = if (r.type == "Gelir") K.Green else K.Red)
@@ -186,20 +226,17 @@ private fun SupplierCards(ledger: Ledger, filter: ReportFilter, today: LocalDate
         BentoCard(Modifier.fillMaxWidth()) { EmptyText("Bu dönemde tedarikçiye bağlı gider yok.") }
         return
     }
-    LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        items(cards, key = { it.supplierId }) { c ->
+    val compact = isCompact()
+    KList(data = cards, key = { it.supplierId }, spacing = 12.dp) { c ->
             BentoCard(Modifier.fillMaxWidth()) {
-                Row(verticalAlignment = Alignment.Top) {
-                    Column(Modifier.weight(0.45f)) {
+                AdaptiveColumns(0.45f, left = {
                         Text(c.name, style = MaterialTheme.typography.titleLarge)
                         Spacer(Modifier.height(8.dp))
                         LabelValue("Toplam alım (${c.count} kayıt)", Fmt.money(c.total))
                         LabelValue("Ödenen", Fmt.money(c.paid), K.Green)
                         LabelValue("Bekleyen borç", Fmt.money(c.remaining), if (c.remaining > 0) K.Amber else K.Muted)
                         LabelValue("Vadesi geçmiş", Fmt.money(c.overdue), if (c.overdue > 0) K.Red else K.Muted)
-                    }
-                    Spacer(Modifier.width(24.dp))
-                    Column(Modifier.weight(0.55f)) {
+                }, right = {
                         Text("Birim fiyat geçmişi", color = K.Muted, style = MaterialTheme.typography.bodySmall)
                         if (c.priceHistory.size >= 2) {
                             LineChart(c.priceHistory.map { it.second }, null, height = 90.dp, primaryColor = K.Amber)
@@ -216,9 +253,7 @@ private fun SupplierCards(ledger: Ledger, filter: ReportFilter, today: LocalDate
                         } else {
                             Text("Miktar girilmiş alım yok.", color = K.Muted, style = MaterialTheme.typography.bodySmall)
                         }
-                    }
-                }
+                })
             }
-        }
     }
 }

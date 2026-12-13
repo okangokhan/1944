@@ -56,6 +56,10 @@ import com.finanskokpit.ui.PayMode
 import com.finanskokpit.ui.components.AmountField
 import com.finanskokpit.ui.components.AmountKind
 import com.finanskokpit.ui.components.Badge
+import com.finanskokpit.ui.components.AdaptiveGrid
+import com.finanskokpit.ui.components.KList
+import com.finanskokpit.ui.components.isCompact
+import com.finanskokpit.ui.components.screenPadding
 import com.finanskokpit.ui.components.BentoCard
 import com.finanskokpit.ui.components.ChipRow
 import com.finanskokpit.ui.components.DateField
@@ -73,6 +77,29 @@ fun DailyScreen(vm: MainViewModel, ledger: Ledger) {
     val today by vm.today.collectAsStateWithLifecycle()
     var tab by rememberSaveable { mutableStateOf(0) }
 
+    if (isCompact()) {
+        Column(
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(screenPadding()),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text("Günlük Akış", style = MaterialTheme.typography.titleLarge)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                DaySelector(day) { vm.selectedDay.value = it }
+                if (day != today) androidx.compose.material3.TextButton(onClick = { vm.selectedDay.value = today }) { Text("Bugün") }
+            }
+            ChipRow {
+                KChip("Gelir", tab == 0, { tab = 0 }, K.Green)
+                KChip("Gider", tab == 1, { tab = 1 }, K.Red)
+                KChip("Hareketler", tab == 2, { tab = 2 })
+            }
+            when (tab) {
+                0 -> BentoCard(Modifier.fillMaxWidth()) { IncomeForm(vm, ledger, day) }
+                1 -> BentoCard(Modifier.fillMaxWidth()) { ExpenseForm(vm, ledger, day) }
+                else -> DayMovements(vm, ledger, day, today, Modifier.fillMaxWidth())
+            }
+        }
+        return
+    }
     Column(Modifier.fillMaxSize().padding(24.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("Günlük Akış", style = MaterialTheme.typography.headlineSmall)
@@ -92,7 +119,7 @@ fun DailyScreen(vm: MainViewModel, ledger: Ledger) {
                 }
                 Spacer(Modifier.height(12.dp))
                 Column(Modifier.verticalScroll(rememberScrollState())) {
-                    if (tab == 0) IncomeForm(vm, ledger, day) else ExpenseForm(vm, ledger, day)
+                    if (tab == 1) ExpenseForm(vm, ledger, day) else IncomeForm(vm, ledger, day)
                 }
             }
             DayMovements(vm, ledger, day, today, Modifier.weight(0.55f).fillMaxHeight())
@@ -118,7 +145,7 @@ private fun IncomeForm(vm: MainViewModel, ledger: Ledger, day: java.time.LocalDa
                 "Komisyon ${Fmt.money(com)} (${Fmt.rate(bps)}) · Net ${Fmt.money(parsed - com)} · ${TrDate.dayName(Settlement.date(ch, day, s, ledger.holidays))} ${TrDate.short(Settlement.date(ch, day, s, ledger.holidays))}'de hesapta"
             } else null
             AmountField(text, { amounts[ch] = it }, ch.label, Modifier.weight(1f), hint = hint)
-            AccountPicker("Hesap", ledger, acc, { accounts[ch] = it }, Modifier.width(170.dp).padding(top = 6.dp))
+            AccountPicker("Hesap", ledger, acc, { accounts[ch] = it }, Modifier.width(if (isCompact()) 132.dp else 170.dp).padding(top = 6.dp))
         }
     }
     KTextField(note, { note = it }, "Not (isteğe bağlı)", Modifier.fillMaxWidth())
@@ -224,17 +251,18 @@ private fun DayMovements(vm: MainViewModel, ledger: Ledger, day: java.time.Local
     val exp = expenses.sumOf { it.amount }
 
     BentoCard(modifier, title = "${TrDate.withDay(day)} hareketleri") {
-        Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-            Column { Text("Brüt", color = K.Muted, style = MaterialTheme.typography.bodySmall); Text(Fmt.money(gross), style = MaterialTheme.typography.titleMedium) }
-            Column { Text("Net", color = K.Muted, style = MaterialTheme.typography.bodySmall); Text(Fmt.money(net), style = MaterialTheme.typography.titleMedium, color = K.Green) }
-            Column { Text("Gider", color = K.Muted, style = MaterialTheme.typography.bodySmall); Text(Fmt.money(exp), style = MaterialTheme.typography.titleMedium, color = K.Red) }
-            Column { Text("Gün sonucu", color = K.Muted, style = MaterialTheme.typography.bodySmall); Text(Fmt.money(net - exp), style = MaterialTheme.typography.titleMedium, color = if (net - exp >= 0) K.Green else K.Red) }
-        }
+        AdaptiveGrid(listOf<@Composable (Modifier) -> Unit>(
+            { m -> Column(m) { Text("Brüt", color = K.Muted, style = MaterialTheme.typography.bodySmall); Text(Fmt.money(gross), style = MaterialTheme.typography.titleMedium) } },
+            { m -> Column(m) { Text("Net", color = K.Muted, style = MaterialTheme.typography.bodySmall); Text(Fmt.money(net), style = MaterialTheme.typography.titleMedium, color = K.Green) } },
+            { m -> Column(m) { Text("Gider", color = K.Muted, style = MaterialTheme.typography.bodySmall); Text(Fmt.money(exp), style = MaterialTheme.typography.titleMedium, color = K.Red) } },
+            { m -> Column(m) { Text("Gün sonucu", color = K.Muted, style = MaterialTheme.typography.bodySmall); Text(Fmt.money(net - exp), style = MaterialTheme.typography.titleMedium, color = if (net - exp >= 0) K.Green else K.Red) } },
+        ))
         Spacer(Modifier.height(12.dp))
         Divider()
-        LazyColumn(Modifier.fillMaxWidth()) {
-            if (incomes.isEmpty() && expenses.isEmpty()) item { EmptyText("Bu güne ait kayıt yok.") }
-            items(incomes, key = { it.id }) { i ->
+        if (incomes.isEmpty() && expenses.isEmpty()) EmptyText("Bu güne ait kayıt yok.")
+        KList(data = incomes + expenses, key = { it.id }, modifier = Modifier.fillMaxWidth()) { any ->
+            if (any is IncomeEntry) {
+                val i = any
                 Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                     Badge(i.channel.label, if (i.channel.hasCommission) K.Indigo else K.Green)
                     Spacer(Modifier.width(12.dp))
@@ -251,8 +279,8 @@ private fun DayMovements(vm: MainViewModel, ledger: Ledger, day: java.time.Local
                     IconButton(onClick = { editIncome = i }) { Icon(Icons.Outlined.Edit, "Düzenle", tint = K.Muted) }
                     IconButton(onClick = { vm.deleteEntity(i) }) { Icon(Icons.Outlined.Delete, "Sil", tint = K.Red) }
                 }
-            }
-            items(expenses, key = { it.id }) { e ->
+            } else if (any is ExpenseEntry) {
+                val e = any
                 val up = remember(ledger, e) { UnitPricing.infoFor(ledger, e) }
                 Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                     val (label, color) = when {

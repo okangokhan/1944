@@ -1,4 +1,4 @@
-@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 
 package com.finanskokpit.ui.screens
 
@@ -11,6 +11,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.activity.compose.BackHandler
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -79,6 +83,8 @@ import com.finanskokpit.ui.MainViewModel
 import com.finanskokpit.ui.components.AmountField
 import com.finanskokpit.ui.components.AmountKind
 import com.finanskokpit.ui.components.Badge
+import com.finanskokpit.ui.components.isCompact
+import com.finanskokpit.ui.components.screenPadding
 import com.finanskokpit.ui.components.BentoCard
 import com.finanskokpit.ui.components.ChipRow
 import com.finanskokpit.ui.components.ConfirmDialog
@@ -112,6 +118,45 @@ private enum class Section(val label: String) {
 fun SettingsScreen(vm: MainViewModel, ledger: Ledger) {
     val status by vm.status.collectAsStateWithLifecycle()
     var section by rememberSaveable { mutableStateOf(if (status.readOnly) Section.HEALTH else Section.RATES) }
+    var compactSection by rememberSaveable { mutableStateOf<Section?>(if (status.readOnly) Section.HEALTH else null) }
+    if (isCompact()) {
+        BackHandler(enabled = compactSection != null) { compactSection = null }
+        val opened = compactSection
+        Column(Modifier.fillMaxSize().padding(screenPadding()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            if (opened == null) {
+                Text("Ayarlar", style = MaterialTheme.typography.titleLarge)
+                BentoCard(Modifier.fillMaxWidth()) {
+                    Column(Modifier.verticalScroll(rememberScrollState())) {
+                        Section.entries.forEach { s ->
+                            Row(
+                                Modifier
+                                    .fillMaxWidth()
+                                    .clickable { compactSection = s }
+                                    .padding(horizontal = 8.dp, vertical = 14.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(s.label, modifier = Modifier.weight(1f))
+                                if (s == Section.HEALTH && (status.problems.isNotEmpty() || status.readOnly)) Badge("!", K.Red)
+                                Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null, tint = K.Muted)
+                            }
+                            Divider()
+                        }
+                        Spacer(Modifier.height(12.dp))
+                        Text("Sürüm ${BuildConfig.VERSION_NAME}", color = K.Muted, style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+            } else {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(onClick = { compactSection = null }) {
+                        Icon(Icons.AutoMirrored.Outlined.KeyboardArrowLeft, contentDescription = "Geri", tint = K.Text)
+                    }
+                    Text(opened.label, style = MaterialTheme.typography.titleLarge)
+                }
+                Column(Modifier.fillMaxWidth().weight(1f)) { SectionContent(opened, vm, ledger) }
+            }
+        }
+        return
+    }
     Row(Modifier.fillMaxSize().padding(24.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         BentoCard(Modifier.width(260.dp).fillMaxHeight()) {
             Text("Ayarlar", style = MaterialTheme.typography.headlineSmall)
@@ -135,21 +180,24 @@ fun SettingsScreen(vm: MainViewModel, ledger: Ledger) {
                 Text("Sürüm ${BuildConfig.VERSION_NAME}", color = K.Muted, style = MaterialTheme.typography.bodySmall)
             }
         }
-        Column(Modifier.weight(1f).fillMaxHeight()) {
-            when (section) {
-                Section.RATES -> RatesSection(vm, ledger)
-                Section.ACCOUNTS -> AccountsSection(vm, ledger)
-                Section.CATEGORIES -> CategoriesSection(vm, ledger)
-                Section.SUPPLIERS -> SuppliersSection(vm, ledger)
-                Section.RULES -> RulesSection(vm, ledger)
-                Section.NOTIFICATIONS -> NotificationsSection(vm, ledger)
-                Section.BACKUP -> BackupSection(vm)
-                Section.HISTORY -> HistorySection(vm, ledger)
-                Section.TRASH -> TrashSection(vm, ledger)
-                Section.HEALTH -> HealthSection(vm, ledger)
-                Section.DEMO -> DemoSection(vm)
-            }
-        }
+        Column(Modifier.weight(1f).fillMaxHeight()) { SectionContent(section, vm, ledger) }
+    }
+}
+
+@Composable
+private fun SectionContent(section: Section, vm: MainViewModel, ledger: Ledger) {
+    when (section) {
+        Section.RATES -> RatesSection(vm, ledger)
+        Section.ACCOUNTS -> AccountsSection(vm, ledger)
+        Section.CATEGORIES -> CategoriesSection(vm, ledger)
+        Section.SUPPLIERS -> SuppliersSection(vm, ledger)
+        Section.RULES -> RulesSection(vm, ledger)
+        Section.NOTIFICATIONS -> NotificationsSection(vm, ledger)
+        Section.BACKUP -> BackupSection(vm)
+        Section.HISTORY -> HistorySection(vm, ledger)
+        Section.TRASH -> TrashSection(vm, ledger)
+        Section.HEALTH -> HealthSection(vm, ledger)
+        Section.DEMO -> DemoSection(vm)
     }
 }
 
@@ -516,7 +564,7 @@ private fun NotificationsSection(vm: MainViewModel, ledger: Ledger) {
                 Badge("Bildirim izni verildi", K.Green)
             } else {
                 Text("Bildirim izni kapalı. Uygulama içi uyarılar çalışmaya devam eder.", color = K.Amber)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (android.os.Build.VERSION.SDK_INT >= 33) {
                         Button(onClick = { launcher.launch(android.Manifest.permission.POST_NOTIFICATIONS) }) { Text("İzin iste") }
                     }
@@ -543,7 +591,7 @@ private fun BackupSection(vm: MainViewModel) {
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? -> uri?.let { vm.readImport(it) } }
     BentoCard(Modifier.fillMaxSize(), title = "Yedekleme") {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(onClick = { exportLauncher.launch("FinansKokpit_Yedek_$stamp.json") }) { Text("Yedeği Dışa Aktar (JSON)") }
                 OutlinedButton(onClick = { importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }) { Text("Yedekten Geri Yükle (JSON)") }
             }
@@ -608,7 +656,7 @@ private fun HistorySection(vm: MainViewModel, ledger: Ledger) {
         LazyColumn {
             items(entries, key = { it.id }) { e ->
                 Row(Modifier.fillMaxWidth().clickable { selected = e }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(TrDate.dateTime(e.timestamp), color = K.Muted, style = MaterialTheme.typography.bodySmall, modifier = Modifier.width(130.dp))
+                    Text(TrDate.dateTime(e.timestamp), color = K.Muted, style = MaterialTheme.typography.bodySmall, modifier = Modifier.width(if (isCompact()) 96.dp else 130.dp))
                     Badge(e.action.label, when (e.action.name) { "DELETE", "PURGE" -> K.Red; "CREATE" -> K.Green; "UNDO", "RESTORE" -> K.Indigo; else -> K.Amber })
                     Spacer(Modifier.width(12.dp))
                     Text(e.summary, modifier = Modifier.weight(1f), maxLines = 1)
@@ -741,7 +789,7 @@ private fun DemoSection(vm: MainViewModel) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text("Arayüzü denemek için son 75 güne yayılmış örnek gelir/gider kayıtları yükler. Demo kayıtları ayrı işaretlenir; \"Temizle\" yalnızca onları siler, sizin kayıtlarınıza dokunmaz. Yüklemeden önce otomatik yedek alınır.",
                 color = K.Muted)
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(onClick = { vm.loadDemo() }) { Text("Demo Verisi Yükle") }
                 OutlinedButton(onClick = { confirmClear = true }) { Text("Demo Verisini Temizle") }
             }

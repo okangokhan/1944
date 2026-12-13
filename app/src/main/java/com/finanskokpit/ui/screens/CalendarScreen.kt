@@ -53,6 +53,9 @@ import com.finanskokpit.data.model.PaymentStatus
 import com.finanskokpit.domain.Ledger
 import com.finanskokpit.ui.MainViewModel
 import com.finanskokpit.ui.components.BentoCard
+import com.finanskokpit.ui.components.KList
+import com.finanskokpit.ui.components.isCompact
+import com.finanskokpit.ui.components.screenPadding
 import com.finanskokpit.ui.components.Divider
 import com.finanskokpit.ui.components.EmptyText
 import com.finanskokpit.ui.components.LabelValue
@@ -78,9 +81,18 @@ fun CalendarScreen(vm: MainViewModel, ledger: Ledger) {
     }
     val overdue = remember(ledger, today) { ledger.expenses.filter { it.isOverdue(today) }.sortedBy { (it.dueDate ?: it.date).toEpochDay() } }
 
-    Row(Modifier.fillMaxSize().padding(24.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-        BentoCard(Modifier.weight(0.65f).fillMaxHeight()) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+    val compact = isCompact()
+    val gridCard: @Composable (Modifier) -> Unit = { mod ->
+        BentoCard(mod) {
+            if (compact) {
+                Text("Ödeme Takvimi", style = MaterialTheme.typography.titleLarge)
+                MonthSelector(month, { vm.selectedMonth.value = it })
+                Row {
+                    Legend(K.Amber, "Bekleyen"); Spacer(Modifier.width(10.dp))
+                    Legend(K.Red, "Gecikmiş"); Spacer(Modifier.width(10.dp))
+                    Legend(K.Green, "Ödendi")
+                }
+            } else Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Ödeme Takvimi", style = MaterialTheme.typography.headlineSmall)
                 Spacer(Modifier.width(16.dp))
                 MonthSelector(month, { vm.selectedMonth.value = it })
@@ -98,9 +110,10 @@ fun CalendarScreen(vm: MainViewModel, ledger: Ledger) {
             val offset = first.dayOfWeek.value - 1
             val cells = offset + month.lengthOfMonth()
             val rows = (cells + 6) / 7
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            val gap = if (compact) 4.dp else 6.dp
+            Column(if (compact) Modifier else Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(gap)) {
                 for (r in 0 until rows) {
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
                         for (c in 0 until 7) {
                             val idx = r * 7 + c
                             val dayNum = idx - offset + 1
@@ -115,23 +128,40 @@ fun CalendarScreen(vm: MainViewModel, ledger: Ledger) {
                 }
             }
         }
-        Column(Modifier.weight(0.35f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            BentoCard(Modifier.fillMaxWidth().heightIn(max = 300.dp), title = "Vadesi Geçmiş Ödemeler") {
-                if (overdue.isEmpty()) {
-                    EmptyText("Vadesi geçmiş ödeme yok.")
-                } else {
-                    Text(Fmt.money(overdue.sumOf { it.remaining }), color = K.Red, style = MaterialTheme.typography.titleLarge)
-                    Spacer(Modifier.height(8.dp))
-                    LazyColumn {
-                        items(overdue, key = { it.id }) { e ->
-                            Row(Modifier.fillMaxWidth().clickable { selected = e.dueDate ?: e.date }.padding(vertical = 4.dp)) {
-                                Text(title(ledger, e), modifier = Modifier.weight(1f), maxLines = 1)
-                                Text("${TrDate.short(e.dueDate ?: e.date)} · ${Fmt.money(e.remaining)}", color = K.Red)
-                            }
-                        }
+    }
+    val overdueCard: @Composable (Modifier) -> Unit = { mod ->
+        BentoCard(mod, title = "Vadesi Geçmiş Ödemeler") {
+            if (overdue.isEmpty()) {
+                EmptyText("Vadesi geçmiş ödeme yok.")
+            } else {
+                Text(Fmt.money(overdue.sumOf { it.remaining }), color = K.Red, style = MaterialTheme.typography.titleLarge)
+                Spacer(Modifier.height(8.dp))
+                KList(data = overdue, key = { it.id }) { e ->
+                    Row(Modifier.fillMaxWidth().clickable { selected = e.dueDate ?: e.date }.padding(vertical = 6.dp)) {
+                        Text(title(ledger, e), modifier = Modifier.weight(1f), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                        Text("${TrDate.short(e.dueDate ?: e.date)} · ${Fmt.money(e.remaining)}", color = K.Red)
                     }
                 }
             }
+        }
+    }
+
+    if (compact) {
+        Column(
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(screenPadding()),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            gridCard(Modifier.fillMaxWidth())
+            DayPayments(vm, ledger, selected, today, byDay[selected] ?: emptyList(), Modifier.fillMaxWidth())
+            overdueCard(Modifier.fillMaxWidth())
+        }
+        return
+    }
+
+    Row(Modifier.fillMaxSize().padding(24.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        gridCard(Modifier.weight(0.65f).fillMaxHeight())
+        Column(Modifier.weight(0.35f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            overdueCard(Modifier.fillMaxWidth().heightIn(max = 300.dp))
             DayPayments(vm, ledger, selected, today, byDay[selected] ?: emptyList(), Modifier.fillMaxWidth().weight(1f))
         }
     }
@@ -159,13 +189,14 @@ private fun DayCell(d: LocalDate, list: List<ExpenseEntry>, today: LocalDate, is
         remaining > 0 -> K.Amber
         else -> K.Green
     }
+    val compact = isCompact()
     Column(
         modifier
-            .aspectRatio(1.35f)
+            .aspectRatio(if (compact) 0.78f else 1.35f)
             .background(if (list.isNotEmpty()) K.tint(color) else K.Raised, RoundedCornerShape(12.dp))
             .border(BorderStroke(if (isSelected) 2.dp else 1.dp, if (isSelected) K.Indigo else K.Border), RoundedCornerShape(12.dp))
             .clickable(onClick = onClick)
-            .padding(8.dp),
+            .padding(if (compact) 4.dp else 8.dp),
     ) {
         Text(
             d.dayOfMonth.toString(),
@@ -174,11 +205,12 @@ private fun DayCell(d: LocalDate, list: List<ExpenseEntry>, today: LocalDate, is
         )
         Spacer(Modifier.weight(1f))
         if (list.isNotEmpty()) {
+            val amt = if (paidOnly) list.sumOf { it.amount } else remaining
             Text(
-                if (paidOnly) Fmt.moneyWhole(list.sumOf { it.amount }) else Fmt.moneyWhole(remaining),
-                color = color, style = MaterialTheme.typography.labelMedium, maxLines = 1,
+                if (compact) Fmt.moneyCompact(amt) else Fmt.moneyWhole(amt),
+                color = color, style = if (compact) MaterialTheme.typography.labelSmall else MaterialTheme.typography.labelMedium, maxLines = 1,
             )
-            Text("${list.size} kalem", color = K.Muted, style = MaterialTheme.typography.labelSmall)
+            if (!compact) Text("${list.size} kalem", color = K.Muted, style = MaterialTheme.typography.labelSmall)
         }
     }
 }
@@ -191,8 +223,7 @@ private fun DayPayments(vm: MainViewModel, ledger: Ledger, day: LocalDate, today
     var expanded by remember { mutableStateOf<String?>(null) }
     BentoCard(modifier, title = TrDate.withDay(day)) {
         if (list.isEmpty()) EmptyText("Bu güne ait ödeme yok.")
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            items(list.sortedBy { it.status.ordinal }, key = { it.id }) { e ->
+        KList(data = list.sortedBy { it.status.ordinal }, key = { it.id }, spacing = 10.dp) { e ->
                 Column(
                     Modifier
                         .fillMaxWidth()
@@ -233,7 +264,6 @@ private fun DayPayments(vm: MainViewModel, ledger: Ledger, day: LocalDate, today
                 }
             }
         }
-    }
     payFull?.let { PaymentDialog(vm, ledger, it, today, full = true) { payFull = null } }
     payPartial?.let { PaymentDialog(vm, ledger, it, today, full = false) { payPartial = null } }
     edit?.let { ExpenseEditDialog(vm, ledger, it) { edit = null } }

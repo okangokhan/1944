@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Delete
@@ -48,6 +50,10 @@ import com.finanskokpit.domain.cash.CashProjection
 import com.finanskokpit.ui.MainViewModel
 import com.finanskokpit.ui.components.AmountField
 import com.finanskokpit.ui.components.Badge
+import com.finanskokpit.ui.components.AdaptiveGrid
+import com.finanskokpit.ui.components.KList
+import com.finanskokpit.ui.components.isCompact
+import com.finanskokpit.ui.components.screenPadding
 import com.finanskokpit.ui.components.BentoCard
 import com.finanskokpit.ui.components.ChipRow
 import com.finanskokpit.ui.components.DateField
@@ -69,104 +75,136 @@ fun CashScreen(vm: MainViewModel, ledger: Ledger) {
     var forecast by rememberSaveable { mutableStateOf(false) }
     var showTransfer by remember { mutableStateOf(false) }
     var showCount by remember { mutableStateOf(false) }
+    val compact = isCompact()
 
     val calc = remember(ledger) { BalanceCalculator(ledger) }
     val balances = remember(ledger, today) { ledger.accounts.filter { !it.isArchived || calc.balance(it, today) != 0L }.map { it to calc.balance(it, today) } }
     val projection = remember(ledger, today, horizon, forecast) { CashProjection.project(ledger, today, horizon, forecast) }
     val receipts = remember(ledger, today) { CashProjection.expectedReceipts(ledger, today) }
+    fun mny(v: Long) = if (compact) Fmt.moneyWhole(v) else Fmt.money(v)
 
-    Column(Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+    val header: @Composable () -> Unit = {
+        if (compact) {
+            Text("Kasa & Banka", style = MaterialTheme.typography.titleLarge)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onClick = { showCount = true }, modifier = Modifier.weight(1f)) { Text("Sayım Gir", maxLines = 1) }
+                Button(onClick = { showTransfer = true }, modifier = Modifier.weight(1f)) { Text("Virman", maxLines = 1) }
+            }
+        } else Row(verticalAlignment = Alignment.CenterVertically) {
             Text("Kasa & Banka", style = MaterialTheme.typography.headlineSmall)
             Spacer(Modifier.weight(1f))
             OutlinedButton(onClick = { showCount = true }) { Text("Bakiye Sayımı Gir") }
             Spacer(Modifier.width(8.dp))
             Button(onClick = { showTransfer = true }) { Text("Virman Yap") }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            balances.forEach { (acc, bal) ->
-                BentoCard(Modifier.weight(1f)) {
-                    Text("${acc.name} · ${acc.type.label}", color = K.Muted, style = MaterialTheme.typography.titleSmall)
+    }
+    val balanceCards: @Composable () -> Unit = {
+        val total = balances.sumOf { it.second }
+        val cells = balances.map { (acc, bal) ->
+            val cell: @Composable (Modifier) -> Unit = { m ->
+                BentoCard(m) {
+                    Text("${acc.name} · ${acc.type.label}", color = K.Muted, style = MaterialTheme.typography.titleSmall, maxLines = 1)
                     Spacer(Modifier.height(6.dp))
-                    Text(Fmt.money(bal), style = MaterialTheme.typography.headlineSmall, color = if (bal >= 0) K.Text else K.Red)
+                    Text(Fmt.money(bal), style = if (compact) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineSmall, color = if (bal >= 0) K.Text else K.Red, maxLines = 1)
                 }
             }
-            BentoCard(Modifier.weight(1f)) {
+            cell
+        } + listOf<@Composable (Modifier) -> Unit>({ m ->
+            BentoCard(m) {
                 Text("Toplam", color = K.Muted, style = MaterialTheme.typography.titleSmall)
                 Spacer(Modifier.height(6.dp))
-                val t = balances.sumOf { it.second }
-                Text(Fmt.money(t), style = MaterialTheme.typography.headlineSmall, color = if (t >= 0) K.Green else K.Red)
+                Text(Fmt.money(total), style = if (compact) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineSmall, color = if (total >= 0) K.Green else K.Red, maxLines = 1)
+            }
+        })
+        AdaptiveGrid(cells)
+    }
+    val projectionCard: @Composable (Modifier) -> Unit = { mod ->
+        BentoCard(mod, title = if (compact) "Nakit Projeksiyonu" else "Gün Gün Nakit Projeksiyonu", trailing = {
+            ChipRow {
+                listOf(7, 15, 30).forEach { h -> KChip(if (compact) "$h" else "$h gün", horizon == h, { horizon = h }) }
+            }
+        }) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Switch(
+                    checked = forecast, onCheckedChange = { forecast = it },
+                    colors = SwitchDefaults.colors(checkedTrackColor = K.Violet),
+                )
+                Spacer(Modifier.width(8.dp))
+                Text("Tahmini satışları dahil et (son 8 haftanın aynı günü ortalaması)", color = K.Muted, style = MaterialTheme.typography.bodySmall)
+            }
+            Spacer(Modifier.height(8.dp))
+            when (projection.level) {
+                CashLevel.DANGER -> Badge("Nakit sıkışıklığı: ${TrDate.withDay(projection.firstNegative ?: projection.minDate)} ${Fmt.money(projection.minClosing)}", K.Red)
+                CashLevel.WARN -> Badge("En düşük bakiye tamponun altında: ${Fmt.money(projection.minClosing)}", K.Amber)
+                CashLevel.OK -> Badge("En düşük: ${TrDate.short(projection.minDate)} ${Fmt.money(projection.minClosing)}", K.Green)
+            }
+            if (forecast) {
+                Spacer(Modifier.height(6.dp))
+                Badge("Tahminli en düşük: ${Fmt.money(projection.minWithForecast)}", K.Violet)
+            }
+            Spacer(Modifier.height(12.dp))
+            Legend(listOf("Kesin" to K.Indigo) + if (forecast) listOf("Tahminli" to K.Violet) else emptyList())
+            Spacer(Modifier.height(6.dp))
+            LineChart(
+                projection.days.map { it.closing },
+                if (forecast) projection.days.map { it.closingWithForecast } else null,
+                height = if (compact) 140.dp else 170.dp,
+                threshold = ledger.settings.minCashBuffer,
+            )
+            Spacer(Modifier.height(12.dp))
+            val heads = if (compact) listOf("Gün", "Giriş", "Çıkış", "Kapanış") else listOf("Gün", "Açılış", "Giriş", "Çıkış", "Kapanış")
+            Row(Modifier.fillMaxWidth()) {
+                heads.forEach { Text(it, color = K.Muted, style = MaterialTheme.typography.labelMedium, modifier = Modifier.weight(1f)) }
+            }
+            Divider()
+            val st = if (compact) MaterialTheme.typography.bodySmall else MaterialTheme.typography.bodyMedium
+            KList(data = projection.days, key = { it.date.toString() }) { d ->
+                Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                    Text("${TrDate.short(d.date)} ${TrDate.dayShort(d.date)}", modifier = Modifier.weight(1f), style = st)
+                    if (!compact) Text(Fmt.money(d.opening), modifier = Modifier.weight(1f), style = st)
+                    val inflow = d.inflow + if (forecast) d.forecastInflow else 0L
+                    Text(if (inflow == 0L) "—" else "+" + mny(inflow), color = K.Green, modifier = Modifier.weight(1f), style = st)
+                    Text(if (d.outflow == 0L) "—" else "−" + mny(d.outflow), color = K.Red, modifier = Modifier.weight(1f), style = st)
+                    val close = if (forecast) d.closingWithForecast else d.closing
+                    Text(mny(close), color = if (close < 0) K.Red else K.Text, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f), style = st)
+                }
             }
         }
-        Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            BentoCard(Modifier.weight(0.6f).fillMaxHeight(), title = "Gün Gün Nakit Projeksiyonu", trailing = {
-                ChipRow {
-                    listOf(7, 15, 30).forEach { h -> KChip("$h gün", horizon == h, { horizon = h }) }
-                }
-            }) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Switch(
-                        checked = forecast, onCheckedChange = { forecast = it },
-                        colors = SwitchDefaults.colors(checkedTrackColor = K.Violet),
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    Text("Tahmini satışları dahil et (son 8 haftanın aynı günü ortalaması)", color = K.Muted, style = MaterialTheme.typography.bodySmall)
-                }
+    }
+    val receiptsCard: @Composable (Modifier) -> Unit = { mod ->
+        BentoCard(mod, title = "Beklenen Tahsilatlar") {
+            if (receipts.isEmpty()) EmptyText("Bekleyen POS/Online tahsilatı yok.")
+            else {
+                Text(Fmt.money(receipts.sumOf { it.net }), color = K.Indigo, style = MaterialTheme.typography.titleLarge)
                 Spacer(Modifier.height(8.dp))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    when (projection.level) {
-                        CashLevel.DANGER -> Badge("Nakit sıkışıklığı: ${TrDate.withDay(projection.firstNegative ?: projection.minDate)} ${Fmt.money(projection.minClosing)}", K.Red)
-                        CashLevel.WARN -> Badge("En düşük bakiye tamponun altında: ${Fmt.money(projection.minClosing)}", K.Amber)
-                        CashLevel.OK -> Badge("En düşük: ${TrDate.short(projection.minDate)} ${Fmt.money(projection.minClosing)}", K.Green)
-                    }
-                    if (forecast) {
-                        Spacer(Modifier.width(8.dp))
-                        Badge("Tahminli en düşük: ${Fmt.money(projection.minWithForecast)}", K.Violet)
-                    }
-                }
-                Spacer(Modifier.height(12.dp))
-                Legend(listOf("Kesin" to K.Indigo) + if (forecast) listOf("Tahminli" to K.Violet) else emptyList())
-                Spacer(Modifier.height(6.dp))
-                LineChart(
-                    projection.days.map { it.closing },
-                    if (forecast) projection.days.map { it.closingWithForecast } else null,
-                    height = 170.dp,
-                    threshold = ledger.settings.minCashBuffer,
-                )
-                Spacer(Modifier.height(12.dp))
-                Row(Modifier.fillMaxWidth()) {
-                    listOf("Gün", "Açılış", "Giriş", "Çıkış", "Kapanış").forEach {
-                        Text(it, color = K.Muted, style = MaterialTheme.typography.labelMedium, modifier = Modifier.weight(1f))
-                    }
-                }
-                Divider()
-                LazyColumn {
-                    items(projection.days, key = { it.date.toString() }) { d ->
-                        Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-                            Text("${TrDate.short(d.date)} ${TrDate.dayShort(d.date)}", modifier = Modifier.weight(1f))
-                            Text(Fmt.money(d.opening), modifier = Modifier.weight(1f))
-                            Text(if (d.inflow + d.forecastInflow == 0L) "—" else "+" + Fmt.money(d.inflow + if (forecast) d.forecastInflow else 0L), color = K.Green, modifier = Modifier.weight(1f))
-                            Text(if (d.outflow == 0L) "—" else "−" + Fmt.money(d.outflow), color = K.Red, modifier = Modifier.weight(1f))
-                            val close = if (forecast) d.closingWithForecast else d.closing
-                            Text(Fmt.money(close), color = if (close < 0) K.Red else K.Text, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
-                        }
-                    }
-                }
             }
-            Column(Modifier.weight(0.4f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                BentoCard(Modifier.fillMaxWidth().weight(1f), title = "Beklenen Tahsilatlar") {
-                    if (receipts.isEmpty()) EmptyText("Bekleyen POS/Online tahsilatı yok.")
-                    else {
-                        Text(Fmt.money(receipts.sumOf { it.net }), color = K.Indigo, style = MaterialTheme.typography.titleLarge)
-                        Spacer(Modifier.height(8.dp))
-                    }
-                    LazyColumn {
-                        items(receipts, key = { "${it.date}-${it.channel}" }) { r ->
-                            LabelValue("${TrDate.dayName(r.date)} ${TrDate.short(r.date)} — ${r.channel.label} (${r.count} kayıt)", Fmt.money(r.net), K.Indigo)
-                        }
-                    }
+            KList(data = receipts, key = { "${it.date}-${it.channel}" }) { r ->
+                LabelValue("${TrDate.dayName(r.date)} ${TrDate.short(r.date)} — ${r.channel.label} (${r.count} kayıt)", Fmt.money(r.net), K.Indigo)
+            }
+        }
+    }
+
+    if (compact) {
+        Column(
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(screenPadding()),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            header()
+            balanceCards()
+            projectionCard(Modifier.fillMaxWidth())
+            receiptsCard(Modifier.fillMaxWidth())
+            AccountMovements(vm, ledger, today, Modifier.fillMaxWidth())
+        }
+    } else {
+        Column(Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            header()
+            balanceCards()
+            Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                projectionCard(Modifier.weight(0.6f).fillMaxHeight())
+                Column(Modifier.weight(0.4f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    receiptsCard(Modifier.fillMaxWidth().weight(1f))
+                    AccountMovements(vm, ledger, today, Modifier.fillMaxWidth().weight(1f))
                 }
-                AccountMovements(vm, ledger, today, Modifier.fillMaxWidth().weight(1f))
             }
         }
     }
@@ -174,41 +212,58 @@ fun CashScreen(vm: MainViewModel, ledger: Ledger) {
     if (showCount) CountDialog(vm, ledger, today) { showCount = false }
 }
 
+private sealed interface MoveRow {
+    val key: String
+    data class Adj(val a: com.finanskokpit.domain.cash.CountAdjustment) : MoveRow { override val key get() = "c-" + a.count.id }
+    data class Tr(val t: com.finanskokpit.data.model.Transfer) : MoveRow { override val key get() = "t-" + t.id }
+    data class Mv(val i: Int, val m: com.finanskokpit.domain.cash.Movement) : MoveRow { override val key get() = "m-$i" }
+}
+
 @Composable
 private fun AccountMovements(vm: MainViewModel, ledger: Ledger, today: LocalDate, modifier: Modifier) {
     var accountId by remember { mutableStateOf(ledger.activeAccounts.firstOrNull()?.id) }
     val acc = accountId?.let { ledger.accountById[it] }
     val calc = remember(ledger) { BalanceCalculator(ledger) }
-    val movements = remember(ledger, accountId, today) {
-        if (acc == null) emptyList() else calc.movements(acc.id).filter { it.date <= today && it.date >= acc.openingDate }.sortedByDescending { it.date.toEpochDay() }.take(100)
+    val rows = remember(ledger, accountId, today) {
+        if (acc == null) emptyList() else {
+            val adj = calc.adjustments(acc).reversed().map { MoveRow.Adj(it) }
+            val tr = ledger.transfers.filter { it.fromAccountId == acc.id || it.toAccountId == acc.id }
+                .sortedByDescending { it.date.toEpochDay() }.take(20).map { MoveRow.Tr(it) }
+            val mv = calc.movements(acc.id).filter { it.date <= today && it.date >= acc.openingDate }
+                .sortedByDescending { it.date.toEpochDay() }.take(100).mapIndexed { i, m -> MoveRow.Mv(i, m) }
+            adj + tr + mv
+        }
     }
-    val adjustments = remember(ledger, accountId) { if (acc == null) emptyList() else calc.adjustments(acc) }
     BentoCard(modifier, title = "Hesap Hareketleri", trailing = {
         ChipRow { ledger.activeAccounts.forEach { a -> KChip(a.name, a.id == accountId, { accountId = a.id }) } }
     }) {
-        LazyColumn {
-            items(adjustments.reversed(), key = { it.count.id }) { a ->
-                Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text("Sayım ${TrDate.date(a.count.date)}: ${Fmt.money(a.count.countedAmount)}")
-                        Text("Hesaplanan ${Fmt.money(a.computedBefore)} → düzeltme ${Fmt.money(a.difference)}", color = K.Muted, style = MaterialTheme.typography.bodySmall)
+        if (rows.isEmpty()) EmptyText("Hareket yok.")
+        KList(data = rows, key = { it.key }) { row ->
+            when (row) {
+                is MoveRow.Adj -> {
+                    val a = row.a
+                    Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text("Sayım ${TrDate.date(a.count.date)}: ${Fmt.money(a.count.countedAmount)}")
+                            Text("Hesaplanan ${Fmt.money(a.computedBefore)} → düzeltme ${Fmt.money(a.difference)}", color = K.Muted, style = MaterialTheme.typography.bodySmall)
+                        }
+                        IconButton(onClick = { vm.deleteEntity(a.count) }) { Icon(Icons.Outlined.Delete, "Sayımı sil", tint = K.Red) }
                     }
-                    IconButton(onClick = { vm.deleteEntity(a.count) }) { Icon(Icons.Outlined.Delete, "Sayımı sil", tint = K.Red) }
                 }
-            }
-            items(ledger.transfers.filter { it.fromAccountId == accountId || it.toAccountId == accountId }.sortedByDescending { it.date.toEpochDay() }.take(20), key = { "t-" + it.id }) { t ->
-                Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text("${TrDate.short(t.date)} Virman ${ledger.accountName(t.fromAccountId)} → ${ledger.accountName(t.toAccountId)}", modifier = Modifier.weight(1f))
-                    Text(Fmt.money(t.amount))
-                    IconButton(onClick = { vm.deleteEntity(t) }) { Icon(Icons.Outlined.Delete, "Virmanı sil", tint = K.Red) }
+                is MoveRow.Tr -> {
+                    val t = row.t
+                    Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text("${TrDate.short(t.date)} Virman ${ledger.accountName(t.fromAccountId)} → ${ledger.accountName(t.toAccountId)}", modifier = Modifier.weight(1f))
+                        Text(Fmt.money(t.amount))
+                        IconButton(onClick = { vm.deleteEntity(t) }) { Icon(Icons.Outlined.Delete, "Virmanı sil", tint = K.Red) }
+                    }
                 }
-            }
-            if (movements.isEmpty()) item { EmptyText("Hareket yok.") }
-            items(movements.size) { i ->
-                val m = movements[i]
-                Row(Modifier.fillMaxWidth().padding(vertical = 3.dp)) {
-                    Text("${TrDate.short(m.date)}  ${m.label}", modifier = Modifier.weight(1f), color = K.Muted, style = MaterialTheme.typography.bodySmall, maxLines = 1)
-                    Text((if (m.amount >= 0) "+" else "") + Fmt.money(m.amount), color = if (m.amount >= 0) K.Green else K.Red, style = MaterialTheme.typography.bodySmall)
+                is MoveRow.Mv -> {
+                    val m = row.m
+                    Row(Modifier.fillMaxWidth().padding(vertical = 3.dp)) {
+                        Text("${TrDate.short(m.date)}  ${m.label}", modifier = Modifier.weight(1f), color = K.Muted, style = MaterialTheme.typography.bodySmall, maxLines = 1)
+                        Text((if (m.amount >= 0) "+" else "") + Fmt.money(m.amount), color = if (m.amount >= 0) K.Green else K.Red, style = MaterialTheme.typography.bodySmall)
+                    }
                 }
             }
         }

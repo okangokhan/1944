@@ -67,6 +67,11 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        # pixel_6_pro: 1440x3120, ~411dp genişlik (Galaxy S26 Ultra'ya yakın); pixel_c: tablet
+        profile: [ pixel_6_pro, pixel_c ]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -84,14 +89,14 @@ jobs:
           api-level: 34
           arch: x86_64
           target: google_apis
-          profile: pixel_c
+          profile: ${{ matrix.profile }}
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: bash .github/smoke.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: screenshots
+          name: screenshots-${{ matrix.profile }}
           path: shots/
 
   release:
@@ -126,7 +131,7 @@ jobs:
       - uses: actions/download-artifact@v4
         continue-on-error: true
         with:
-          name: screenshots
+          pattern: screenshots-*
           path: out/shots
       - name: kokpit-out dalına yaz
         run: |
