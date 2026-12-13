@@ -68,7 +68,7 @@ app/src/main/java/com/finanskokpit/
 │   └── export/         # XlsxWriter, CsvWriter
 ├── notification/       # DueReminderWorker, NotificationChannels, BootReceiver
 ├── ui/
-│   ├── theme/          # Color.kt, Type.kt, Theme.kt (Dark Bento)
+│   ├── theme/          # Color.kt, Type.kt, Theme.kt (Açık Bento)
 │   ├── components/     # BentoCard, KpiMetricCard, Charts, MoneyField, StatusBadge, UndoSnackbar
 │   ├── navigation/     # NavigationRail + rotalar + bildirim deep link'leri
 │   └── screens/
@@ -112,7 +112,7 @@ Yumuşak gri-mavi zemin üzerinde beyaz, ince kenarlıklı kartlar; canlı ama g
 * `res/mipmap-anydpi-v26/ic_launcher.xml` ve `ic_launcher_round.xml` **adaptive icon** olarak tanımlanır ve **üç katman** içerir:
   ```xml
   <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-      <background android:drawable="@color/ic_launcher_background"/> <!-- #0B0F19 -->
+      <background android:drawable="@color/ic_launcher_background"/> <!-- #FFFFFF -->
       <foreground android:drawable="@drawable/ic_launcher_foreground"/>
       <monochrome android:drawable="@drawable/ic_launcher_monochrome"/>
   </adaptive-icon>
