@@ -48,6 +48,7 @@ import com.finanskokpit.ui.MainViewModel
 import com.finanskokpit.ui.components.AmountField
 import com.finanskokpit.ui.components.AmountKind
 import com.finanskokpit.ui.components.Badge
+import com.finanskokpit.ui.components.isCompact
 import com.finanskokpit.ui.components.DateField
 import com.finanskokpit.ui.components.Dropdown
 import com.finanskokpit.ui.components.FormDialog
@@ -152,7 +153,8 @@ fun CategoryPickers(
 @Composable
 fun AccountPicker(label: String, ledger: Ledger, accountId: String?, onChange: (String) -> Unit, modifier: Modifier = Modifier) {
     val opts: List<Account> = ledger.activeAccounts
-    Dropdown(label, opts, opts.firstOrNull { it.id == accountId } ?: ledger.accountById[accountId ?: ""], { "${it.name} (${it.type.label})" }, { onChange(it.id) }, modifier)
+    val compact = isCompact()
+    Dropdown(label, opts, opts.firstOrNull { it.id == accountId } ?: ledger.accountById[accountId ?: ""], { if (compact) it.name else "${it.name} (${it.type.label})" }, { onChange(it.id) }, modifier)
 }
 
 @Composable

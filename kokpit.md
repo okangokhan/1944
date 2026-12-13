@@ -1,5 +1,7 @@
-# İşletme Finans Kokpiti — Android Tablet APK Spesifikasyonu (Rev. 2)
+# İşletme Finans Kokpiti — Android APK Spesifikasyonu (Rev. 3)
 
+> **Rev. 3:** Açık (light) modern renk paleti · Birincil cihaz Samsung Galaxy S26 Ultra (telefon, dikey); tablet düzeni korunur (uyarlanabilir yerleşim).
+>
 > **Rev. 2 değişiklik özeti:** Para tipi `Long` kuruşa çevrildi · Başabaş formülü düzeltildi · Komisyon artık ayrı gider kaydı değil, gelirden anlık hesaplanıyor · CSV ayracı `;`, birincil dışa aktarım `.xlsx` · Sabit gider kuralı ay sonu düzeltmesi ve kaçan ayları tamamlama · Veri yıllara bölündü + son 7 günün otomatik yedeği · Tedarikçi ayrı kayıt (kimlikli), Sütaş kategori/tedarikçi çakışması giderildi · Kasa/Banka bakiyesi ve beklenen tahsilatlar (POS + Online Pzt/Per ödeme döngüsü) · Gün gün nakit projeksiyonu · Kısmi ödeme · Çevrimdışı vade hatırlatma bildirimi · Geri Al, Çöp Kutusu ve değişiklik geçmişi · Android 13+ tek renkli (themed) ikon ve koyu açılış ekranı.
 
 ---
@@ -21,8 +23,7 @@ Bu kurallar her katmanda geçerlidir. Kod incelemesinde ihlal = hata.
 ---
 
 ## 1. Proje Özeti ve Hedef Cihaz
-
-**Samsung Galaxy Tab S10 FE+ (13.1 inç, yatay/landscape odaklı)** için, tamamen çevrimdışı (offline-first) çalışan, modern arayüzlü bir **İşletme Finans ve Muhasebe Kokpiti** Android uygulaması.
+**Birincil cihaz: Samsung Galaxy S26 Ultra** (6,9", 1440×3120, dikey kullanım, ~410 dp genişlik) için optimize edilmiş, tamamen çevrimdışı (offline-first) çalışan, modern arayüzlü bir **İşletme Finans ve Muhasebe Kokpiti** Android uygulaması. Arayüz **uyarlanabilirdir**: genişlik < 600 dp (telefon) olduğunda alt gezinme çubuğu ve tek sütunlu yerleşim, ≥ 600 dp (tablet, ör. Galaxy Tab S10 FE+ veya telefon yatay) olduğunda sol Navigation Rail ve çok sütunlu Bento düzeni kullanılır. Ekran yönü kilitli değildir.
 
 * **Çıktı:** İmzalanabilir/kurulabilir Android **APK** (`assembleRelease` / `assembleDebug`).
 * **SDK:** `minSdk 26`, `targetSdk 35`, `compileSdk 35`.
@@ -82,29 +83,30 @@ app/src/main/java/com/finanskokpit/
 
 ---
 
-## 3. Tasarım Sistemi (Modern Dark Bento Grid)
+## 3. Tasarım Sistemi (Açık Modern Bento)
 
-Akşam kasa kapatırken gözü yormayan, yüksek kontrastlı **Koyu Tema**. Uygulama **her zaman koyu** temadadır (sistem açık temada olsa bile); `android:forceDarkAllowed="false"`.
+Yumuşak gri-mavi zemin üzerinde beyaz, ince kenarlıklı kartlar; canlı ama göz yormayan vurgu renkleri. Uygulama **açık temada** çalışır; durum ve gezinme çubuğu simgeleri koyu renktir (`windowLightStatusBar`, `windowLightNavigationBar`). Açılış ekranı da aynı açık zeminle başlar, böylece açılışta renk sıçraması olmaz.
 
 ### Renk Paleti
-* **Ana Arka Plan (Canvas):** `#0B0F19`
-* **Kart Arka Planı (Surface):** `#131A2A`
-* **Yükseltilmiş Yüzey / Input:** `#1C2538`
-* **Kart Kenarlığı:** `#263248` (`1.dp`)
-* **Birincil Metin:** `#F8FAFC`
-* **İkincil Metin:** `#94A3B8`
-* **Anlamsal Renkler:**
-  * **Gelir / Kâr / Pozitif / Ödendi:** `#10B981` (arka plan %12 opaklık)
-  * **Gider / Zarar / Vadesi Geçmiş:** `#F43F5E` (arka plan %12)
-  * **Vadeli / Bekleyen / Kısmi:** `#F59E0B` (arka plan %12)
-  * **Bilgi / POS & Online / Simülatör / Beklenen Tahsilat:** `#6366F1`
-  * **Komisyon / Vurgu:** `#8B5CF6`
+* **Ana Arka Plan (Canvas):** `#F4F6FB`
+* **Kart (Surface):** `#FFFFFF`
+* **Yükseltilmiş Yüzey / Input / Grafik izi:** `#EEF1F7`
+* **Kart Kenarlığı:** `#E2E7F0` (`1.dp`)
+* **Birincil Metin:** `#0F172A`
+* **İkincil Metin:** `#64748B`
+* **Anlamsal Renkler** (arka plan tonu: aynı renk %10 opaklık):
+  * **Gelir / Kâr / Ödendi:** `#059669`
+  * **Gider / Zarar / Vadesi Geçmiş:** `#E11D48`
+  * **Vadeli / Bekleyen / Kısmi:** `#D97706`
+  * **Birincil / POS & Online / Beklenen Tahsilat:** `#4F46E5`
+  * **Komisyon / Vurgu:** `#7C3AED`
 
 ### Tipografi ve Yerleşim
-* **Font:** Inter veya Plus Jakarta Sans; rakamlarda **`tnum` (Tabular Figures)** zorunlu.
+* **Font:** Sistem fontu; rakamlarda **`tnum` (Tabular Figures)** zorunlu.
 * **Köşeler:** Bento kart `20.dp`, buton/input `12.dp`, rozet `8.dp`.
-* **Navigasyon:** Solda sabit `88.dp` **Navigation Rail**. Bottom Bar yok.
-* **Erişilebilirlik:** Tüm metin/arka plan çiftleri WCAG AA (≥ 4.5:1). Renk tek başına anlam taşımaz; durumlar rozet metniyle de belirtilir ("Vadesi Geçti", "Kısmi").
+* **Telefon (< 600 dp):** Alt **NavigationBar** (6 sekme), ekran kenar boşluğu `12.dp`, kart iç boşluğu `14.dp`, KPI kartları 2×2 ızgara, kartlar alt alta, her ekran tek kaydırılabilir sütun; Günlük ekranında Gelir / Gider / Hareketler sekmeleri; Ayarlar liste → ayrıntı (geri tuşu destekli); diyaloglar ekran genişliğinin %96'sı.
+* **Tablet (≥ 600 dp):** Solda `88.dp` **Navigation Rail**, kenar boşluğu `24.dp`, çok sütunlu Bento düzeni.
+* **Erişilebilirlik:** Tüm metin/arka plan çiftleri WCAG AA (≥ 4.5:1). Durumlar renkle birlikte rozet metniyle de belirtilir.
 
 ### 3.1 Uygulama İkonu (Android 13+ Themed Icon)
 * `res/mipmap-anydpi-v26/ic_launcher.xml` ve `ic_launcher_round.xml` **adaptive icon** olarak tanımlanır ve **üç katman** içerir:
@@ -116,29 +118,30 @@ Akşam kasa kapatırken gözü yormayan, yüksek kontrastlı **Koyu Tema**. Uygu
   </adaptive-icon>
   ```
 * `ic_launcher_monochrome`: Tek renkli (düz siyah dolgu, şeffaf arka plan) vektör; sistem Material You renginde boyar. Çizgiler ince detay içermemeli, **66×66 dp güvenli alan** içinde kalmalı.
-* `foreground` da 108×108 dp tuval, logo 66 dp güvenli alanda.
+* `foreground` da 108×108 dp tuval, logo 66 dp güvenli alanda; arka plan beyaz `#FFFFFF`.
 * API 26 altı yok (minSdk 26), ancak Play/launcher uyumu için `mipmap-*dpi` PNG yedekleri de üretilir.
 
-### 3.2 Açılış Ekranı (Beyaz Flaş Önleme)
+### 3.2 Açılış Ekranı (Renk Sıçraması Önleme)
 * `androidx.core:core-splashscreen` kullanılır; `MainActivity.onCreate` içinde `super.onCreate`'ten **önce** `installSplashScreen()` çağrılır.
 * `themes.xml` (hem `values` hem `values-night`, aynı değerler):
   ```xml
   <style name="Theme.FinansKokpit.Starting" parent="Theme.SplashScreen">
-      <item name="windowSplashScreenBackground">#0B0F19</item>
+      <item name="windowSplashScreenBackground">#F4F6FB</item>
       <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
-      <item name="windowSplashScreenIconBackgroundColor">#0B0F19</item>
+      <item name="windowSplashScreenIconBackgroundColor">#F4F6FB</item>
       <item name="postSplashScreenTheme">@style/Theme.FinansKokpit</item>
   </style>
-  <style name="Theme.FinansKokpit" parent="android:Theme.Material.NoActionBar">
-      <item name="android:windowBackground">#0B0F19</item>
+  <style name="Theme.FinansKokpit" parent="android:Theme.Material.Light.NoActionBar">
+      <item name="android:windowBackground">#F4F6FB</item>
       <item name="android:statusBarColor">@android:color/transparent</item>
       <item name="android:navigationBarColor">@android:color/transparent</item>
-      <item name="android:windowLightStatusBar">false</item>
+      <item name="android:windowLightStatusBar">true</item>
+      <item name="android:windowLightNavigationBar">true</item>
       <item name="android:forceDarkAllowed">false</item>
   </style>
   ```
 * Manifest'te `<activity android:theme="@style/Theme.FinansKokpit.Starting">`.
-* `enableEdgeToEdge(SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT))`.
+* `enableEdgeToEdge(SystemBarStyle.light(TRANSPARENT, TRANSPARENT), SystemBarStyle.light(TRANSPARENT, TRANSPARENT))`.
 * Açılış ekranı, veri yükleme tamamlanana kadar `setKeepOnScreenCondition { !viewModel.isReady }` ile tutulur (en fazla 2 sn; aşılırsa koyu yükleme göstergesine geçilir). Böylece **hiçbir aşamada beyaz kare görünmez**.
 
 ---
@@ -572,7 +575,7 @@ Her biri somut girdi/çıktı ile yazılır; testler sabit `Clock` kullanır.
 * **Dışa aktarım:** CSV'de `;` ayraç, BOM, alan içinde `;` ve `"` kaçışı, formül enjeksiyonu koruması; XLSX'in geçerli ZIP/XML olduğu ve tutar hücrelerinin sayısal tipte olduğu (dosya yeniden okunarak doğrulanır).
 
 ### 11.2 UI / Enstrümantasyon Testleri
-* Açılışta beyaz kare görünmemesi (splash → ilk kare arka plan rengi `#0B0F19`).
+* Açılış ekranı ile ilk karenin aynı arka plan renginde olması (`#F4F6FB`); telefon (1440×3120) ve tablet emülatöründe tüm ekranların açılması.
 * Gelir girişi → Kokpit KPI'larının güncellenmesi; silme → Geri Al.
 * Bildirim izni reddedildiğinde uygulamanın çökmemesi.
 * Ekran döndürme / süreç öldürülüp geri gelme sonrası form durumunun korunması (`SavedStateHandle`).
@@ -596,4 +599,5 @@ Her biri somut girdi/çıktı ile yazılır; testler sabit `Clock` kullanır.
 - [ ] Kısmi ödeme yapılabiliyor; kalan borç her yerde doğru görünüyor.
 - [ ] Vade hatırlatması internetsiz çalışıyor; izin reddinde çökme yok.
 - [ ] Her silme/düzenleme geri alınabiliyor; Çöp Kutusu ve Değişiklik Geçmişi çalışıyor.
-- [ ] Android 13+'ta tek renkli tema ikonu görünüyor; açılışta beyaz flaş yok.
+- [ ] Android 13+'ta tek renkli tema ikonu görünüyor; açılış ekranı ile uygulama aynı açık zeminde.
+- [ ] Galaxy S26 Ultra'da (dikey) alt gezinme ve tek sütun düzeni; tablette rail ve çok sütun düzeni.
