@@ -88,7 +88,7 @@ val LocalCompact = staticCompositionLocalOf { false }
 fun isCompact(): Boolean = LocalCompact.current
 
 @Composable
-fun screenPadding(): Dp = if (LocalCompact.current) 12.dp else 24.dp
+fun screenPadding(): Dp = if (LocalCompact.current) 16.dp else 24.dp
 
 /**
  * Tablette tembel (Lazy) liste; telefonda tüm ekran tek bir kaydırılabilir sütun olduğu için düz sütun.
@@ -143,9 +143,9 @@ fun AdaptiveColumns(
 @Composable
 fun AdaptiveGrid(cells: List<@Composable (Modifier) -> Unit>, compactColumns: Int = 2) {
     if (LocalCompact.current) {
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             cells.chunked(compactColumns).forEach { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     row.forEach { cell -> cell(Modifier.weight(1f)) }
                     repeat(compactColumns - row.size) { Spacer(Modifier.weight(1f)) }
                 }
@@ -171,7 +171,7 @@ fun BentoCard(
         color = K.Surface,
         border = BorderStroke(1.dp, K.Border),
     ) {
-        Column(Modifier.padding(if (LocalCompact.current) 14.dp else 20.dp)) {
+        Column(Modifier.padding(if (LocalCompact.current) 16.dp else 20.dp)) {
             if (title != null || trailing != null) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     if (title != null) Text(title, style = MaterialTheme.typography.titleMedium, color = K.Muted, modifier = Modifier.weight(1f))

@@ -2,6 +2,9 @@
 
 package com.finanskokpit.ui.screens
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import com.finanskokpit.ui.components.Dropdown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -77,47 +80,45 @@ fun DailyScreen(vm: MainViewModel, ledger: Ledger) {
     val today by vm.today.collectAsStateWithLifecycle()
     var tab by rememberSaveable { mutableStateOf(0) }
 
+    val typeSwitch: @Composable () -> Unit = {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            BigToggle("Gelir", tab == 0, K.Green, Modifier.weight(1f)) { tab = 0 }
+            BigToggle("Gider", tab == 1, K.Red, Modifier.weight(1f)) { tab = 1 }
+        }
+    }
+    val daySwitch: @Composable () -> Unit = {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            DaySelector(day) { vm.selectedDay.value = it }
+            if (day != today) androidx.compose.material3.TextButton(onClick = { vm.selectedDay.value = today }) { Text("Bugün") }
+        }
+    }
+
     if (isCompact()) {
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(screenPadding()),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            Text("Günlük Akış", style = MaterialTheme.typography.titleLarge)
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                DaySelector(day) { vm.selectedDay.value = it }
-                if (day != today) androidx.compose.material3.TextButton(onClick = { vm.selectedDay.value = today }) { Text("Bugün") }
+            Text("Kayıt Ekle", style = MaterialTheme.typography.titleLarge)
+            daySwitch()
+            typeSwitch()
+            BentoCard(Modifier.fillMaxWidth()) {
+                if (tab == 1) ExpenseForm(vm, ledger, day) else IncomeForm(vm, ledger, day)
             }
-            ChipRow {
-                KChip("Gelir", tab == 0, { tab = 0 }, K.Green)
-                KChip("Gider", tab == 1, { tab = 1 }, K.Red)
-                KChip("Hareketler", tab == 2, { tab = 2 })
-            }
-            when (tab) {
-                0 -> BentoCard(Modifier.fillMaxWidth()) { IncomeForm(vm, ledger, day) }
-                1 -> BentoCard(Modifier.fillMaxWidth()) { ExpenseForm(vm, ledger, day) }
-                else -> DayMovements(vm, ledger, day, today, Modifier.fillMaxWidth())
-            }
+            DayMovements(vm, ledger, day, today, Modifier.fillMaxWidth())
         }
         return
     }
     Column(Modifier.fillMaxSize().padding(24.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Günlük Akış", style = MaterialTheme.typography.headlineSmall)
+            Text("Kayıt Ekle", style = MaterialTheme.typography.headlineSmall)
             Spacer(Modifier.width(24.dp))
-            DaySelector(day) { vm.selectedDay.value = it }
-            if (day != today) {
-                Spacer(Modifier.width(8.dp))
-                androidx.compose.material3.TextButton(onClick = { vm.selectedDay.value = today }) { Text("Bugün") }
-            }
+            daySwitch()
         }
         Spacer(Modifier.height(16.dp))
         Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             BentoCard(Modifier.weight(0.45f).fillMaxHeight()) {
-                ChipRow {
-                    KChip("Gelir", tab == 0, { tab = 0 }, K.Green)
-                    KChip("Gider", tab == 1, { tab = 1 }, K.Red)
-                }
-                Spacer(Modifier.height(12.dp))
+                typeSwitch()
+                Spacer(Modifier.height(16.dp))
                 Column(Modifier.verticalScroll(rememberScrollState())) {
                     if (tab == 1) ExpenseForm(vm, ledger, day) else IncomeForm(vm, ledger, day)
                 }
@@ -128,45 +129,71 @@ fun DailyScreen(vm: MainViewModel, ledger: Ledger) {
 }
 
 @Composable
+private fun BigToggle(text: String, selected: Boolean, color: androidx.compose.ui.graphics.Color, modifier: Modifier, onClick: () -> Unit) {
+    androidx.compose.foundation.layout.Box(
+        modifier
+            .background(if (selected) color else K.Raised, androidx.compose.foundation.shape.RoundedCornerShape(14.dp))
+            .clickable(onClick = onClick)
+            .padding(vertical = 14.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(text, color = if (selected) androidx.compose.ui.graphics.Color.White else K.Muted, style = MaterialTheme.typography.titleMedium)
+    }
+}
+
+@Composable
+private fun DetailsToggle(open: Boolean, onToggle: () -> Unit) {
+    androidx.compose.material3.TextButton(onClick = onToggle) {
+        Text(if (open) "Detayları gizle ▲" else "Detaylar (hesap, not…) ▼")
+    }
+}
+
+@Composable
 private fun IncomeForm(vm: MainViewModel, ledger: Ledger, day: java.time.LocalDate) {
     val amounts = remember { mutableStateMapOf<IncomeChannel, String>() }
     val accounts = remember { mutableStateMapOf<IncomeChannel, String>() }
     var note by remember { mutableStateOf("") }
+    var details by rememberSaveable { mutableStateOf(false) }
     val s = ledger.settings
+    fun accOf(ch: IncomeChannel) = accounts[ch] ?: s.defaultIncomeAccounts[ch] ?: ledger.activeAccounts.firstOrNull()?.id ?: ""
 
-    IncomeChannel.entries.forEach { ch ->
-        val text = amounts[ch] ?: ""
-        val acc = accounts[ch] ?: s.defaultIncomeAccounts[ch] ?: ledger.activeAccounts.firstOrNull()?.id ?: ""
-        Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text("Kanallara göre bugünkü satış tutarlarını girin. Boş bırakılanlar kaydedilmez.", color = K.Muted, style = MaterialTheme.typography.bodyMedium)
+        IncomeChannel.entries.forEach { ch ->
+            val text = amounts[ch] ?: ""
             val parsed = if (text.isBlank()) null else NumberParser.parseMoney(text).valueOrNull()
-            val bps = s.commissionBpsFor(ch)
             val hint = if (parsed != null && ch.hasCommission) {
-                val com = MoneyMath.commission(parsed, bps)
-                "Komisyon ${Fmt.money(com)} (${Fmt.rate(bps)}) · Net ${Fmt.money(parsed - com)} · ${TrDate.dayName(Settlement.date(ch, day, s, ledger.holidays))} ${TrDate.short(Settlement.date(ch, day, s, ledger.holidays))}'de hesapta"
+                val com = MoneyMath.commission(parsed, s.commissionBpsFor(ch))
+                val sd = Settlement.date(ch, day, s, ledger.holidays)
+                "Net ${Fmt.money(parsed - com)} · ${TrDate.short(sd)} ${TrDate.dayShort(sd)} hesapta"
             } else null
-            AmountField(text, { amounts[ch] = it }, ch.label, Modifier.weight(1f), hint = hint)
-            AccountPicker("Hesap", ledger, acc, { accounts[ch] = it }, Modifier.width(if (isCompact()) 132.dp else 170.dp).padding(top = 6.dp))
+            AmountField(text, { amounts[ch] = it }, ch.label, Modifier.fillMaxWidth(), hint = hint)
         }
-    }
-    KTextField(note, { note = it }, "Not (isteğe bağlı)", Modifier.fillMaxWidth())
-    Spacer(Modifier.height(12.dp))
+        DetailsToggle(details) { details = !details }
+        if (details) {
+            IncomeChannel.entries.forEach { ch ->
+                AccountPicker("${ch.label} hangi hesaba?", ledger, accOf(ch), { accounts[ch] = it }, Modifier.fillMaxWidth())
+            }
+            KTextField(note, { note = it }, "Not", Modifier.fillMaxWidth())
+        }
 
-    val entries = IncomeChannel.entries.mapNotNull { ch ->
-        val t = amounts[ch] ?: ""
-        if (t.isBlank()) null else Triple(ch, NumberParser.parseMoney(t), accounts[ch] ?: s.defaultIncomeAccounts[ch] ?: ledger.activeAccounts.firstOrNull()?.id ?: "")
+        val entries = IncomeChannel.entries.mapNotNull { ch ->
+            val t = amounts[ch] ?: ""
+            if (t.isBlank()) null else Triple(ch, NumberParser.parseMoney(t), accOf(ch))
+        }
+        val hasError = entries.any { it.second is ParseResult.Error || it.third.isEmpty() }
+        val total = entries.sumOf { it.second.valueOrNull() ?: 0L }
+        Button(
+            enabled = entries.isNotEmpty() && !hasError,
+            onClick = {
+                vm.addIncomes(day, entries.map { Triple(it.first, it.second.valueOrNull()!!, it.third) }, note)
+                amounts.clear()
+                note = ""
+            },
+            colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = K.Green),
+            modifier = Modifier.fillMaxWidth().height(52.dp),
+        ) { Text(if (total > 0) "Kaydet · ${Fmt.money(total)}" else "Kaydet", style = MaterialTheme.typography.titleMedium) }
     }
-    val hasError = entries.any { it.second is ParseResult.Error || it.third.isEmpty() }
-    val total = entries.sumOf { it.second.valueOrNull() ?: 0L }
-    if (total > 0) LabelValue("Toplam brüt", Fmt.money(total))
-    Button(
-        enabled = entries.isNotEmpty() && !hasError,
-        onClick = {
-            vm.addIncomes(day, entries.map { Triple(it.first, it.second.valueOrNull()!!, it.third) }, note)
-            amounts.clear()
-            note = ""
-        },
-        modifier = Modifier.fillMaxWidth(),
-    ) { Text("Gelirleri Kaydet") }
 }
 
 @Composable
@@ -182,37 +209,47 @@ private fun ExpenseForm(vm: MainViewModel, ledger: Ledger, day: java.time.LocalD
     var account by remember { mutableStateOf(ledger.settings.defaultPaymentAccountId ?: ledger.activeAccounts.firstOrNull()?.id ?: "") }
     var due by remember { mutableStateOf<java.time.LocalDate?>(null) }
     var note by remember { mutableStateOf("") }
+    var details by rememberSaveable { mutableStateOf(false) }
 
     val amountK = if (amount.isBlank()) null else NumberParser.parseMoney(amount).valueOrNull()
     val qtyM = if (qty.isBlank()) null else NumberParser.parseQuantityMilli(qty).valueOrNull()
     val paidK = if (paidNow.isBlank()) null else NumberParser.parseMoney(paidNow).valueOrNull()
+    val mains = ledger.mainCategories()
+    val subs = cat?.let { ledger.subCategories(it) } ?: emptyList()
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        SupplierPicker(ledger, supplier, { c, s ->
-            supplier = c
-            s?.defaultCategoryId?.let { dc -> if (ledger.categoryById[dc]?.let { it.deletedAt == null && !it.isArchived } == true) { cat = dc; sub = null } }
-        }, Modifier.fillMaxWidth())
-        CategoryPickers(ledger, cat, sub, { c, s -> cat = c; sub = s }, Modifier.fillMaxWidth())
+        Dropdown("Ne için?", mains, mains.firstOrNull { it.id == cat }, { it.name }, { cat = it.id; sub = null }, Modifier.fillMaxWidth(), placeholder = "Kategori seçin")
         AmountField(amount, { amount = it }, "Tutar", Modifier.fillMaxWidth())
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            AmountField(qty, { qty = it }, "Miktar (isteğe bağlı)", Modifier.weight(1f), suffix = "", kind = AmountKind.QUANTITY)
-            UnitPicker(unit, { unit = it }, Modifier.weight(1f).padding(top = 6.dp))
-        }
-        UnitPriceHint(ledger, null, day, Long.MAX_VALUE, supplier.supplierId, cat, sub, amountK, qtyM, unit)
+        Text("Ödeme", color = K.Muted, style = MaterialTheme.typography.bodyMedium)
         ChipRow {
             PayMode.entries.forEach { m -> KChip(m.label, mode == m, { mode = m }, if (m == PayMode.PAID) K.Green else K.Amber) }
         }
         if (mode == PayMode.PARTIAL) {
-            AmountField(paidNow, { paidNow = it }, "Peşin ödenen tutar", Modifier.fillMaxWidth(),
+            AmountField(paidNow, { paidNow = it }, "Şimdi ödenen", Modifier.fillMaxWidth(),
                 hint = if (amountK != null && paidK != null && paidK < amountK) "Kalan: ${Fmt.money(amountK - paidK)}" else null)
         }
-        if (mode != PayMode.DUE) {
-            AccountPicker("Ödeme hesabı", ledger, account, { account = it }, Modifier.fillMaxWidth())
-        }
         if (mode != PayMode.PAID) {
-            DateField("Vade tarihi", due, { due = it }, Modifier.fillMaxWidth(), isError = due != null && due!! < day)
+            DateField("Vade", due, { due = it }, Modifier.fillMaxWidth(), isError = due != null && due!! < day)
         }
-        KTextField(note, { note = it }, "Not (isteğe bağlı)", Modifier.fillMaxWidth())
+
+        DetailsToggle(details) { details = !details }
+        if (details) {
+            SupplierPicker(ledger, supplier, { c, s ->
+                supplier = c
+                s?.defaultCategoryId?.let { dc -> if (ledger.categoryById[dc]?.let { it.deletedAt == null && !it.isArchived } == true) { cat = dc; sub = null } }
+            }, Modifier.fillMaxWidth())
+            if (subs.isNotEmpty()) {
+                val opts: List<com.finanskokpit.data.model.Category?> = listOf<com.finanskokpit.data.model.Category?>(null) + subs
+                Dropdown("Alt kategori", opts, subs.firstOrNull { it.id == sub }, { it?.name ?: "— Yok —" }, { sub = it?.id }, Modifier.fillMaxWidth(), placeholder = "— Yok —")
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                AmountField(qty, { qty = it }, "Miktar", Modifier.weight(1f), suffix = "", kind = AmountKind.QUANTITY)
+                UnitPicker(unit, { unit = it }, Modifier.weight(1f).padding(top = 6.dp))
+            }
+            UnitPriceHint(ledger, null, day, Long.MAX_VALUE, supplier.supplierId, cat, sub, amountK, qtyM, unit)
+            if (mode != PayMode.DUE) AccountPicker("Hangi hesaptan ödendi?", ledger, account, { account = it }, Modifier.fillMaxWidth())
+            KTextField(note, { note = it }, "Not", Modifier.fillMaxWidth())
+        }
 
         val draft = if (cat != null && amountK != null) ExpenseDraft(
             date = day, categoryId = cat!!, subCategoryId = sub, supplierId = supplier.supplierId, newSupplierName = supplier.newName,
@@ -223,10 +260,10 @@ private fun ExpenseForm(vm: MainViewModel, ledger: Ledger, day: java.time.LocalD
         val error = when {
             cat == null -> "Kategori seçin"
             amountK == null -> "Geçerli bir tutar girin"
-            qtyErr -> "Miktar için birim seçin"
+            qtyErr -> "Miktar için birim seçin (Detaylar)"
             else -> draft?.let { vm.validateDraft(it) }
         }
-        if (error != null && (amount.isNotBlank() || cat != null)) Text(error, color = K.Amber, style = MaterialTheme.typography.bodySmall)
+        if (error != null && (amount.isNotBlank() || cat != null)) Text(error, color = K.Amber, style = MaterialTheme.typography.bodyMedium)
         Button(
             enabled = draft != null && error == null,
             onClick = {
@@ -235,8 +272,9 @@ private fun ExpenseForm(vm: MainViewModel, ledger: Ledger, day: java.time.LocalD
                     mode = PayMode.PAID
                 }
             },
-            modifier = Modifier.fillMaxWidth(),
-        ) { Text("Gideri Kaydet") }
+            colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = K.Red),
+            modifier = Modifier.fillMaxWidth().height(52.dp),
+        ) { Text(if (amountK != null) "Gideri Kaydet · ${Fmt.money(amountK)}" else "Gideri Kaydet", style = MaterialTheme.typography.titleMedium) }
     }
 }
 
@@ -250,7 +288,7 @@ private fun DayMovements(vm: MainViewModel, ledger: Ledger, day: java.time.Local
     val net = incomes.sumOf { Ledger.net(it) }
     val exp = expenses.sumOf { it.amount }
 
-    BentoCard(modifier, title = "${TrDate.withDay(day)} hareketleri") {
+    BentoCard(modifier, title = "${TrDate.withDay(day)} kayıtları") {
         AdaptiveGrid(listOf<@Composable (Modifier) -> Unit>(
             { m -> Column(m) { Text("Brüt", color = K.Muted, style = MaterialTheme.typography.bodySmall); Text(Fmt.money(gross), style = MaterialTheme.typography.titleMedium) } },
             { m -> Column(m) { Text("Net", color = K.Muted, style = MaterialTheme.typography.bodySmall); Text(Fmt.money(net), style = MaterialTheme.typography.titleMedium, color = K.Green) } },

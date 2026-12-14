@@ -62,11 +62,21 @@ import java.time.YearMonth
 
 enum class Screen(val route: String, val label: String) {
     COCKPIT("cockpit", "Kokpit"),
-    DAILY("daily", "Günlük"),
-    CALENDAR("calendar", "Takvim"),
-    CASH("cash", "Kasa"),
+    DAILY("daily", "Ekle"),
+    CALENDAR("calendar", "Ödemeler"),
+    MORE("more", "Daha fazla"),
+    CASH("cash", "Kasa & Banka"),
+    ANALYSIS("analysis", "Analiz"),
     REPORTS("reports", "Raporlar"),
-    SETTINGS("settings", "Ayarlar"),
+    SETTINGS("settings", "Ayarlar");
+
+    /** Alt menüde hangi sekmenin seçili görüneceği. */
+    val tab: Screen get() = if (this in SUB) MORE else this
+
+    companion object {
+        val TABS = listOf(COCKPIT, DAILY, CALENDAR, MORE)
+        val SUB = setOf(CASH, ANALYSIS, REPORTS, SETTINGS)
+    }
 }
 
 sealed interface UiEvent {

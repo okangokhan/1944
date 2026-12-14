@@ -1,5 +1,7 @@
-# İşletme Finans Kokpiti — Android APK Spesifikasyonu (Rev. 3)
+# İşletme Finans Kokpiti — Android APK Spesifikasyonu (Rev. 4)
 
+> **Rev. 4 (sadeleştirme):** Alt menü 4 sekme (Kokpit · Ekle · Ödemeler · Daha fazla); Kokpit yalnızca 4 ana rakam + uyarılar + yaklaşan ödemeler; ayrıntılı analizler ayrı **Analiz** sayfasında; gelir/gider girişinde yalnızca temel alanlar, gerisi "Detaylar" altında; daha büyük yazı ve daha fazla boşluk.
+>
 > **Rev. 3:** Açık (light) modern renk paleti · Birincil cihaz Samsung Galaxy S26 Ultra (telefon, dikey); tablet düzeni korunur (uyarlanabilir yerleşim).
 >
 > **Rev. 2 değişiklik özeti:** Para tipi `Long` kuruşa çevrildi · Başabaş formülü düzeltildi · Komisyon artık ayrı gider kaydı değil, gelirden anlık hesaplanıyor · CSV ayracı `;`, birincil dışa aktarım `.xlsx` · Sabit gider kuralı ay sonu düzeltmesi ve kaçan ayları tamamlama · Veri yıllara bölündü + son 7 günün otomatik yedeği · Tedarikçi ayrı kayıt (kimlikli), Sütaş kategori/tedarikçi çakışması giderildi · Kasa/Banka bakiyesi ve beklenen tahsilatlar (POS + Online Pzt/Per ödeme döngüsü) · Gün gün nakit projeksiyonu · Kısmi ödeme · Çevrimdışı vade hatırlatma bildirimi · Geri Al, Çöp Kutusu ve değişiklik geçmişi · Android 13+ tek renkli (themed) ikon ve koyu açılış ekranı.
@@ -104,7 +106,11 @@ Yumuşak gri-mavi zemin üzerinde beyaz, ince kenarlıklı kartlar; canlı ama g
 ### Tipografi ve Yerleşim
 * **Font:** Sistem fontu; rakamlarda **`tnum` (Tabular Figures)** zorunlu.
 * **Köşeler:** Bento kart `20.dp`, buton/input `12.dp`, rozet `8.dp`.
-* **Telefon (< 600 dp):** Alt **NavigationBar** (6 sekme), ekran kenar boşluğu `12.dp`, kart iç boşluğu `14.dp`, KPI kartları 2×2 ızgara, kartlar alt alta, her ekran tek kaydırılabilir sütun; Günlük ekranında Gelir / Gider / Hareketler sekmeleri; Ayarlar liste → ayrıntı (geri tuşu destekli); diyaloglar ekran genişliğinin %96'sı.
+* **Gezinme (sade):** 4 sekme — **Kokpit**, **Ekle**, **Ödemeler** (takvim), **Daha fazla** (Kasa & Banka, Analiz, Raporlar, Ayarlar). Alt sayfalarda üstte "‹ Daha fazla" geri bağlantısı ve sistem geri tuşu.
+* **Kokpit (sade):** Ay seçici; yalnızca sorun varsa uyarı kartları (nakit sıkışıklığı, vadesi geçmiş ödeme); 4 ana rakam (Ciro, Gider, Net Kâr, Kasa + Banka); önümüzdeki 7 günün ödemeleri (en fazla 5); "Detaylı analiz" düğmesi. Başabaş, kanal kârlılığı, maliyet oranı, haftanın günleri, nakit projeksiyon grafiği ve simülatör **Analiz** sayfasındadır.
+* **Ekle (sade):** Büyük Gelir / Gider seçimi. Gelir: 4 kanal tutarı (net tutar ve hesaba geçiş günü ipucu olarak). Gider: Kategori, Tutar, Ödeme (Ödendi / Vadeli / Kısmi) ve gerekiyorsa vade. Tedarikçi, alt kategori, miktar/birim, hesap ve not **"Detaylar"** altında. Altta o günün kayıtları.
+* **Telefon (< 600 dp):** Alt **NavigationBar**, ekran kenar boşluğu `16.dp`, kart iç boşluğu `16.dp`, ana rakamlar 2×2 ızgara, kartlar alt alta, her ekran tek kaydırılabilir sütun; Ayarlar liste → ayrıntı; diyaloglar ekran genişliğinin %96'sı.
+* **Yazı boyutları:** gövde 15 sp, başlık 17–22 sp, küçük yazı en az 12 sp.
 * **Tablet (≥ 600 dp):** Solda `88.dp` **Navigation Rail**, kenar boşluğu `24.dp`, çok sütunlu Bento düzeni.
 * **Erişilebilirlik:** Tüm metin/arka plan çiftleri WCAG AA (≥ 4.5:1). Durumlar renkle birlikte rozet metniyle de belirtilir.
 

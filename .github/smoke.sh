@@ -8,7 +8,7 @@ adb shell settings put system accelerometer_rotation 0 || true
 adb logcat -c || true
 adb shell am start -W -n com.finanskokpit/.MainActivity --ez demo true
 sleep 15
-for s in cockpit daily calendar cash reports settings; do
+for s in cockpit daily calendar more cash analysis reports settings; do
   adb shell am start -W -n com.finanskokpit/.MainActivity --es screen "$s"
   sleep 5
   adb exec-out screencap -p > "shots/$s.png"

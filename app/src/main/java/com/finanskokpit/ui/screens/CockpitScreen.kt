@@ -64,7 +64,7 @@ import com.finanskokpit.ui.theme.K
 import kotlin.math.roundToLong
 
 @Composable
-fun CockpitScreen(vm: MainViewModel, ledger: Ledger) {
+fun AnalysisScreen(vm: MainViewModel, ledger: Ledger) {
     val month by vm.selectedMonth.collectAsStateWithLifecycle()
     val today by vm.today.collectAsStateWithLifecycle()
     var yearly by rememberSaveable { mutableStateOf(false) }
@@ -95,13 +95,13 @@ fun CockpitScreen(vm: MainViewModel, ledger: Ledger) {
                 }
             }
         }
+        Text("Analiz", style = if (isCompact()) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineSmall)
         // Üst bar
         if (isCompact()) {
             MonthSelector(month, { vm.selectedMonth.value = it }, if (yearly) "" else ": 1–${month.lengthOfMonth()}")
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 KChip("Aylık", !yearly, { yearly = false })
                 KChip("Yıllık", yearly, { yearly = true })
-                alerts()
             }
         } else Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
             if (yearly) {
@@ -116,7 +116,6 @@ fun CockpitScreen(vm: MainViewModel, ledger: Ledger) {
                 KChip("Yıllık 12 Ay", yearly, { yearly = true })
             }
             Spacer(Modifier.weight(1f))
-            alerts()
         }
 
         if (yearly) {
@@ -137,30 +136,6 @@ private fun MonthlyView(
     projection: com.finanskokpit.domain.cash.Projection,
 ) {
     val compareText = if (s.compareDays > 0) (if (isCompact()) "geçen aya göre" else "Geçen ay 1–${minOf(s.compareDays, month.minusMonths(1).lengthOfMonth())}. gün") else ""
-    AdaptiveGrid(listOf<@Composable (Modifier) -> Unit>(
-        { m -> KpiCard("Brüt Gelir (Ciro)", s.gross, m) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                ChangeBadge(s.grossChangeBps, previousIsZero = s.previousGross == 0L && s.gross > 0)
-                Spacer(Modifier.width(8.dp)); Text(compareText, color = K.Muted, style = MaterialTheme.typography.bodySmall)
-            }
-        } },
-        { m -> KpiCard("Net Gelir", s.net, m, K.Green) {
-            Text("Komisyon: ${Fmt.money(s.commission)}", color = K.Violet, style = MaterialTheme.typography.bodySmall)
-        } },
-        { m -> KpiCard("Toplam Gider", s.expenseTotal, m, K.Red) {
-            Text("Ödenen ${Fmt.moneyWhole(s.expensePaid)} · Kalan ${Fmt.moneyWhole(s.expenseRemaining)}", color = K.Muted, style = MaterialTheme.typography.bodySmall)
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                ChangeBadge(s.expenseChangeBps, positiveIsGood = false)
-            }
-        } },
-        { m -> KpiCard("Net Kâr", s.netProfit, m, if (s.netProfit >= 0) K.Green else K.Red) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                ChangeBadge(s.profitChangeBps, previousIsZero = s.previousProfit == 0L && s.netProfit != 0L)
-                Spacer(Modifier.width(8.dp)); Text(compareText, color = K.Muted, style = MaterialTheme.typography.bodySmall)
-            }
-        } },
-    ))
-
     val be = remember(ledger, month, s) { BreakEvenCalculator.forMonth(ledger, month, s.net) }
     val shares = remember(s) { Insights.channelShares(s) }
     val cost = remember(ledger, month, s) { Insights.costRatio(ledger, month, s) }

@@ -21,7 +21,12 @@ import androidx.compose.material.icons.outlined.AccountBalanceWallet
 import androidx.compose.material.icons.outlined.Assessment
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Dashboard
-import androidx.compose.material.icons.outlined.EditNote
+import androidx.compose.material.icons.outlined.AddCircleOutline
+import androidx.compose.material.icons.outlined.Insights
+import androidx.compose.material.icons.outlined.Menu
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowLeft
+import androidx.activity.compose.BackHandler
+import androidx.compose.material3.IconButton
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -60,6 +65,8 @@ import com.finanskokpit.notification.Notifications
 import com.finanskokpit.ui.screens.CalendarScreen
 import com.finanskokpit.ui.screens.CashScreen
 import com.finanskokpit.ui.screens.CockpitScreen
+import com.finanskokpit.ui.screens.AnalysisScreen
+import com.finanskokpit.ui.screens.MoreScreen
 import com.finanskokpit.ui.screens.DailyScreen
 import com.finanskokpit.ui.screens.ReportsScreen
 import com.finanskokpit.ui.screens.SettingsScreen
@@ -68,9 +75,11 @@ import kotlinx.coroutines.launch
 
 private fun Screen.icon(): ImageVector = when (this) {
     Screen.COCKPIT -> Icons.Outlined.Dashboard
-    Screen.DAILY -> Icons.Outlined.EditNote
+    Screen.DAILY -> Icons.Outlined.AddCircleOutline
     Screen.CALENDAR -> Icons.Outlined.CalendarMonth
+    Screen.MORE -> Icons.Outlined.Menu
     Screen.CASH -> Icons.Outlined.AccountBalanceWallet
+    Screen.ANALYSIS -> Icons.Outlined.Insights
     Screen.REPORTS -> Icons.Outlined.Assessment
     Screen.SETTINGS -> Icons.Outlined.Settings
 }
@@ -129,12 +138,12 @@ fun KokpitRoot(vm: MainViewModel) {
         bottomBar = {
             if (compact) {
                 NavigationBar(containerColor = K.Surface, tonalElevation = 0.dp) {
-                    Screen.entries.forEach { s ->
+                    Screen.TABS.forEach { s ->
                         NavigationBarItem(
-                            selected = s == screen,
+                            selected = s == screen.tab,
                             onClick = { vm.navigate(s) },
                             icon = { Icon(s.icon(), contentDescription = s.label) },
-                            label = { Text(s.label, style = MaterialTheme.typography.labelSmall, maxLines = 1) },
+                            label = { Text(s.label, style = MaterialTheme.typography.labelMedium, maxLines = 1) },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = K.Indigo,
                                 selectedTextColor = K.Indigo,
@@ -174,9 +183,9 @@ fun KokpitRoot(vm: MainViewModel) {
                     Spacer(Modifier.height(16.dp))
                 },
             ) {
-                Screen.entries.forEach { s ->
+                Screen.TABS.forEach { s ->
                     NavigationRailItem(
-                        selected = s == screen,
+                        selected = s == screen.tab,
                         onClick = { vm.navigate(s) },
                         icon = { Icon(s.icon(), contentDescription = s.label) },
                         label = { Text(s.label) },
@@ -200,11 +209,25 @@ fun KokpitRoot(vm: MainViewModel) {
                         if (status.readOnly) {
                             ReadOnlyBanner(onFix = { vm.navigate(Screen.SETTINGS) })
                         }
+                        if (screen in Screen.SUB) {
+                            BackHandler { vm.navigate(Screen.MORE) }
+                            Row(
+                                Modifier.fillMaxWidth().padding(start = 4.dp, top = 4.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                IconButton(onClick = { vm.navigate(Screen.MORE) }) {
+                                    Icon(Icons.AutoMirrored.Outlined.KeyboardArrowLeft, contentDescription = "Geri", tint = K.Text)
+                                }
+                                Text("Daha fazla", color = K.Muted, style = MaterialTheme.typography.bodyMedium)
+                            }
+                        }
                         when (screen) {
                             Screen.COCKPIT -> CockpitScreen(vm, l)
                             Screen.DAILY -> DailyScreen(vm, l)
                             Screen.CALENDAR -> CalendarScreen(vm, l)
+                            Screen.MORE -> MoreScreen(vm)
                             Screen.CASH -> CashScreen(vm, l)
+                            Screen.ANALYSIS -> AnalysisScreen(vm, l)
                             Screen.REPORTS -> ReportsScreen(vm, l)
                             Screen.SETTINGS -> SettingsScreen(vm, l)
                         }
